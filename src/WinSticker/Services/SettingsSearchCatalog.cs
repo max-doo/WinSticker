@@ -153,6 +153,7 @@ internal static class SettingsSearchCatalog
         new("QuickCaptureSettings", "Settings.QuickCapture.ClipboardTitle", null),
         new("QuickCaptureSettings", "Settings.QuickCapture.ImageClipboardTitle", "Settings.QuickCapture.ImageClipboardDescription"),
         new("QuickCaptureSettings", "Settings.QuickCapture.RecentLimitTitle", null),
+        new("QuickCaptureSettings", "Settings.QuickCapture.RetentionTitle", "Settings.QuickCapture.RetentionDescription"),
         new("QuickCaptureSettings", "Settings.QuickCapture.Group.Data.Title", "Settings.QuickCapture.Group.Data.Description"),
         new("QuickCaptureSettings", "Settings.QuickCapture.ImageCacheTitle", null),
         new("QuickCaptureSettings", "Settings.QuickCapture.ClearRecentTitle", "Settings.QuickCapture.ClearRecentDescription"),

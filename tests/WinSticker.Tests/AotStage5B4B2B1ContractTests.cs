@@ -248,7 +248,7 @@ public sealed class AotStage5B4B2B1ContractTests
             "tests/WinSticker.Tests/JsonSerializationBaselineContractTests.cs");
 
         Assert.Contains("Assert.Equal(42, actual.Count);", baseline, StringComparison.Ordinal);
-        Assert.Contains("Assert.Equal(98, actual.Values.Sum());", baseline, StringComparison.Ordinal);
+        Assert.Contains("Assert.Equal(99, actual.Values.Sum());", baseline, StringComparison.Ordinal);
         Assert.Contains("Assert.Equal(37, actualContextOwners.Length);", baseline, StringComparison.Ordinal);
     }
 

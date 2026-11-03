@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using WinSticker.Contracts;
 using WinSticker.Features.QuickCapture;
 using WinSticker.Models;
@@ -239,18 +239,18 @@ public sealed class QuickCaptureSettingsEditorTests : IDisposable
             CreateEditor(_root);
         coordinator.Changed += () => editor.SyncPresentation();
 
-        editor.RecentLimit = 500;
+        editor.RecentLimit = 5000;
 
-        Assert.Equal(100, settings.Settings.QuickCapture.QuickCaptureRecentLimit);
-        Assert.Equal(100, editor.RecentLimit);
+        Assert.Equal(1000, settings.Settings.QuickCapture.QuickCaptureRecentLimit);
+        Assert.Equal(1000, editor.RecentLimit);
         Assert.Equal(
-            PassthroughFormat("Settings.QuickCapture.RecentLimitValue", [100]),
+            PassthroughFormat("Settings.QuickCapture.RecentLimitValue", [1000]),
             editor.RecentLimitText);
 
         // Below-minimum input falls back to the default like the old chain.
         editor.RecentLimit = 1;
-        Assert.Equal(30, settings.Settings.QuickCapture.QuickCaptureRecentLimit);
-        Assert.Equal(30, editor.RecentLimit);
+        Assert.Equal(300, settings.Settings.QuickCapture.QuickCaptureRecentLimit);
+        Assert.Equal(300, editor.RecentLimit);
     }
 
     [Fact]
@@ -508,7 +508,7 @@ public sealed class QuickCaptureSettingsEditorTests : IDisposable
         Assert.Contains("[WinRT.GeneratedBindableCustomProperty([", bridge, StringComparison.Ordinal);
         Assert.Contains("nameof(Enabled)", bridge, StringComparison.Ordinal);
         Assert.Contains("nameof(ImageClipboardEnabled)", bridge, StringComparison.Ordinal);
-        Assert.Equal(35, Regex.Matches(bridge, @"nameof\(").Count);
+        Assert.Equal(36, Regex.Matches(bridge, @"nameof\(").Count);
         Assert.DoesNotContain("nameof(ShowRecordsTab)", bridge, StringComparison.Ordinal);
         Assert.Equal(35, Regex.Matches(bindableShell, @"nameof\(").Count);
     }

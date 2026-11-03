@@ -46,6 +46,8 @@ public interface IQuickCaptureSettings
     void SetShowCreatedTime(bool visible);
     void SetPreviewLineCount(int lineCount);
     void ResetPresentationPreferences(bool scheduleSave = true);
+    int ReadRetentionDays();
+    void SetRetentionDays(int days);
     int ReadRecentLimit();
     void SetRecentLimit(int limit);
     void ResetRecentLimit(bool scheduleSave = true);

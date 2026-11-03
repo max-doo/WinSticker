@@ -15,6 +15,100 @@ public sealed class QuickCaptureServiceTests : IDisposable
         _storeRoot = Directory.CreateDirectory(Path.Combine(_tempRoot, "quick-capture")).FullName;
     }
 
+    private sealed class ClipboardClock : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = DateTimeOffset.UtcNow;
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    [Fact]
+    public async Task Retention_ExpiresAtBoundaryAndKeepsFavoritesAndSavedImageFiles()
+    {
+        var clock = new ClipboardClock();
+        var store = new QuickCaptureStore(_storeRoot);
+        var service = new QuickCaptureService(store, timeProvider: clock);
+        var text = (await service.AddRecentClipboardItemAsync("expires", 300))!;
+        var favorite = (await service.AddRecentClipboardItemAsync("favorite", 300))!;
+        await service.SetRecentPinnedAsync(favorite.Id, true);
+        var sharedImage = (await service.AddRecentClipboardImageAsync([1, 2, 3], 300))!;
+        await service.SaveRecentItemToRecordsAsync(sharedImage.Id, false);
+        var unusedImage = (await service.AddRecentClipboardImageAsync([4, 5, 6], 300))!;
+
+        clock.Now = clock.Now.AddDays(7).AddTicks(-1);
+        await service.TrimRecentItemsAsync(300);
+        Assert.Equal(4, (await service.GetDataAsync()).RecentItems.Count(item => !item.IsDeleted));
+        clock.Now = clock.Now.AddTicks(1);
+        await service.TrimRecentItemsAsync(300);
+
+        var reloaded = await new QuickCaptureService(store, timeProvider: clock).GetDataAsync();
+        Assert.Equal(favorite.Id, Assert.Single(reloaded.RecentItems.Where(item => !item.IsDeleted)).Id);
+        Assert.Contains(reloaded.RecentItems, item => item.Id == text.Id && item.IsDeleted && item.Body == "");
+        Assert.True(File.Exists(sharedImage.ImagePath));
+        Assert.False(File.Exists(unusedImage.ImagePath));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Retention_RepeatedCopyRenewsExpiryWithoutDuplicate(bool image)
+    {
+        var clock = new ClipboardClock();
+        var store = new QuickCaptureStore(_storeRoot);
+        var service = new QuickCaptureService(store, timeProvider: clock);
+        Task<QuickCaptureItem?> Copy() => image
+            ? service.AddRecentClipboardImageAsync([1, 2, 3], 300)
+            : service.AddRecentClipboardItemAsync("same", 300);
+        var first = (await Copy())!;
+        clock.Now = clock.Now.AddDays(6);
+        var repeated = (await Copy())!;
+        Assert.Equal(first.Id, repeated.Id);
+        Assert.Equal(clock.Now, repeated.LastCopiedAt);
+        clock.Now = clock.Now.AddDays(2);
+        await service.TrimRecentItemsAsync(300);
+        var reloaded = await new QuickCaptureService(store, timeProvider: clock).GetDataAsync();
+        Assert.Equal(repeated.LastCopiedAt, Assert.Single(reloaded.RecentItems.Where(item => !item.IsDeleted)).LastCopiedAt);
+    }
+
+    [Fact]
+    public async Task Retention_LegacyRecordsUseCopyCreationAndConfiguredDays()
+    {
+        var clock = new ClipboardClock();
+        var store = new QuickCaptureStore(_storeRoot);
+        var original = new QuickCaptureItem { Body = "legacy", IsRecent = true,
+            CreatedAt = clock.Now.AddDays(-5), UpdatedAt = clock.Now };
+        await store.SaveAsync(new QuickCaptureStoreData { RecentItems = [original] });
+        int days = 7;
+        var service = new QuickCaptureService(store, retentionDays: () => days, timeProvider: clock);
+        await service.TrimRecentItemsAsync(300);
+        Assert.Single((await service.GetDataAsync()).RecentItems.Where(item => !item.IsDeleted));
+        days = 5;
+        await service.TrimRecentItemsAsync(300);
+        Assert.Empty((await service.GetDataAsync()).RecentItems.Where(item => !item.IsDeleted));
+    }
+
+    [Fact]
+    public async Task Retention_StorageBudgetEvictsOldestAndDoesNotCountPinnedImages()
+    {
+        var store = new QuickCaptureStore(_storeRoot);
+        var service = new QuickCaptureService(store);
+        var favorite = (await service.AddRecentClipboardImageAsync([9, 8, 7], 300))!;
+        await service.SetRecentPinnedAsync(favorite.Id, true);
+        var old = (await service.AddRecentClipboardImageAsync([1, 2, 3], 300))!;
+        var recent = (await service.AddRecentClipboardImageAsync([4, 5, 6], 300))!;
+        foreach (var item in new[] { favorite, old, recent })
+        {
+            using var file = new FileStream(item.ImagePath!, FileMode.Open, FileAccess.Write);
+            file.SetLength(140L * 1024 * 1024);
+        }
+        await service.TrimRecentItemsAsync(300);
+        var data = await new QuickCaptureService(store).GetDataAsync();
+        Assert.Equal(2, data.RecentItems.Count(item => !item.IsDeleted));
+        Assert.Contains(data.RecentItems, item => item.Id == old.Id && item.IsDeleted);
+        Assert.False(File.Exists(old.ImagePath));
+        Assert.True(File.Exists(recent.ImagePath));
+        Assert.True(File.Exists(favorite.ImagePath));
+    }
+
     [Fact]
     public async Task AddItemAsync_TrimsTextAndPersistsNewestFirst()
     {
@@ -762,7 +856,7 @@ public sealed class QuickCaptureServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task AddRecentClipboardItemAsync_IgnoresLatestDuplicate()
+    public async Task AddRecentClipboardItemAsync_RefreshesLatestDuplicate()
     {
         var service = CreateService();
 
@@ -771,7 +865,8 @@ public sealed class QuickCaptureServiceTests : IDisposable
         var data = await service.GetDataAsync();
 
         Assert.NotNull(first);
-        Assert.Null(duplicate);
+        Assert.NotNull(duplicate);
+        Assert.Equal(first.Id, duplicate.Id);
         Assert.Single(data.RecentItems);
     }
 
@@ -800,7 +895,8 @@ public sealed class QuickCaptureServiceTests : IDisposable
 
         var data = await service.GetDataAsync();
 
-        Assert.Equal(10, data.RecentItems.Count);
+        Assert.Equal(10, data.RecentItems.Count(item => !item.IsDeleted));
+        data.RecentItems.RemoveAll(item => item.IsDeleted);
         Assert.Equal("item 11", data.RecentItems[0].Body);
         Assert.Equal("item 2", data.RecentItems[^1].Body);
         Assert.Equal(Enumerable.Range(0, 10), data.RecentItems.Select(item => item.SortOrder));
@@ -1159,7 +1255,7 @@ public sealed class QuickCaptureServiceTests : IDisposable
         QuickCaptureStoreData reloaded = await CreateService().GetDataAsync();
 
         // The tombstone still rides outside the live window...
-        QuickCaptureItem tombstone = Assert.Single(reloaded.RecentItems.Where(item => item.IsDeleted));
+        QuickCaptureItem tombstone = Assert.Single(reloaded.RecentItems.Where(item => item.IsDeleted && item.Id == doomed.Id));
         Assert.Equal(doomed.Id, tombstone.Id);
         Assert.True(tombstone.IsRecent);
         // ...and it does not consume a live slot: exactly the cap's worth of
@@ -1181,7 +1277,8 @@ public sealed class QuickCaptureServiceTests : IDisposable
         await service.TrimRecentItemsAsync(10);
         var data = await service.GetDataAsync();
 
-        Assert.Equal(10, data.RecentItems.Count);
+        Assert.Equal(10, data.RecentItems.Count(item => !item.IsDeleted));
+        data.RecentItems.RemoveAll(item => item.IsDeleted);
         Assert.Equal("item 11", data.RecentItems[0].Body);
         Assert.Equal("item 2", data.RecentItems[^1].Body);
     }

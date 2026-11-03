@@ -50,9 +50,12 @@ public sealed record QuickCaptureNoteFileError(
 
 public sealed class QuickCaptureService
 {
-    public const int DefaultRecentLimit = 30;
-    public const int MinRecentLimit = 10;
-    public const int MaxRecentLimit = 100;
+    public const int DefaultRecentLimit = Contracts.QuickCaptureOptionKinds.DefaultRecentLimit;
+    public const int MinRecentLimit = Contracts.QuickCaptureOptionKinds.MinRecentLimit;
+    public const int MaxRecentLimit = Contracts.QuickCaptureOptionKinds.MaxRecentLimit;
+    public const long RecentStorageLimitBytes = 256L * 1024 * 1024;
+    private readonly Func<int> _retentionDays;
+    private readonly TimeProvider _timeProvider;
     public const int MaxItemBodyCharacters = MarkdownDocumentService.MaxCharacters;
     private const uint ThumbnailMaxPixelSize = 180;
     private static readonly TimeSpan ExportCleanupAge = TimeSpan.FromDays(1);
@@ -80,8 +83,12 @@ public sealed class QuickCaptureService
 
     public QuickCaptureService(
         QuickCaptureStore? store = null,
-        Func<string, Task<bool>>? recycleAttachmentFileAsync = null)
+        Func<string, Task<bool>>? recycleAttachmentFileAsync = null,
+        Func<int>? retentionDays = null,
+        TimeProvider? timeProvider = null)
     {
+        _retentionDays = retentionDays ?? (() => Contracts.QuickCaptureOptionKinds.DefaultRetentionDays);
+        _timeProvider = timeProvider ?? TimeProvider.System;
         _store = store ?? new QuickCaptureStore();
         _noteFiles = new NoteFileStore(_store.DataDirectory);
         _recycleAttachmentFileAsync = recycleAttachmentFileAsync;
@@ -290,15 +297,9 @@ public sealed class QuickCaptureService
         try
         {
             await EnsureLoadedCoreAsync();
-            if (_data!.RecentItems.FirstOrDefault(item => !item.IsDeleted) is { } latest &&
-                string.Equals(latest.Body, normalizedBody, StringComparison.Ordinal))
-            {
-                return null;
-            }
-
-            var existingPinned = _data.RecentItems.FirstOrDefault(item => !item.IsDeleted && item.IsPinned && string.Equals(item.Body, normalizedBody, StringComparison.Ordinal));
+            var existingCapture = _data!.RecentItems.FirstOrDefault(item => !item.IsDeleted && string.Equals(item.Body, normalizedBody, StringComparison.Ordinal));
             _data.RecentItems.RemoveAll(item => !item.IsDeleted && string.Equals(item.Body, normalizedBody, StringComparison.Ordinal));
-            var now = DateTimeOffset.UtcNow;
+            var now = _timeProvider.GetUtcNow();
             var item = new QuickCaptureItem
             {
                 Body = normalizedBody,
@@ -308,15 +309,17 @@ public sealed class QuickCaptureService
                 SourceKind = QuickCaptureSourceKind.Clipboard,
                 IsRecent = true,
                 SortOrder = 0,
+                LastCopiedAt = now,
                 CreatedAt = now,
                 UpdatedAt = now
             };
 
-            if (existingPinned is not null)
+            if (existingCapture is not null)
             {
-                item = existingPinned;
+                item = existingCapture;
                 item.SortOrder = 0;
                 item.UpdatedAt = now;
+                item.LastCopiedAt = now;
             }
 
             foreach (var existing in _data.RecentItems)
@@ -349,16 +352,10 @@ public sealed class QuickCaptureService
         try
         {
             await EnsureLoadedCoreAsync();
-            if (_data!.RecentItems.FirstOrDefault(item => !item.IsDeleted) is { } latest &&
-                string.Equals(latest.ContentHash, contentHash, StringComparison.Ordinal))
-            {
-                return null;
-            }
-
             string imagePath = await SaveImageAsync(imagePngBytes, contentHash);
-            var existingPinned = _data.RecentItems.FirstOrDefault(item => !item.IsDeleted && item.IsPinned && string.Equals(item.ContentHash, contentHash, StringComparison.Ordinal));
+            var existingCapture = _data!.RecentItems.FirstOrDefault(item => !item.IsDeleted && string.Equals(item.ContentHash, contentHash, StringComparison.Ordinal));
             _data.RecentItems.RemoveAll(item => !item.IsDeleted && string.Equals(item.ContentHash, contentHash, StringComparison.Ordinal));
-            var now = DateTimeOffset.UtcNow;
+            var now = _timeProvider.GetUtcNow();
             var item = new QuickCaptureItem
             {
                 Body = "Image",
@@ -370,15 +367,17 @@ public sealed class QuickCaptureService
                 SourceKind = QuickCaptureSourceKind.Clipboard,
                 IsRecent = true,
                 SortOrder = 0,
+                LastCopiedAt = now,
                 CreatedAt = now,
                 UpdatedAt = now
             };
 
-            if (existingPinned is not null)
+            if (existingCapture is not null)
             {
-                item = existingPinned;
+                item = existingCapture;
                 item.SortOrder = 0;
                 item.UpdatedAt = now;
+                item.LastCopiedAt = now;
             }
 
             foreach (var existing in _data.RecentItems)
@@ -1171,9 +1170,7 @@ public sealed class QuickCaptureService
         {
             await EnsureLoadedCoreAsync();
             cancellationToken.ThrowIfCancellationRequested();
-            int before = _data!.RecentItems.Count;
-            TrimRecentItemsCore(NormalizeRecentLimit(maxRecentItems));
-            if (_data.RecentItems.Count != before)
+            if (TrimRecentItemsCore(NormalizeRecentLimit(maxRecentItems)))
             {
                 await SaveHostCoreAsync(kind: QuickCaptureChangeKind.ClipboardChanged);
                 CleanupUnusedImageCacheCore();
@@ -1957,9 +1954,10 @@ public sealed class QuickCaptureService
             .Concat(_data!.RecentItems)
             .Where(item => item is not null &&
                            !item.IsDeleted &&
-                           item.Type == QuickCaptureItemType.Image &&
-                           !string.IsNullOrWhiteSpace(item.ImagePath))
-            .Select(item => NormalizePath(item.ImagePath))
+                           (!string.IsNullOrWhiteSpace(item.ImagePath) || item.Attachments.Count > 0))
+            .SelectMany(item => item.Attachments.Select(attachment => attachment.FilePath).Append(item.ImagePath))
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .Select(path => NormalizePath(path!))
             .Where(path => !string.IsNullOrWhiteSpace(path))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
@@ -2126,6 +2124,7 @@ public sealed class QuickCaptureService
             SortOrder = item.SortOrder,
             PinnedSortOrder = item.PinnedSortOrder,
             CreatedAt = item.CreatedAt,
+            LastCopiedAt = item.LastCopiedAt,
             UpdatedAt = item.UpdatedAt
         };
     }
@@ -2152,29 +2151,55 @@ public sealed class QuickCaptureService
             UpdatedAt = deletedAt
         };
 
-    private void TrimRecentItemsCore(int maxRecentItems)
+    private bool TrimRecentItemsCore(int maxRecentItems)
     {
-        // Only live entries compete for the recent window; tombstones are
-        // kept outside it so a trim can never drop delete protection.
-        var liveItems = _data!.RecentItems
-            .Where(item => !item.IsDeleted &&
-                           (!string.IsNullOrWhiteSpace(item.Body) ||
-                            (item.Type == QuickCaptureItemType.Image && !string.IsNullOrWhiteSpace(item.ImagePath))))
-            .OrderBy(item => item.SortOrder)
-            .ThenByDescending(item => item.UpdatedAt)
-            .ToList();
-        liveItems = liveItems.Where(item => item.IsPinned)
-            .Concat(liveItems.Where(item => !item.IsPinned).Take(maxRecentItems))
-            .OrderBy(item => item.SortOrder).ToList();
-        var tombstoneItems = _data.RecentItems
-            .Where(item => item is not null && item.IsDeleted)
-            .GroupBy(item => item.Id, StringComparer.Ordinal)
-            .Select(group => group.OrderByDescending(item => item.UpdatedAt).First())
-            .ToList();
-
-        _data.RecentItems = liveItems.Concat(tombstoneItems).ToList();
-
+        var now = _timeProvider.GetUtcNow();
+        var cutoff = now.AddDays(-Contracts.QuickCaptureOptionKinds.NormalizeRetentionDays(_retentionDays()));
+        var ordered = _data!.RecentItems.Where(item => !item.IsDeleted)
+            .OrderByDescending(item => item.LastCopiedAt ?? item.CreatedAt)
+            .ThenBy(item => item.SortOrder).ToList();
+        long bytes = 0;
+        int kept = 0;
+        bool changed = false;
+        bool full = false;
+        var countedFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in ordered.Where(item => !item.IsPinned))
+        {
+            bool expired = (item.LastCopiedAt ?? item.CreatedAt) <= cutoff;
+            long itemBytes = 0;
+            if (!expired && !full && kept < maxRecentItems)
+            {
+                itemBytes = QuickCaptureStore.MeasureItemBytes(item);
+                if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                {
+                    foreach (string path in new[] { item.ImagePath, GetThumbnailPath(item.ImagePath) })
+                    {
+                        if (!string.IsNullOrWhiteSpace(path) && countedFiles.Add(NormalizePath(path)))
+                        {
+                            try { if (File.Exists(path)) itemBytes += new FileInfo(path).Length; }
+                            catch (IOException) { itemBytes += RecentStorageLimitBytes; }
+                            catch (UnauthorizedAccessException) { itemBytes += RecentStorageLimitBytes; }
+                        }
+                    }
+                }
+            }
+            if (expired || full || kept >= maxRecentItems || bytes + itemBytes > RecentStorageLimitBytes)
+            {
+                // Preserve deletion protection for backup merges, without retaining content.
+                int index = _data.RecentItems.IndexOf(item);
+                _data.RecentItems[index] = CreateTombstoneStub(item, now, isRecent: true, isNote: false);
+                changed = true;
+                if (!expired) full = true;
+            }
+            else
+            {
+                kept++;
+                bytes += itemBytes;
+            }
+        }
+        _data.RecentItems = _data.RecentItems.OrderByDescending(item => item.LastCopiedAt ?? item.CreatedAt).ToList();
         NormalizeSortOrders(_data.RecentItems);
+        return changed;
     }
 
     private async Task<string> SaveImageAsync(byte[] imagePngBytes, string contentHash)

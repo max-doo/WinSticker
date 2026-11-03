@@ -48,6 +48,9 @@ public sealed class QuickCaptureItem
 
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 
+    /// <summary>Last observed copy; null on legacy records, which use CreatedAt.</summary>
+    public DateTimeOffset? LastCopiedAt { get; set; }
+
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 
     /// <summary>

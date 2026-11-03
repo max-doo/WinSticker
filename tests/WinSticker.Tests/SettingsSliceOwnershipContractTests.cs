@@ -49,7 +49,8 @@ public sealed class SettingsSliceOwnershipContractTests
         // +2 = autoDownloadUpdates + showUpdateToastNotification (background
         // auto-download and update toasts).
         // +2 = optional Quick Panel Todo and Notes tabs.
-        Assert.Equal(251, FacadeProperties.Length);
+        // +1 = schema v16 clipboard retention days.
+        Assert.Equal(252, FacadeProperties.Length);
 
         foreach (PropertyInfo facade in FacadeProperties)
         {

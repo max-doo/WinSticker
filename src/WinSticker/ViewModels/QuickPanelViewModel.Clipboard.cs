@@ -93,7 +93,7 @@ public sealed partial class QuickPanelViewModel
         left.Type == right.Type && left.Body == right.Body && left.Title == right.Title &&
         left.Url == right.Url && left.ImagePath == right.ImagePath && left.ContentHash == right.ContentHash &&
         left.IsPinned == right.IsPinned && left.IsRecent == right.IsRecent &&
-        left.CreatedAt == right.CreatedAt && left.UpdatedAt == right.UpdatedAt &&
+        left.CreatedAt == right.CreatedAt && left.UpdatedAt == right.UpdatedAt && left.LastCopiedAt == right.LastCopiedAt &&
         left.Attachments.Select(file => (file.Id, file.FilePath))
             .SequenceEqual(right.Attachments.Select(file => (file.Id, file.FilePath)));
 
@@ -132,7 +132,7 @@ public sealed partial class QuickPanelViewModel
                     (!string.IsNullOrEmpty(item.Url) && item.Url.Contains(search, StringComparison.OrdinalIgnoreCase)));
             }
 
-            var results = query.OrderByDescending(item => item.CreatedAt).ToList();
+            var results = query.OrderByDescending(item => item.LastCopiedAt ?? item.CreatedAt).ToList();
 
             var ids = results.Select(item => item.Id).ToHashSet(StringComparer.Ordinal);
             for (int index = FilteredClipboardItems.Count - 1; index >= 0; index--)

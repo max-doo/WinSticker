@@ -13,7 +13,7 @@ public sealed class JsonSerializationBaselineContractTests : IDisposable
         Guid.NewGuid().ToString("N"));
 
     [Fact]
-    public void ProductionInventory_IsFrozenAtFortyTwoFilesAndNinetyEightCalls()
+    public void ProductionInventory_IsFrozenAtFortyTwoFilesAndNinetyNineCalls()
     {
         var expected = new Dictionary<string, int>(StringComparer.Ordinal)
         {
@@ -46,7 +46,7 @@ public sealed class JsonSerializationBaselineContractTests : IDisposable
             ["src/WinSticker/Services/NativeNotificationActivationEnvelopeStore.cs"] = 2,
             // 2: the note-file metadata header (serialize + deserialize).
             ["src/WinSticker/Services/NoteFileCodec.cs"] = 2,
-            ["src/WinSticker/Services/QuickCaptureStore.cs"] = 2,
+            ["src/WinSticker/Services/QuickCaptureStore.cs"] = 3,
             // 2: migration progress journal + recovery-copy info sidecar.
             ["src/WinSticker/Services/QuickCaptureNoteMigration.cs"] = 2,
             // 2: the wipe-recovery offer marker (read deserialize, atomic save serialize).
@@ -88,7 +88,7 @@ public sealed class JsonSerializationBaselineContractTests : IDisposable
         }
 
         Assert.Equal(42, actual.Count);
-        Assert.Equal(98, actual.Values.Sum());
+        Assert.Equal(99, actual.Values.Sum());
 
         string[] expectedContextOwners =
         [

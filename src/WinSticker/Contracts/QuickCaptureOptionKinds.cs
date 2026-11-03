@@ -8,6 +8,12 @@ namespace WinSticker.Contracts;
 /// </summary>
 public static class QuickCaptureOptionKinds
 {
+    public const int DefaultRecentLimit = 300;
+    public const int MinRecentLimit = 10;
+    public const int MaxRecentLimit = 1000;
+    public const int DefaultRetentionDays = 7;
+    public static int NormalizeRetentionDays(int days) => days <= 0 ? DefaultRetentionDays : Math.Clamp(days, 1, 365);
+
     public const string DefaultViewRecords = "Records";
     public const string DefaultViewPinned = "Pinned";
     public const string DefaultViewRecent = "Recent";

@@ -178,6 +178,8 @@ public class AppSettings
     /// <inheritdoc cref="QuickCaptureSettingsSlice.QuickCaptureRecentLimit"/>
     public int QuickCaptureRecentLimit { get => QuickCapture.QuickCaptureRecentLimit; set => QuickCapture.QuickCaptureRecentLimit = value; }
 
+    public int QuickCaptureRetentionDays { get => QuickCapture.QuickCaptureRetentionDays; set => QuickCapture.QuickCaptureRetentionDays = value; }
+
     /// <inheritdoc cref="QuickCaptureSettingsSlice.QuickCaptureShowCreatedTime"/>
     public bool QuickCaptureShowCreatedTime { get => QuickCapture.QuickCaptureShowCreatedTime; set => QuickCapture.QuickCaptureShowCreatedTime = value; }
 

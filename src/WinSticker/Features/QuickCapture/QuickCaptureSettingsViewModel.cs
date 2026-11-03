@@ -89,6 +89,7 @@ public sealed partial class QuickCaptureSettingsViewModel : ObservableObject
     private string _wideOpenMode = QuickCaptureOptionKinds.WideOpenReading;
     private bool _allowRemoteImages;
     private int _recentLimit;
+    private int _retentionDays;
     private double _listTextSize;
     private double _contentTextSize;
     private string _clipboardDiagnosticsText;
@@ -452,6 +453,16 @@ public sealed partial class QuickCaptureSettingsViewModel : ObservableObject
         }
     }
 
+    public int RetentionDays
+    {
+        get => _retentionDays;
+        set
+        {
+            if (!SetProperty(ref _retentionDays, value)) return;
+            if (!_isSyncingPresentation) RunWithFailureProjection(() => _settings.SetRetentionDays(value));
+        }
+    }
+
     public int RecentLimit
     {
         get => _recentLimit;
@@ -812,6 +823,7 @@ public sealed partial class QuickCaptureSettingsViewModel : ObservableObject
             WideOpenMode = editor.WideOpenMode;
             AllowRemoteImages = editor.AllowRemoteImages;
             RecentLimit = recentLimit;
+            RetentionDays = _settings.ReadRetentionDays();
             ListTextSize = textSizes.ListTextSize;
             ContentTextSize = textSizes.ContentTextSize;
         }

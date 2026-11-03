@@ -335,7 +335,7 @@ public sealed class AotStage5B4B1ContractTests
         string source = ReadRepositoryFile("src/WinSticker/App.AotManagedUiSmoke.cs");
 
         Assert.Contains("Assert.Equal(42, actual.Count);", baseline, StringComparison.Ordinal);
-        Assert.Contains("Assert.Equal(98, actual.Values.Sum());", baseline, StringComparison.Ordinal);
+        Assert.Contains("Assert.Equal(99, actual.Values.Sum());", baseline, StringComparison.Ordinal);
         Assert.Contains("\"src/WinSticker/App.AotManagedUiSmoke.cs\"", baseline, StringComparison.Ordinal);
         Assert.Equal(1, CountOccurrences(source, "JsonSerializer.Serialize("));
     }

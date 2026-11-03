@@ -617,6 +617,7 @@ public const int DefaultSearchMaxResults = 100;
         settings.QuickCaptureClipboardEnabled = false;
         settings.QuickCaptureImageClipboardEnabled = false;
         settings.QuickCaptureRecentLimit = QuickCaptureService.DefaultRecentLimit;
+        settings.QuickCapture.QuickCaptureRetentionDays = Contracts.QuickCaptureOptionKinds.DefaultRetentionDays;
         settings.QuickCaptureShowCreatedTime = true;
         settings.QuickCaptureItemPreviewLineCount = DefaultQuickCaptureItemPreviewLineCount;
         settings.QuickCaptureListTextSize = 0;
@@ -3221,6 +3222,12 @@ settings.FocusClickedWidgetOnRaise = false;
             changed = true;
         }
 
+        int normalizedDays = Contracts.QuickCaptureOptionKinds.NormalizeRetentionDays(settings.QuickCapture.QuickCaptureRetentionDays);
+        if (settings.QuickCapture.QuickCaptureRetentionDays != normalizedDays)
+        {
+            settings.QuickCapture.QuickCaptureRetentionDays = normalizedDays;
+            changed = true;
+        }
         int normalizedLimit = QuickCaptureService.NormalizeRecentLimit(settings.QuickCaptureRecentLimit);
         if (settings.QuickCaptureRecentLimit != normalizedLimit)
         {

@@ -1373,6 +1373,7 @@ public partial class App : Application
                 action => UiDispatcherQueue.TryEnqueue(() => action()),
                 ex => Log($"[QuickCapture] Settings operation failed: {ex}"),
                 (limit, token) => QuickCaptureService.TrimRecentItemsAsync(limit, token));
+            _quickCaptureSettings.StartRetentionMaintenance();
 
             var quickCaptureService = QuickCaptureService;
             var themeService = ThemeService;

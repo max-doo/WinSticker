@@ -27,6 +27,9 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
     private QuickCapturePresentationSettings _lastPresentation;
     private QuickCaptureTextSizeSettings _lastTextSizes;
     private int _lastRecentLimit;
+    private int _lastRetentionDays;
+    private Task _retentionMaintenance = Task.CompletedTask;
+    private bool _maintenanceStarted;
     private int _requestGeneration;
     private bool _desiredEnabled;
     private bool _widgetOperationActive;
@@ -50,6 +53,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         _lastPresentation = ReadPresentation();
         _lastTextSizes = ReadTextSizes();
         _lastRecentLimit = ReadRecentLimit();
+        _lastRetentionDays = ReadRetentionDays();
         _desiredEnabled = _last.Enabled;
         _settings.SettingsChanged += OnSettingsChanged;
         _clipboard.DiagnosticsChanged += OnDiagnosticsChanged;
@@ -435,6 +439,42 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         }
     }
 
+    public int ReadRetentionDays() => QuickCaptureOptionKinds.NormalizeRetentionDays(
+        _settings.Settings.QuickCapture.QuickCaptureRetentionDays);
+
+    public void SetRetentionDays(int days)
+    {
+        ObjectDisposedException.ThrowIf(_stopping, this);
+        int normalized = QuickCaptureOptionKinds.NormalizeRetentionDays(days);
+        if (_settings.Settings.QuickCapture.QuickCaptureRetentionDays == normalized) return;
+        _settings.Settings.QuickCapture.QuickCaptureRetentionDays = normalized;
+        _lastRetentionDays = normalized;
+        _settings.SaveDebounced();
+        QueueRecentTrim(ReadRecentLimit());
+        Changed?.Invoke();
+    }
+
+    /// <summary>App-owned maintenance, independent of whether clipboard recording is enabled.</summary>
+    public void StartRetentionMaintenance()
+    {
+        ObjectDisposedException.ThrowIf(_stopping, this);
+        if (_maintenanceStarted) return;
+        _maintenanceStarted = true;
+        QueueRecentTrim(ReadRecentLimit());
+        _retentionMaintenance = RunRetentionMaintenanceAsync();
+    }
+
+    private async Task RunRetentionMaintenanceAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromHours(1));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(_lifetime.Token))
+                _tryEnqueue(() => { if (!_stopping) QueueRecentTrim(ReadRecentLimit()); });
+        }
+        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { }
+    }
+
     public void SetRecentLimit(int limit)
     {
         ObjectDisposedException.ThrowIf(_stopping, this);
@@ -452,8 +492,10 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
     {
         ObjectDisposedException.ThrowIf(_stopping, this);
         QuickCaptureSettingsSlice quickCapture = _settings.Settings.QuickCapture;
-        bool changed = quickCapture.QuickCaptureRecentLimit !=
-            QuickCaptureService.DefaultRecentLimit;
+        bool changed = quickCapture.QuickCaptureRecentLimit != QuickCaptureService.DefaultRecentLimit ||
+            ReadRetentionDays() != QuickCaptureOptionKinds.DefaultRetentionDays;
+        quickCapture.QuickCaptureRetentionDays = QuickCaptureOptionKinds.DefaultRetentionDays;
+        _lastRetentionDays = QuickCaptureOptionKinds.DefaultRetentionDays;
         quickCapture.QuickCaptureRecentLimit = QuickCaptureService.DefaultRecentLimit;
         _lastRecentLimit = QuickCaptureService.DefaultRecentLimit;
         if (scheduleSave) QueueRecentTrim(QuickCaptureService.DefaultRecentLimit);
@@ -700,6 +742,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         QuickCapturePresentationSettings presentation = ReadPresentation();
         QuickCaptureTextSizeSettings textSizes = ReadTextSizes();
         int recentLimit = ReadRecentLimit();
+        int retentionDays = ReadRetentionDays();
         bool normalized = false;
         if (!current.Enabled && (current.ClipboardEnabled || current.ImageEnabled))
         {
@@ -718,7 +761,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         bool tabsChanged = tabs != _lastTabs;
         bool presentationChanged = presentation != _lastPresentation;
         bool textSizesChanged = textSizes != _lastTextSizes;
-        bool recentLimitChanged = recentLimit != _lastRecentLimit;
+        bool recentLimitChanged = recentLimit != _lastRecentLimit || retentionDays != _lastRetentionDays;
         bool refreshClipboard = stateChanged || captureCurrent || !_hasReconciledClipboard;
         if (!stateChanged && !tabsChanged && !presentationChanged &&
             !textSizesChanged &&
@@ -731,6 +774,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
             _lastPresentation = presentation;
             _lastTextSizes = textSizes;
             _lastRecentLimit = recentLimit;
+            _lastRetentionDays = retentionDays;
             _desiredEnabled = current.Enabled;
             if (recentLimitChanged) QueueRecentTrim(recentLimit);
             Changed?.Invoke();
@@ -770,6 +814,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         _settings.SettingsChanged -= OnSettingsChanged;
         _clipboard.DiagnosticsChanged -= OnDiagnosticsChanged;
         _lifetime.Cancel();
+        await _retentionMaintenance;
         await recentTrim;
         await _clipboard.StopAsync();
         await _widgetGate.WaitAsync();

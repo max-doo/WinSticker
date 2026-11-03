@@ -99,6 +99,13 @@ public sealed class QuickCaptureStore
             });
     }
 
+    public static long MeasureItemBytes(QuickCaptureItem item)
+    {
+        return JsonSerializer.SerializeToUtf8Bytes(
+            item,
+            QuickCaptureJsonContext.Default.QuickCaptureItem).LongLength;
+    }
+
     private static QuickCaptureStoreData Normalize(QuickCaptureStoreData? data)
     {
         data ??= new QuickCaptureStoreData();

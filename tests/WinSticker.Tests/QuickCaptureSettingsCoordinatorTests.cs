@@ -10,6 +10,43 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
     private readonly string _root = Path.Combine(Path.GetTempPath(), "WinSticker.Tests", Guid.NewGuid().ToString("N"));
 
     [Fact]
+    public async Task RetentionDays_PersistsAndTrimsWithTheConfiguredCapacity()
+    {
+        var settings = new SettingsService(Path.Combine(_root, "retention-settings"));
+        var clipboard = new QuickCaptureClipboardRuntime(() => false, () => new FakeSession(), _ => { });
+        var trims = new List<int>();
+        var coordinator = new QuickCaptureSettingsCoordinator(settings, clipboard,
+            (_, _) => Task.CompletedTask, action => { action(); return true; }, _ => { },
+            (limit, _) => { trims.Add(limit); return Task.CompletedTask; });
+        coordinator.SetRetentionDays(5);
+        await coordinator.PendingRecentTrim;
+        Assert.Equal([300], trims);
+        await settings.FlushPendingSaveAsync();
+        var reloaded = new SettingsService(Path.Combine(_root, "retention-settings"));
+        await reloaded.LoadAsync();
+        Assert.Equal(5, reloaded.Settings.QuickCapture.QuickCaptureRetentionDays);
+        coordinator.ResetRecentLimit();
+        Assert.Equal(7, coordinator.ReadRetentionDays());
+        await coordinator.StopAsync();
+    }
+
+    [Fact]
+    public async Task RetentionMaintenance_StartsOnceAndStopsWithCoordinator()
+    {
+        var settings = new SettingsService(Path.Combine(_root, "maintenance-settings"));
+        var clipboard = new QuickCaptureClipboardRuntime(() => false, () => new FakeSession(), _ => { });
+        int trims = 0;
+        var coordinator = new QuickCaptureSettingsCoordinator(settings, clipboard,
+            (_, _) => Task.CompletedTask, action => { action(); return true; }, _ => { },
+            (_, _) => { trims++; return Task.CompletedTask; });
+        coordinator.StartRetentionMaintenance();
+        coordinator.StartRetentionMaintenance();
+        await coordinator.PendingRecentTrim;
+        Assert.Equal(1, trims);
+        await coordinator.StopAsync();
+    }
+
+    [Fact]
     public async Task TextSizes_InheritGlobalUntilExplicitlyOverridden()
     {
         var settings = new SettingsService(Path.Combine(_root, "settings"));
@@ -247,7 +284,7 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
         var capture = new QuickCaptureService(new QuickCaptureStore(storeDirectory));
         for (int i = 0; i < 25; i++)
             await capture.AddRecentClipboardItemAsync($"recent item {i}", 100);
-        Assert.Equal(25, (await capture.GetDataAsync()).RecentItems.Count);
+        Assert.Equal(25, (await capture.GetDataAsync()).RecentItems.Count(item => !item.IsDeleted));
 
         var clipboard = new QuickCaptureClipboardRuntime(
             () => CanListen(settings), () => new FakeSession(), _ => { });
@@ -257,9 +294,9 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
         coordinator.SetRecentLimit(10);
         await coordinator.PendingRecentTrim.WaitAsync(TimeSpan.FromSeconds(5));
 
-        Assert.Equal(10, (await capture.GetDataAsync()).RecentItems.Count);
+        Assert.Equal(10, (await capture.GetDataAsync()).RecentItems.Count(item => !item.IsDeleted));
         var reloaded = new QuickCaptureService(new QuickCaptureStore(storeDirectory));
-        Assert.Equal(10, (await reloaded.GetDataAsync()).RecentItems.Count);
+        Assert.Equal(10, (await reloaded.GetDataAsync()).RecentItems.Count(item => !item.IsDeleted));
         await coordinator.StopAsync();
     }
 

@@ -2034,7 +2034,10 @@ Text="WinSticker" />
                                         <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickCapture.ImageClipboardTitle"  MinWidth="0" OffContent="" OnContent="" IsOn="{Binding ImageClipboardEnabled, Mode=TwoWay}" />
                                     </toolkit:SettingsCard>
                                     <toolkit:SettingsCard Description="{Binding RecentLimitText}" HorizontalContentAlignment="Right" svc:Localized.HeaderKey="Settings.QuickCapture.RecentLimitTitle">
-                                        <NumberBox svc:Localized.AutomationNameKey="Settings.QuickCapture.RecentLimitTitle" Style="{StaticResource CompactNumberBoxStyle}" Minimum="1" Maximum="200" Value="{Binding RecentLimit, Mode=TwoWay}" />
+                                        <NumberBox svc:Localized.AutomationNameKey="Settings.QuickCapture.RecentLimitTitle" Style="{StaticResource CompactNumberBoxStyle}" Minimum="10" Maximum="1000" Value="{Binding RecentLimit, Mode=TwoWay}" />
+                                    </toolkit:SettingsCard>
+                                    <toolkit:SettingsCard HorizontalContentAlignment="Right" svc:Localized.HeaderKey="Settings.QuickCapture.RetentionTitle" svc:Localized.DescriptionKey="Settings.QuickCapture.RetentionDescription">
+                                        <NumberBox svc:Localized.AutomationNameKey="Settings.QuickCapture.RetentionTitle" Style="{StaticResource CompactNumberBoxStyle}" Minimum="1" Maximum="365" Value="{Binding RetentionDays, Mode=TwoWay}" />
                                     </toolkit:SettingsCard>
                                 </toolkit:SettingsExpander.Items>
                             </toolkit:SettingsExpander>

@@ -14,8 +14,11 @@ public sealed class QuickCaptureSettingsSlice
     /// <summary>Whether Quick Capture should record clipboard images.</summary>
     public bool QuickCaptureImageClipboardEnabled { get; set; }
 
-    /// <summary>Maximum number of recent clipboard text/link entries kept by Quick Capture.</summary>
-    public int QuickCaptureRecentLimit { get; set; } = 30;
+    /// <summary>Maximum number of unpinned clipboard entries, including images.</summary>
+    public int QuickCaptureRecentLimit { get; set; } = Contracts.QuickCaptureOptionKinds.DefaultRecentLimit;
+
+    /// <summary>Days since last copy before unpinned clipboard content expires.</summary>
+    public int QuickCaptureRetentionDays { get; set; } = Contracts.QuickCaptureOptionKinds.DefaultRetentionDays;
 
     /// <summary>Whether Quick Capture cards show their creation time.</summary>
     public bool QuickCaptureShowCreatedTime { get; set; } = true;

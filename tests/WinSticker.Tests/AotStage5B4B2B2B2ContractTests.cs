@@ -92,7 +92,7 @@ public sealed class AotStage5B4B2B2B2ContractTests
             StringComparison.Ordinal);
         Assert.Contains("{x:Bind DisplayName, Mode=OneWay}", tileXaml, StringComparison.Ordinal);
         Assert.Contains("{x:Bind Glyph, Mode=OneWay}", tileXaml, StringComparison.Ordinal);
-        Assert.Equal(3, CountOccurrences(
+        Assert.Equal(5, CountOccurrences(
             bindable,
             "[WinRT.GeneratedBindableCustomProperty]"));
         Assert.DoesNotContain("TodoAttachmentViewModel", bindable, StringComparison.Ordinal);
@@ -313,7 +313,7 @@ public sealed class AotStage5B4B2B2B2ContractTests
             "tests/WinSticker.Tests/JsonSerializationBaselineContractTests.cs");
 
         Assert.Contains("Assert.Equal(42, actual.Count);", baseline, StringComparison.Ordinal);
-        Assert.Contains("Assert.Equal(98, actual.Values.Sum());", baseline, StringComparison.Ordinal);
+        Assert.Contains("Assert.Equal(99, actual.Values.Sum());", baseline, StringComparison.Ordinal);
         Assert.Contains("Assert.Equal(37, actualContextOwners.Length);", baseline, StringComparison.Ordinal);
     }
 

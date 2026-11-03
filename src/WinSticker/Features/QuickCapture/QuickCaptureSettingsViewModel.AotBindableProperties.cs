@@ -27,6 +27,7 @@ namespace WinSticker.Features.QuickCapture;
     nameof(LayoutSummaryText),
     nameof(ListTextSize),
     nameof(ListTextSizeValueText),
+    nameof(RetentionDays),
     nameof(RecentLimit),
     nameof(RecentLimitText),
     nameof(SelectedDefaultView),

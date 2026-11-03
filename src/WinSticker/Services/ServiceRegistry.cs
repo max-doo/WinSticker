@@ -36,7 +36,8 @@ public static class ServiceRegistry
                 sp.GetRequiredService<FileService>()));
         services.AddSingleton<QuickCaptureService>(sp => new QuickCaptureService(
             recycleAttachmentFileAsync: path =>
-                sp.GetRequiredService<FileService>().DeleteEntryAsync(path, recycle: true)));
+                sp.GetRequiredService<FileService>().DeleteEntryAsync(path, recycle: true),
+            retentionDays: () => sp.GetRequiredService<SettingsService>().Settings.QuickCapture.QuickCaptureRetentionDays));
         services.AddSingleton<LocalizationService>();
         services.AddSingleton<ThemeService>();
 

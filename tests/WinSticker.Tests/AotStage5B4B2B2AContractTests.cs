@@ -44,12 +44,14 @@ public sealed class AotStage5B4B2B2AContractTests
             "src/WinSticker/ViewModels/TodoViewModels.AotBindableProperties.cs");
 
         Assert.Contains("#if WINSTICKER_NATIVE_AOT", bindable, StringComparison.Ordinal);
-        Assert.Equal(3, CountOccurrences(
+        Assert.Equal(5, CountOccurrences(
             bindable,
             "[WinRT.GeneratedBindableCustomProperty]"));
         Assert.Contains("partial class TodoWidgetViewModel", bindable, StringComparison.Ordinal);
         Assert.Contains("partial class TodoItemViewModel", bindable, StringComparison.Ordinal);
         Assert.Contains("partial class TodoStepViewModel", bindable, StringComparison.Ordinal);
+        Assert.Contains("partial class TodoCalendarViewModel", bindable, StringComparison.Ordinal);
+        Assert.Contains("partial class TodoCalendarDayCell", bindable, StringComparison.Ordinal);
         Assert.DoesNotContain("TodoAttachmentViewModel", bindable, StringComparison.Ordinal);
     }
 
@@ -368,7 +370,7 @@ public sealed class AotStage5B4B2B2AContractTests
             "tests/WinSticker.Tests/JsonSerializationBaselineContractTests.cs");
 
         Assert.Contains("Assert.Equal(42, actual.Count);", baseline, StringComparison.Ordinal);
-        Assert.Contains("Assert.Equal(98, actual.Values.Sum());", baseline, StringComparison.Ordinal);
+        Assert.Contains("Assert.Equal(99, actual.Values.Sum());", baseline, StringComparison.Ordinal);
         Assert.Contains("Assert.Equal(37, actualContextOwners.Length);", baseline, StringComparison.Ordinal);
     }
 
