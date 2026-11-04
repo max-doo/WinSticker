@@ -2223,8 +2223,7 @@ public sealed partial class QuickCaptureSurfaceContent :
             : null;
         bool canReorder = draggedItem is not null &&
                           !draggedItem.IsRecent &&
-                          (ViewModel.SelectedView is
-                              QuickCaptureViewMode.Records or QuickCaptureViewMode.Pinned) &&
+                          ViewModel.SelectedView == QuickCaptureViewMode.Pinned &&
                           !ViewModel.HasSearchText;
         if (!QuickCaptureDragPackage.TryPrepare(
                 e.Data,

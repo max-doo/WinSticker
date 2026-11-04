@@ -46,7 +46,8 @@ public sealed partial class QuickCaptureWidgetViewModel
                 .ThenByDescending(item => item.UpdatedAt)
                 .ToList(),
             QuickCaptureViewMode.Recent => recentItems,
-            _ => activeItems
+            _ => activeItems.OrderByDescending(item => item.ContentUpdatedAt ?? item.UpdatedAt)
+                .ThenBy(item => item.SortOrder).ToList()
         };
 
         if (HasSearchText)
@@ -54,7 +55,7 @@ public sealed partial class QuickCaptureWidgetViewModel
             visibleItems = activeItems
                 .Concat(recentItems)
                 .Where(item => MatchesSearch(item, SearchText))
-                .OrderByDescending(item => item.UpdatedAt)
+                .OrderByDescending(item => item.ContentUpdatedAt ?? item.UpdatedAt)
                 .ThenBy(item => item.IsRecent ? 1 : 0)
                 .ThenBy(item => item.SortOrder)
                 .ToList();

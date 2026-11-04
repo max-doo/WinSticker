@@ -46,6 +46,7 @@ public sealed class NoteFileMetadata
     public TextContentFormat ContentFormat { get; set; } = TextContentFormat.Markdown;
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
+    public DateTimeOffset? ContentUpdatedAt { get; set; }
     public QuickCaptureItemType Type { get; set; } = QuickCaptureItemType.Text;
     public string? Url { get; set; }
     public string? ImagePath { get; set; }
@@ -152,7 +153,7 @@ public static class NoteFileCodec
 
     private static readonly HashSet<string> KnownMetadataKeys = new(StringComparer.Ordinal)
     {
-        "version", "id", "title", "contentFormat", "createdAt", "updatedAt", "type",
+        "version", "id", "title", "contentFormat", "createdAt", "updatedAt", "contentUpdatedAt", "type",
         "url", "imagePath", "contentHash", "sourceKind", "tags", "deviceId",
         "appearancePreset", "isPinned", "sortOrder", "pinnedSortOrder", "isDeleted",
         "archivedAt", "attachments", "isNote", "isRecent"
@@ -282,6 +283,7 @@ public static class NoteFileCodec
             ContentFormat = item.ContentFormat,
             CreatedAt = item.CreatedAt,
             UpdatedAt = item.UpdatedAt,
+            ContentUpdatedAt = item.ContentUpdatedAt,
             Type = item.Type,
             Url = item.Url,
             ImagePath = RelativizeManagedPath(item.ImagePath, notesDirectory),
@@ -331,6 +333,7 @@ public static class NoteFileCodec
             ContentFormat = metadata.ContentFormat,
             CreatedAt = metadata.CreatedAt,
             UpdatedAt = metadata.UpdatedAt,
+            ContentUpdatedAt = metadata.ContentUpdatedAt ?? metadata.UpdatedAt,
             Type = metadata.Type,
             Url = metadata.Url,
             ImagePath = ResolveManagedPath(metadata.ImagePath, notesDirectory),

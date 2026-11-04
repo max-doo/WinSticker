@@ -61,7 +61,14 @@ public sealed partial class QuickCaptureWidgetViewModel
 
             row.Update(model);
             row.UpdateSearchText(SearchText);
+            if (_cachedData is { } data)
+            {
+                int index = data.Items.FindIndex(item => item.Id == id);
+                if (index >= 0) data.Items[index] = model;
+            }
         }
+
+        if (_cachedData is { } cachedData) await RefreshFromDataAsync(cachedData);
     }
 
     private void OnLanguageChanged()

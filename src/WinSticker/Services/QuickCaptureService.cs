@@ -275,7 +275,7 @@ public sealed class QuickCaptureService
             item.Body = normalizedBody;
             item.Type = TryDetectUrl(normalizedBody, out string? url) ? QuickCaptureItemType.Link : QuickCaptureItemType.Text;
             item.Url = url;
-            item.UpdatedAt = DateTimeOffset.UtcNow;
+            item.ContentUpdatedAt = item.UpdatedAt = DateTimeOffset.UtcNow;
             bool saved = await SaveItemAsync(item);
             return new QuickCaptureWriteResult(saved, wasTruncated, saved ? Clone(item) : null);
         }
@@ -550,6 +550,7 @@ public sealed class QuickCaptureService
             await EnsureLoadedCoreAsync();
             var item = _data!.RecentItems.FirstOrDefault(entry => entry.Id == itemId && !entry.IsDeleted);
             if (item is null || item.IsPinned == isPinned) return false;
+            item.ContentUpdatedAt ??= item.UpdatedAt;
             item.IsPinned = isPinned;
             item.UpdatedAt = DateTimeOffset.UtcNow;
             await SaveHostCoreAsync(kind: QuickCaptureChangeKind.ClipboardChanged);
@@ -576,6 +577,7 @@ public sealed class QuickCaptureService
             }
 
             var before = SnapshotOrders();
+            item.ContentUpdatedAt ??= item.UpdatedAt;
             item.IsPinned = isPinned;
             if (isPinned)
             {
@@ -623,6 +625,7 @@ public sealed class QuickCaptureService
             var now = DateTimeOffset.UtcNow;
             foreach (var item in targets)
             {
+                item.ContentUpdatedAt ??= item.UpdatedAt;
                 item.IsPinned = isPinned;
                 item.PinnedSortOrder = isPinned ? 0 : -1;
                 item.UpdatedAt = now;
@@ -794,7 +797,7 @@ public sealed class QuickCaptureService
             {
                 item.Type = QuickCaptureItemType.Image;
             }
-            item.UpdatedAt = DateTimeOffset.UtcNow;
+            item.ContentUpdatedAt = item.UpdatedAt = DateTimeOffset.UtcNow;
             bool saved = await SaveItemAsync(item);
             return saved ? Clone(item) : null;
         }
@@ -847,7 +850,7 @@ public sealed class QuickCaptureService
                 }
             }
 
-            item.UpdatedAt = DateTimeOffset.UtcNow;
+            item.ContentUpdatedAt = item.UpdatedAt = DateTimeOffset.UtcNow;
             removalPersisted = await SaveItemAsync(item);
             CleanupUnusedImageCacheCore();
             return removalPersisted ? Clone(item) : null;
@@ -1065,6 +1068,7 @@ public sealed class QuickCaptureService
                 // refreshed timestamp also wins any later merge conflict.
                 var resurrected = Clone(snapshot.Item)!;
                 resurrected.IsDeleted = false;
+                resurrected.ContentUpdatedAt ??= resurrected.UpdatedAt;
                 resurrected.UpdatedAt = DateTimeOffset.UtcNow;
                 if (_notes.ContainsKey(existing.Id))
                 {
@@ -1084,6 +1088,7 @@ public sealed class QuickCaptureService
 
             var item = Clone(snapshot.Item)!;
             item.IsDeleted = false;
+            item.ContentUpdatedAt ??= item.UpdatedAt;
             item.UpdatedAt = DateTimeOffset.UtcNow;
             if (!snapshot.IsRecent && QualifiesAsNote(item))
             {
@@ -1340,7 +1345,7 @@ public sealed class QuickCaptureService
             item.ContentHash = contentHash;
             item.SourceKind = QuickCaptureSourceKind.Image;
             item.Url = null;
-            item.UpdatedAt = DateTimeOffset.UtcNow;
+            item.ContentUpdatedAt = item.UpdatedAt = DateTimeOffset.UtcNow;
             bool saved = await SaveItemAsync(item);
             CleanupUnusedImageCacheCore();
             return saved ? Clone(item) : null;
@@ -1452,6 +1457,8 @@ public sealed class QuickCaptureService
                 effectiveFormat,
                 item.Attachments);
             normalizedBody = TruncateBody(normalizedBody, out bool wasTruncated);
+            bool contentChanged = item.Title != effectiveTitle || item.Body != normalizedBody || item.ContentFormat != effectiveFormat;
+            item.ContentUpdatedAt ??= item.UpdatedAt;
             if (isNotePatch) item.IsNote = true;
             item.Title = effectiveTitle;
             item.Body = normalizedBody;
@@ -1470,6 +1477,7 @@ public sealed class QuickCaptureService
             }
 
             item.UpdatedAt = DateTimeOffset.UtcNow;
+            if (contentChanged) item.ContentUpdatedAt = item.UpdatedAt;
             if (isNotePatch && _notes.ContainsKey(item.Id))
             {
                 // Hot path: one note file, one targeted notification; the
@@ -1529,6 +1537,7 @@ public sealed class QuickCaptureService
             var now = DateTimeOffset.UtcNow;
             foreach (var item in targets)
             {
+                item.ContentUpdatedAt ??= item.UpdatedAt;
                 item.AppearancePreset = normalizedPreset;
                 item.UpdatedAt = now;
                 await SaveItemAsync(item, notify: false);
@@ -2125,7 +2134,8 @@ public sealed class QuickCaptureService
             PinnedSortOrder = item.PinnedSortOrder,
             CreatedAt = item.CreatedAt,
             LastCopiedAt = item.LastCopiedAt,
-            UpdatedAt = item.UpdatedAt
+            UpdatedAt = item.UpdatedAt,
+            ContentUpdatedAt = item.ContentUpdatedAt
         };
     }
 

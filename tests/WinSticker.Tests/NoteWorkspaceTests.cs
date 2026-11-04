@@ -10,6 +10,22 @@ public sealed class NoteWorkspaceTests : IDisposable
     private QuickCaptureService Service => new(Store);
 
     [Fact]
+    public async Task ContentTimeSurvivesFavoriteAndAppearanceChangesAndReload()
+    {
+        var service = Service;
+        var note = await service.CreateNoteAsync();
+        var initial = note.ContentUpdatedAt ?? note.UpdatedAt;
+        await service.SetPinnedAsync(note.Id, true);
+        await service.SetAppearanceAsync([note.Id], QuickCaptureAppearancePreset.Rose);
+        var saved = Assert.Single((await Service.GetDataAsync()).Items);
+        Assert.Equal(initial, saved.ContentUpdatedAt);
+        await service.PatchNoteAsync(note.Id, body: "updated");
+        saved = Assert.Single((await Service.GetDataAsync()).Items);
+        Assert.Equal(saved.UpdatedAt, saved.ContentUpdatedAt);
+        Assert.True(saved.ContentUpdatedAt >= initial);
+    }
+
+    [Fact]
     public async Task BlankNotesSurviveReloadWithoutInventedTitle()
     {
         var service = Service;

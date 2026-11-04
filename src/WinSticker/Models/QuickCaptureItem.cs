@@ -53,6 +53,8 @@ public sealed class QuickCaptureItem
 
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 
+    public DateTimeOffset? ContentUpdatedAt { get; set; }
+
     /// <summary>
     /// Sync-layer field: ID of the device that last wrote this record.
     /// Backfilled by the store's Normalize; used by the future sync projection.

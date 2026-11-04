@@ -186,7 +186,7 @@ public sealed partial class QuickCaptureItemViewModel : ObservableObject
         ? Visibility.Visible
         : Visibility.Collapsed;
 
-    public string UpdatedAtText => FormatUpdatedAt(_model.UpdatedAt);
+    public string UpdatedAtText => FormatUpdatedAt(_model.ContentUpdatedAt ?? _model.UpdatedAt);
 
     public string CreatedAtText => FormatUpdatedAt(_model.CreatedAt);
 
@@ -230,7 +230,8 @@ public sealed partial class QuickCaptureItemViewModel : ObservableObject
         SortOrder = _model.SortOrder,
         PinnedSortOrder = _model.PinnedSortOrder,
         CreatedAt = _model.CreatedAt,
-        UpdatedAt = _model.UpdatedAt
+        UpdatedAt = _model.UpdatedAt,
+        ContentUpdatedAt = _model.ContentUpdatedAt
     };
 
     public void Update(QuickCaptureItem model)
@@ -329,7 +330,7 @@ public sealed partial class QuickCaptureItemViewModel : ObservableObject
             OnPropertyChanged(nameof(Tags));
         }
 
-        if (old.UpdatedAt != model.UpdatedAt)
+        if (old.UpdatedAt != model.UpdatedAt || old.ContentUpdatedAt != model.ContentUpdatedAt)
         {
             OnPropertyChanged(nameof(UpdatedAtText));
         }

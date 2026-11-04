@@ -274,7 +274,7 @@
                                             helpers:WidgetTextShadow.Cast="True"
                                             FontSize="{Binding SecondaryTextSize}"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                            Text="{Binding CreatedAtText}"
+                                            Text="{Binding UpdatedAtText}"
                                             Visibility="{Binding ElementName=ItemsList, Path=DataContext.CreatedTimeVisibility}" />
                                     </StackPanel>
                                     <Border
