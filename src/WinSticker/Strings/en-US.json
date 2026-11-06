@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "New task",
   "Todo.Draft.Create": "Create",
   "Todo.Draft.DiscardTitle": "Discard this task?",
@@ -2634,7 +2634,10 @@
   "Widget.Foreground.ContrastHint": "Light text is hard to read on light backgrounds or light content; pick light text for dark backgrounds and dark for light",
   "Widget.CustomIcon.MenuLabel": "Customize icon…",
   "Widget.CustomIcon.Title": "Customize icon",
-  "Widget.CustomIcon.Subtitle": "Pick an emoji or image for this sticker",
+  "Widget.CustomIcon.Subtitle": "Choose an icon, emoji, or image for this sticker",
+  "Widget.CustomIcon.TabPreset": "Icons",
+  "Widget.CustomIcon.PresetCategories": "Desktop Categories",
+  "Widget.CustomIcon.PresetStickers": "Sticker Types",
   "Widget.CustomIcon.TabEmoji": "Emoji",
   "Widget.CustomIcon.TabImage": "Image",
   "Widget.CustomIcon.Random": "Random",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "Clipboard settings",
   "Settings.Clipboard.Open.Description": "Manage the history shared by notes and the Quick Panel",
   "Settings.Clipboard.RetentionGroup": "Retention and cleanup",
-  "Settings.QuickCapture.ResetDialogBody": "This deletes all notes, clipboard history, and favorites, turns off clipboard recording, and closes and resets the notes widget. This cannot be undone."
+  "Settings.QuickCapture.ResetDialogBody": "This deletes all notes, clipboard history, and favorites, turns off clipboard recording, and closes and resets the notes widget. This cannot be undone.",
+  "Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.Transparent": "Transparent",
+  "Search.Surface.Transparent": "Transparent",
+  "Settings.Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.TransparencyDescription": "Only applies to Frosted glass, lower is more transparent",
+  "Settings.Search.Surface.Title": "Background Material",
+  "Search.Surface.Glass": "Glass",
+  "Settings.Search.Surface.Transparency": "Glass opacity",
+  "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
+  "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
+  "Search.Surface.Title": "Background material",
+  "Settings.Search.Surface.Glass": "Frosted glass"
 }

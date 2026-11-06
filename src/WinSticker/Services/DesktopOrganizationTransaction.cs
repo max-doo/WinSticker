@@ -468,6 +468,16 @@ public sealed partial class DesktopOrganizationTransaction
                 Height = settings.DefaultWidgetHeight,
                 IsVisible = true
             };
+            if (!string.IsNullOrWhiteSpace(target.CategoryId))
+            {
+                var iconKind = WidgetTitleIconKindNames.FromCategoryId(target.CategoryId);
+                if (iconKind != WidgetTitleIconKind.Default)
+                {
+                    WidgetTitleIconCustomization.SetKindOverride(
+                        config,
+                        WidgetTitleIconKindNames.ToSettingValue(iconKind));
+                }
+            }
             // Organizer-planned rects flow through the placement funnel as
             // explicit bounds (spec 5.8 step 1); without a manager (older
             // callers) the planned rect is applied directly as before.

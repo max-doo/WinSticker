@@ -20,7 +20,9 @@ public sealed record SearchPreferences(
     bool IncludeWinStickerContent,
     bool ShowRecommendations,
     string DefaultTab,
-    int IconAnimation);
+    int IconAnimation,
+    SearchSurfaceMaterialMode SurfaceMaterial = SearchSurfaceMaterialMode.FollowSystem,
+    double SurfaceMaterialOpacity = 0.6);
 
 public sealed record SearchPreferenceChange(
     bool? EverythingEnabled = null,
@@ -28,7 +30,9 @@ public sealed record SearchPreferenceChange(
     bool? IncludeWinStickerContent = null,
     bool? ShowRecommendations = null,
     string? DefaultTab = null,
-    int? IconAnimation = null);
+    int? IconAnimation = null,
+    SearchSurfaceMaterialMode? SurfaceMaterial = null,
+    double? SurfaceMaterialOpacity = null);
 
 public sealed record SearchHotkeyState(
     bool Available,

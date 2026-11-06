@@ -57,7 +57,13 @@ public enum WidgetTitleIconKind
     Glance,
     Tags,
     Search,
-    SystemMonitor
+    SystemMonitor,
+    CategoryDocuments,
+    CategoryImages,
+    CategoryShortcuts,
+    CategoryMedia,
+    CategoryPackages,
+    CategoryOther
 }
 
 public static class WidgetTitleIconKindNames
@@ -73,13 +79,39 @@ public static class WidgetTitleIconKindNames
     public const string Tags = nameof(WidgetTitleIconKind.Tags);
     public const string Search = nameof(WidgetTitleIconKind.Search);
     public const string SystemMonitor = nameof(WidgetTitleIconKind.SystemMonitor);
+    public const string CategoryDocuments = nameof(WidgetTitleIconKind.CategoryDocuments);
+    public const string CategoryImages = nameof(WidgetTitleIconKind.CategoryImages);
+    public const string CategoryShortcuts = nameof(WidgetTitleIconKind.CategoryShortcuts);
+    public const string CategoryMedia = nameof(WidgetTitleIconKind.CategoryMedia);
+    public const string CategoryPackages = nameof(WidgetTitleIconKind.CategoryPackages);
+    public const string CategoryOther = nameof(WidgetTitleIconKind.CategoryOther);
 
     public static WidgetTitleIconKind NormalizeKind(string? value)
     {
-        return Enum.TryParse(value, ignoreCase: true, out WidgetTitleIconKind kind)
-            ? kind
-            : WidgetTitleIconKind.Default;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return WidgetTitleIconKind.Default;
+        }
+
+        if (Enum.TryParse(value, ignoreCase: true, out WidgetTitleIconKind kind))
+        {
+            return kind;
+        }
+
+        return FromCategoryId(value);
     }
+
+    public static WidgetTitleIconKind FromCategoryId(string? categoryId) =>
+        categoryId switch
+        {
+            DesktopOrganizationCategoryIds.Documents => WidgetTitleIconKind.CategoryDocuments,
+            DesktopOrganizationCategoryIds.Images => WidgetTitleIconKind.CategoryImages,
+            DesktopOrganizationCategoryIds.Shortcuts => WidgetTitleIconKind.CategoryShortcuts,
+            DesktopOrganizationCategoryIds.Media => WidgetTitleIconKind.CategoryMedia,
+            DesktopOrganizationCategoryIds.Packages => WidgetTitleIconKind.CategoryPackages,
+            DesktopOrganizationCategoryIds.Other => WidgetTitleIconKind.CategoryOther,
+            _ => WidgetTitleIconKind.Default
+        };
 
     public static string ToSettingValue(WidgetTitleIconKind kind)
     {
@@ -95,6 +127,12 @@ public static class WidgetTitleIconKindNames
             WidgetTitleIconKind.Tags => Tags,
             WidgetTitleIconKind.Search => Search,
             WidgetTitleIconKind.SystemMonitor => SystemMonitor,
+            WidgetTitleIconKind.CategoryDocuments => CategoryDocuments,
+            WidgetTitleIconKind.CategoryImages => CategoryImages,
+            WidgetTitleIconKind.CategoryShortcuts => CategoryShortcuts,
+            WidgetTitleIconKind.CategoryMedia => CategoryMedia,
+            WidgetTitleIconKind.CategoryPackages => CategoryPackages,
+            WidgetTitleIconKind.CategoryOther => CategoryOther,
             _ => Default
         };
     }
@@ -152,6 +190,12 @@ public static class WidgetTitleIconKindNames
             WidgetTitleIconKind.Tags => "WidgetTitleIcon.Label.Tags",
             WidgetTitleIconKind.Search => "WidgetTitleIcon.Label.Search",
             WidgetTitleIconKind.SystemMonitor => "WidgetTitleIcon.Label.SystemMonitor",
+            WidgetTitleIconKind.CategoryDocuments => "DesktopOrganization.Category.Documents",
+            WidgetTitleIconKind.CategoryImages => "DesktopOrganization.Category.Images",
+            WidgetTitleIconKind.CategoryShortcuts => "DesktopOrganization.Category.Shortcuts",
+            WidgetTitleIconKind.CategoryMedia => "DesktopOrganization.Category.Media",
+            WidgetTitleIconKind.CategoryPackages => "DesktopOrganization.Category.Packages",
+            WidgetTitleIconKind.CategoryOther => "DesktopOrganization.Category.Other",
             _ => "WidgetTitleIcon.Label.Default"
         };
     }
@@ -170,6 +214,12 @@ public static class WidgetTitleIconKindNames
             WidgetTitleIconKind.Tags => "tags",
             WidgetTitleIconKind.Search => "search",
             WidgetTitleIconKind.SystemMonitor => "system-monitor",
+            WidgetTitleIconKind.CategoryDocuments => "category-documents",
+            WidgetTitleIconKind.CategoryImages => "category-images",
+            WidgetTitleIconKind.CategoryShortcuts => "category-shortcuts",
+            WidgetTitleIconKind.CategoryMedia => "category-media",
+            WidgetTitleIconKind.CategoryPackages => "category-packages",
+            WidgetTitleIconKind.CategoryOther => "category-other",
             _ => "default"
         };
     }

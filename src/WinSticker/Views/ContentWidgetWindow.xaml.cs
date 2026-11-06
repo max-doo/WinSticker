@@ -674,6 +674,15 @@ public sealed partial class ContentWidgetWindow : WidgetWindowBase, IDesktopWidg
     {
     }
 
+    protected override void ApplyCustomTitleIcon()
+    {
+        base.ApplyCustomTitleIcon();
+        if (CurrentContent is FileWidgetContentAdapter fileSurface)
+        {
+            fileSurface.ViewModel.UpdateDependentProperties();
+        }
+    }
+
     // ── IDesktopWidgetWindow implementation ────────────────────
 
     public IntPtr WindowHandle => HWnd;

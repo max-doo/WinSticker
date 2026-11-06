@@ -1,27 +1,40 @@
-﻿using WinSticker.Helpers;
+using WinSticker.Helpers;
 using WinSticker.Models;
 using WinSticker.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace WinSticker.Controls;
 
 /// <summary>Localized view item for the emoji category strip.</summary>
 public sealed record WidgetEmojiCategoryOption(string Id, string Label, string[] Emojis);
 
+/// <summary>Localized view item for preset icons (categories and sticker types).</summary>
+public sealed record WidgetPresetIconOption(string Kind, string Label, ImageSource IconSource);
+
 /// <summary>
-/// Per-widget title-icon picker: emoji palette (categories + recent) and a
-/// custom image entry, with instant apply and a restore-default action.
-/// Hosted inside a flyout; the system file picker cannot live inside a
-/// light-dismiss flyout, so the image request is delegated to the owning
+/// Per-widget title-icon picker: preset palette (desktop categories + sticker kinds),
+/// emoji palette (categories + recent), and a custom image entry, with instant apply
+/// and a restore-default action. Hosted inside a flyout; the system file picker cannot
+/// live inside a light-dismiss flyout, so the image request is delegated to the owning
 /// window through <see cref="PickImageRequested"/>.
 /// </summary>
 public sealed partial class WidgetIconCustomizer : UserControl
 {
+    private enum CustomizerTab
+    {
+        Preset = 0,
+        Emoji = 1,
+        Image = 2
+    }
+
     private readonly Random _random = new();
     private WidgetConfig? _config;
+    private List<WidgetPresetIconOption>? _categoryOptions;
+    private List<WidgetPresetIconOption>? _stickerOptions;
 
     /// <summary>Raised after the config was mutated and persisted.</summary>
     public event EventHandler? Changed;
@@ -37,10 +50,20 @@ public sealed partial class WidgetIconCustomizer : UserControl
 
     public WidgetIconCustomizer()
     {
-        InitializeComponent();
+        try
+        {
+            InitializeComponent();
+        }
+        catch (Exception ex)
+        {
+            App.Log($"[WidgetIconCustomizer] InitializeComponent failed: {ex}");
+            throw;
+        }
 
         IconTabSegmented.SelectionChanged += (_, _) =>
-            SelectTab(isEmojiTab: IconTabSegmented.SelectedIndex == 0);
+            SelectTab((CustomizerTab)Math.Clamp(IconTabSegmented.SelectedIndex, 0, 2));
+        PresetCategoriesGrid.ItemClick += PresetCategoriesGrid_ItemClick;
+        PresetStickersGrid.ItemClick += PresetStickersGrid_ItemClick;
         CategoryList.SelectionChanged += CategoryList_SelectionChanged;
         EmojiGrid.ItemClick += EmojiGrid_ItemClick;
         RandomButton.Click += (_, _) => SelectRandomEmoji();
@@ -58,8 +81,11 @@ public sealed partial class WidgetIconCustomizer : UserControl
         LocalizationService localization = App.Current.LocalizationService;
         TitleText.Text = localization.T("Widget.CustomIcon.Title");
         SubtitleText.Text = localization.T("Widget.CustomIcon.Subtitle");
+        PresetTabItem.Content = localization.T("Widget.CustomIcon.TabPreset");
         EmojiTabItem.Content = localization.T("Widget.CustomIcon.TabEmoji");
         ImageTabItem.Content = localization.T("Widget.CustomIcon.TabImage");
+        PresetCategoriesLabel.Text = localization.T("Widget.CustomIcon.PresetCategories");
+        PresetStickersLabel.Text = localization.T("Widget.CustomIcon.PresetStickers");
         RandomButton.Content = localization.T("Widget.CustomIcon.Random");
         ResetButton.Content = localization.T("Widget.CustomIcon.Reset");
         RecentLabel.Text = localization.T("Widget.CustomIcon.Recent");
@@ -67,6 +93,12 @@ public sealed partial class WidgetIconCustomizer : UserControl
         ImageFormatsHint.Text = localization.T("Widget.CustomIcon.ImageHint");
 
         PreviewDefaultIcon.IconKind = ResolveDefaultIconKind(config);
+
+        _categoryOptions = BuildPresetCategoryOptions();
+        _stickerOptions = BuildPresetStickerOptions();
+        PresetCategoriesGrid.ItemsSource = _categoryOptions;
+        PresetStickersGrid.ItemsSource = _stickerOptions;
+
         CategoryList.ItemsSource = BuildCategoryOptions();
         if (CategoryList.Items.Count > 0)
         {
@@ -79,9 +111,73 @@ public sealed partial class WidgetIconCustomizer : UserControl
 
     private static string ResolveDefaultIconKind(WidgetConfig config)
     {
+        string? customKind = WidgetTitleIconCustomization.GetKindOverride(config);
+        if (!string.IsNullOrWhiteSpace(customKind))
+        {
+            return WidgetTitleIconKindNames.ToSettingValue(WidgetTitleIconKindNames.NormalizeKind(customKind));
+        }
+
         return config.WidgetKind == WidgetKind.File
             ? WidgetTitleIconKindNames.FromFileWidget(config.FollowsDefaultStoragePath)
             : WidgetTitleIconKindNames.FromWidgetKind(config.WidgetKind);
+    }
+
+    private static List<WidgetPresetIconOption> BuildPresetCategoryOptions()
+    {
+        LocalizationService localization = App.Current.LocalizationService;
+        WidgetTitleIconKind[] categories =
+        [
+            WidgetTitleIconKind.CategoryDocuments,
+            WidgetTitleIconKind.CategoryImages,
+            WidgetTitleIconKind.CategoryShortcuts,
+            WidgetTitleIconKind.CategoryMedia,
+            WidgetTitleIconKind.CategoryPackages,
+            WidgetTitleIconKind.CategoryOther
+        ];
+
+        return categories
+            .Select(kind =>
+            {
+                string label = localization.T(WidgetTitleIconKindNames.GetLocalizationKey(kind));
+                string assetName = WidgetTitleIconKindNames.GetColorAssetName(kind);
+                var source = new SvgImageSource(new Uri($"ms-appx:///Assets/WidgetTitleIcons/{assetName}.svg"));
+                return new WidgetPresetIconOption(
+                    WidgetTitleIconKindNames.ToSettingValue(kind),
+                    label,
+                    source);
+            })
+            .ToList();
+    }
+
+    private static List<WidgetPresetIconOption> BuildPresetStickerOptions()
+    {
+        LocalizationService localization = App.Current.LocalizationService;
+        WidgetTitleIconKind[] kinds =
+        [
+            WidgetTitleIconKind.ManagedStorage,
+            WidgetTitleIconKind.MappedFolder,
+            WidgetTitleIconKind.Glance,
+            WidgetTitleIconKind.Todo,
+            WidgetTitleIconKind.Music,
+            WidgetTitleIconKind.Weather,
+            WidgetTitleIconKind.Search,
+            WidgetTitleIconKind.QuickCapture,
+            WidgetTitleIconKind.SystemMonitor,
+            WidgetTitleIconKind.Tags
+        ];
+
+        return kinds
+            .Select(kind =>
+            {
+                string label = localization.T(WidgetTitleIconKindNames.GetLocalizationKey(kind));
+                string assetName = WidgetTitleIconKindNames.GetColorAssetName(kind);
+                var source = new SvgImageSource(new Uri($"ms-appx:///Assets/WidgetTitleIcons/{assetName}.svg"));
+                return new WidgetPresetIconOption(
+                    WidgetTitleIconKindNames.ToSettingValue(kind),
+                    label,
+                    source);
+            })
+            .ToList();
     }
 
     private static List<WidgetEmojiCategoryOption> BuildCategoryOptions()
@@ -93,6 +189,22 @@ public sealed partial class WidgetIconCustomizer : UserControl
                 localization.T("Widget.CustomIcon.Category." + category.Id),
                 category.Emojis))
             .ToList();
+    }
+
+    private void PresetCategoriesGrid_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is WidgetPresetIconOption option)
+        {
+            SelectPresetKind(option.Kind);
+        }
+    }
+
+    private void PresetStickersGrid_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is WidgetPresetIconOption option)
+        {
+            SelectPresetKind(option.Kind);
+        }
     }
 
     private void CategoryList_SelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -110,6 +222,26 @@ public sealed partial class WidgetIconCustomizer : UserControl
         {
             SelectEmoji(emoji);
         }
+    }
+
+    private void SelectPresetKind(string kind)
+    {
+        if (_config is null)
+        {
+            return;
+        }
+
+        string? imageFileName = WidgetTitleIconCustomization.GetImageFileNameOverride(_config);
+        WidgetTitleIconCustomization.SetKindOverride(_config, kind);
+        WidgetTitleIconCustomization.SetEmojiOverride(_config, null);
+        WidgetTitleIconCustomization.SetImageOverride(_config, null);
+        if (imageFileName is not null)
+        {
+            WidgetTitleIconAssetStore.Current.DeleteImage(_config.Id, imageFileName);
+        }
+
+        PersistAndNotify();
+        RefreshFromConfig(initializeTabs: false);
     }
 
     private void SelectRandomEmoji()
@@ -145,6 +277,7 @@ public sealed partial class WidgetIconCustomizer : UserControl
 
         string? imageFileName = WidgetTitleIconCustomization.GetImageFileNameOverride(_config);
         WidgetTitleIconCustomization.Clear(_config);
+        WidgetTitleIconCustomization.SetKindOverride(_config, null);
         if (imageFileName is not null)
         {
             WidgetTitleIconAssetStore.Current.DeleteImage(_config.Id, imageFileName);
@@ -182,7 +315,18 @@ public sealed partial class WidgetIconCustomizer : UserControl
 
         if (initializeTabs)
         {
-            SelectTab(isEmojiTab: emoji is not null || imagePath is null);
+            if (emoji is not null)
+            {
+                SelectTab(CustomizerTab.Emoji);
+            }
+            else if (imagePath is not null)
+            {
+                SelectTab(CustomizerTab.Image);
+            }
+            else
+            {
+                SelectTab(CustomizerTab.Preset);
+            }
         }
 
         bool showEmoji = emoji is not null;
@@ -193,9 +337,13 @@ public sealed partial class WidgetIconCustomizer : UserControl
             ? WidgetTitleIconImageSourceFactory.TryCreate(imagePath)
             : null;
         PreviewImage.Visibility = showImage ? Visibility.Visible : Visibility.Collapsed;
+        string resolvedKind = ResolveDefaultIconKind(_config);
+        PreviewDefaultIcon.IconKind = resolvedKind;
         PreviewDefaultIcon.Visibility = showEmoji || showImage
             ? Visibility.Collapsed
             : Visibility.Visible;
+
+        UpdatePresetSelection(resolvedKind);
 
         LocalizationService localization = App.Current.LocalizationService;
         ImagePanelHint.Text = localization.T(
@@ -206,12 +354,38 @@ public sealed partial class WidgetIconCustomizer : UserControl
         ErrorText.Visibility = Visibility.Collapsed;
     }
 
-    private void SelectTab(bool isEmojiTab)
+    private void UpdatePresetSelection(string activeKind)
     {
-        IconTabSegmented.SelectedIndex = isEmojiTab ? 0 : 1;
-        EmojiPanel.Visibility = isEmojiTab ? Visibility.Visible : Visibility.Collapsed;
-        ImagePanel.Visibility = isEmojiTab ? Visibility.Collapsed : Visibility.Visible;
-        RandomButton.Visibility = isEmojiTab ? Visibility.Visible : Visibility.Collapsed;
+        string normalized = WidgetTitleIconKindNames.ToSettingValue(
+            WidgetTitleIconKindNames.NormalizeKind(activeKind));
+
+        WidgetPresetIconOption? catOption = _categoryOptions?.FirstOrDefault(o => o.Kind == normalized);
+        WidgetPresetIconOption? stickerOption = _stickerOptions?.FirstOrDefault(o => o.Kind == normalized);
+
+        if (catOption is not null)
+        {
+            PresetCategoriesGrid.SelectedItem = catOption;
+            PresetStickersGrid.SelectedItem = null;
+        }
+        else if (stickerOption is not null)
+        {
+            PresetStickersGrid.SelectedItem = stickerOption;
+            PresetCategoriesGrid.SelectedItem = null;
+        }
+        else
+        {
+            PresetCategoriesGrid.SelectedItem = null;
+            PresetStickersGrid.SelectedItem = null;
+        }
+    }
+
+    private void SelectTab(CustomizerTab tab)
+    {
+        IconTabSegmented.SelectedIndex = (int)tab;
+        PresetPanel.Visibility = tab == CustomizerTab.Preset ? Visibility.Visible : Visibility.Collapsed;
+        EmojiPanel.Visibility = tab == CustomizerTab.Emoji ? Visibility.Visible : Visibility.Collapsed;
+        ImagePanel.Visibility = tab == CustomizerTab.Image ? Visibility.Visible : Visibility.Collapsed;
+        RandomButton.Visibility = tab == CustomizerTab.Emoji ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private async Task LoadRecentAsync()

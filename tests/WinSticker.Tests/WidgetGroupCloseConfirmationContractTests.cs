@@ -9,14 +9,15 @@ public sealed class WidgetGroupCloseConfirmationContractTests
             "src/WinSticker/Views/ContentWidgetWindow.Commands.cs"));
 
         Assert.Equal(
-            7,
+            8,
             CountOccurrences(
                 source,
                 "AcquireCloseWidgetFlyoutHandoff();"));
         // The fourth acquire is the foreground color picker chain, the fifth
         // is the title-icon customizer chain, the sixth is the background
-        // customizer chain, and the seventh is glance close handoff; all hold
-        // the same handoff across the menu-to-flyout transition.
+        // customizer chain, the seventh is glance close handoff, and the
+        // eighth is search close handoff; all hold the same handoff across
+        // the menu-to-flyout transition.
         Assert.Equal(
             2,
             CountOccurrences(

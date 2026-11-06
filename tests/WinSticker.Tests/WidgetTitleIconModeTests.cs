@@ -58,4 +58,31 @@ public sealed class WidgetTitleIconModeTests
         Assert.Contains("#2764E7", glance, StringComparison.Ordinal);
         Assert.DoesNotContain("id=\"sky\"", glance, StringComparison.Ordinal);
     }
+
+    [Theory]
+    [InlineData(DesktopOrganizationCategoryIds.Documents, WidgetTitleIconKind.CategoryDocuments, "category-documents")]
+    [InlineData(DesktopOrganizationCategoryIds.Images, WidgetTitleIconKind.CategoryImages, "category-images")]
+    [InlineData(DesktopOrganizationCategoryIds.Shortcuts, WidgetTitleIconKind.CategoryShortcuts, "category-shortcuts")]
+    [InlineData(DesktopOrganizationCategoryIds.Media, WidgetTitleIconKind.CategoryMedia, "category-media")]
+    [InlineData(DesktopOrganizationCategoryIds.Packages, WidgetTitleIconKind.CategoryPackages, "category-packages")]
+    [InlineData(DesktopOrganizationCategoryIds.Other, WidgetTitleIconKind.CategoryOther, "category-other")]
+    public void DesktopCategoryIcons_MapAccuratelyAndAssetsExist(
+        string categoryId,
+        WidgetTitleIconKind expectedKind,
+        string expectedAssetName)
+    {
+        Assert.Equal(expectedKind, WidgetTitleIconKindNames.FromCategoryId(categoryId));
+        Assert.Equal(expectedKind, WidgetTitleIconKindNames.NormalizeKind(categoryId));
+        Assert.Equal(expectedKind, WidgetTitleIconKindNames.NormalizeKind(expectedKind.ToString()));
+        Assert.Equal(expectedAssetName, WidgetTitleIconKindNames.GetColorAssetName(expectedKind));
+
+        string assetPath = TestPaths.FromRepository(
+            $"src/WinSticker/Assets/WidgetTitleIcons/{expectedAssetName}.svg");
+        Assert.True(File.Exists(assetPath), $"Asset not found: {assetPath}");
+
+        string svgContent = File.ReadAllText(assetPath);
+        Assert.Contains("width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"", svgContent, StringComparison.Ordinal);
+        Assert.Contains("<svg", svgContent, StringComparison.Ordinal);
+        Assert.Contains("</svg>", svgContent, StringComparison.Ordinal);
+    }
 }

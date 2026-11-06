@@ -395,6 +395,7 @@ public sealed class DesktopOrganizationTests : IDisposable
         WidgetConfig widget = Assert.Single(result.CreatedWidgets);
         DesktopOrganizationRule rule = Assert.Single(settings.Settings.DesktopOrganizationRules);
         Assert.Equal(widget.Id, rule.TargetWidgetId);
+        Assert.Equal(WidgetTitleIconKindNames.CategoryDocuments, WidgetTitleIconCustomization.GetKindOverride(widget));
         Assert.Equal(2, result.History.Items.Count);
         Assert.All(result.History.Items, item => Assert.True(File.Exists(item.DestinationPath)));
         Assert.False(File.Exists(sourceOne));
@@ -411,6 +412,49 @@ public sealed class DesktopOrganizationTests : IDisposable
         Assert.True(File.Exists(sourceTwo));
         Assert.True(organizer.AutoOrganizationSuppressions.TryConsume(sourceOne));
         Assert.True(organizer.AutoOrganizationSuppressions.TryConsume(sourceTwo));
+    }
+
+    [Fact]
+    public async Task Transaction_AssignsCategoryIconKindToMultipleCategoryWidgets()
+    {
+        string desktop = Directory.CreateDirectory(Path.Combine(_root, "multi-cat-desktop")).FullName;
+        string storage = Directory.CreateDirectory(Path.Combine(_root, "multi-cat-storage")).FullName;
+        File.WriteAllText(Path.Combine(desktop, "doc1.pdf"), "content");
+        File.WriteAllText(Path.Combine(desktop, "doc2.docx"), "content");
+        File.WriteAllText(Path.Combine(desktop, "img1.png"), "content");
+        File.WriteAllText(Path.Combine(desktop, "img2.jpg"), "content");
+
+        var scanner = new DesktopOrganizationScanner(
+            new DesktopOrganizationClassifier(),
+            () => desktop,
+            () => string.Empty);
+        DesktopOrganizationScanResult scan = await scanner.ScanAsync();
+        DesktopOrganizationPlan plan = new DesktopOrganizationPlanner(
+            new DesktopOrganizationRuleResolver()).CreatePlan(
+            scan,
+            storage,
+            [],
+            [],
+            cat => cat switch
+            {
+                DesktopOrganizationCategoryIds.Documents => "Documents",
+                DesktopOrganizationCategoryIds.Images => "Images",
+                _ => cat
+            });
+
+        var settings = new SettingsService(Path.Combine(_root, "multi-cat-settings"));
+        var fileService = new FileService();
+        var recovery = new DesktopOrganizationRecoveryStore(Path.Combine(_root, "multi-cat-recovery.json"));
+        var transaction = new DesktopOrganizationTransaction(settings, fileService, recovery);
+
+        DesktopOrganizationExecutionResult result = await transaction.ExecuteAsync(plan);
+
+        Assert.Equal(2, result.CreatedWidgets.Count);
+        WidgetConfig docWidget = Assert.Single(result.CreatedWidgets, w => w.Name == "Documents");
+        WidgetConfig imgWidget = Assert.Single(result.CreatedWidgets, w => w.Name == "Images");
+
+        Assert.Equal(WidgetTitleIconKindNames.CategoryDocuments, WidgetTitleIconCustomization.GetKindOverride(docWidget));
+        Assert.Equal(WidgetTitleIconKindNames.CategoryImages, WidgetTitleIconCustomization.GetKindOverride(imgWidget));
     }
 
     [Fact]

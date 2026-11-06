@@ -7,12 +7,14 @@ namespace WinSticker.Services;
 /// Values live in <see cref="WidgetConfig.Metadata"/> following the same
 /// no-schema-migration rule as the per-widget foreground overrides: an
 /// emoji entry stores the emoji text itself, an image entry stores the
-/// file name inside the widget's asset directory.
+/// file name inside the widget's asset directory, and a kind entry stores
+/// the customized or categorized icon kind name.
 /// </summary>
 public static class WidgetTitleIconCustomization
 {
     public const string EmojiMetadataKey = "TitleIconEmoji";
     public const string ImageMetadataKey = "TitleIconImage";
+    public const string KindMetadataKey = "TitleIconKind";
 
     /// <summary>Base name of the stored icon image, e.g. <c>title-icon.png</c>.</summary>
     public const string ImageFileStem = "title-icon";
@@ -51,6 +53,19 @@ public static class WidgetTitleIconCustomization
         return null;
     }
 
+    public static string? GetKindOverride(WidgetConfig config)
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        if (config.Metadata is not null &&
+            config.Metadata.TryGetValue(KindMetadataKey, out string? value) &&
+            !string.IsNullOrWhiteSpace(value))
+        {
+            return value.Trim();
+        }
+
+        return null;
+    }
+
     public static bool HasCustomIcon(WidgetConfig config) =>
         GetEmojiOverride(config) is not null || GetImageFileNameOverride(config) is not null;
 
@@ -84,6 +99,19 @@ public static class WidgetTitleIconCustomization
         config.Metadata ??= [];
         config.Metadata[ImageMetadataKey] = fileName!;
         Remove(config, EmojiMetadataKey);
+    }
+
+    public static void SetKindOverride(WidgetConfig config, string? kind)
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        if (string.IsNullOrWhiteSpace(kind))
+        {
+            Remove(config, KindMetadataKey);
+            return;
+        }
+
+        config.Metadata ??= [];
+        config.Metadata[KindMetadataKey] = kind.Trim();
     }
 
     public static void Clear(WidgetConfig config)

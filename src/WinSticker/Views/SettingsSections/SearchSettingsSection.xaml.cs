@@ -1,4 +1,4 @@
-﻿using WinSticker.Helpers;
+using WinSticker.Helpers;
 using WinSticker.Models;
 using System.ComponentModel;
 using WinSticker.Contracts;
@@ -25,12 +25,14 @@ public sealed partial class SearchSettingsSection : UserControl
     private nint _ownerWindow;
     private bool _hostActive;
     private bool _observingModel;
+    private readonly DispatcherTimer _surfaceOpacityDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(150) };
 
     public SearchSettingsSection()
     {
         InitializeComponent();
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        _surfaceOpacityDebounceTimer.Tick += SurfaceOpacityDebounceTimer_Tick;
         // Local brush values do not follow theme swaps; re-pin when the
         // realized section's theme flips.
         ActualThemeChanged += (_, _) => ApplyElevatedNoticeSeverityBrushes();
@@ -104,6 +106,7 @@ public sealed partial class SearchSettingsSection : UserControl
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
+        _surfaceOpacityDebounceTimer.Stop();
         if (_viewModel is null) return;
         _viewModel.PropertyChanged -= OnEditorChanged;
         _observingModel = false;
@@ -145,6 +148,18 @@ public sealed partial class SearchSettingsSection : UserControl
                     item.Tag as string,
                     settings.IconAnimation.ToString(),
                     StringComparison.Ordinal));
+            if (SearchSurfaceMaterialComboBox.Items.Count == 0)
+            {
+                PopulateSurfaceMaterialOptions();
+            }
+            SearchSurfaceMaterialComboBox.SelectedItem = SearchSurfaceMaterialComboBox.Items
+                .OfType<ComboBoxItem>()
+                .FirstOrDefault(item => item.Tag is SearchSurfaceMaterialMode mode && mode == settings.SurfaceMaterial);
+            SearchSurfaceOpacitySlider.Value = settings.SurfaceMaterialOpacity;
+            SearchSurfaceOpacityValue.Text = $"{Math.Round(settings.SurfaceMaterialOpacity * 100):0}%";
+            SearchSurfaceOpacityCard.Visibility = settings.SurfaceMaterial == SearchSurfaceMaterialMode.Glass
+                ? Visibility.Visible
+                : Visibility.Collapsed;
             RefreshSearchHotkeyControls();
             UpdateEverythingDashboard(_viewModel.Connection);
             bool canOperate = _viewModel.State.FeatureEnabled && !_viewModel.IsBusy;
@@ -470,4 +485,52 @@ private void UpdateEverythingDashboard(EverythingConnectionSnapshot snapshot)
         _viewModel?.ResetHotkey();
     }
 
+    private void PopulateSurfaceMaterialOptions()
+    {
+        SearchSurfaceMaterialComboBox.Items.Clear();
+        SearchSurfaceMaterialComboBox.Items.Add(new ComboBoxItem
+        {
+            Content = Localization.T("Settings.Search.Surface.FollowSystem"),
+            Tag = SearchSurfaceMaterialMode.FollowSystem
+        });
+        SearchSurfaceMaterialComboBox.Items.Add(new ComboBoxItem
+        {
+            Content = Localization.T("Settings.Search.Surface.Transparent"),
+            Tag = SearchSurfaceMaterialMode.Transparent
+        });
+        SearchSurfaceMaterialComboBox.Items.Add(new ComboBoxItem
+        {
+            Content = Localization.T("Settings.Search.Surface.Glass"),
+            Tag = SearchSurfaceMaterialMode.Glass
+        });
+    }
+
+    private void SearchSurfaceMaterialComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isLoading || !IsLoaded || _viewModel is null) return;
+        if (SearchSurfaceMaterialComboBox.SelectedItem is ComboBoxItem { Tag: SearchSurfaceMaterialMode mode })
+        {
+            _viewModel.UpdatePreferences(new(SurfaceMaterial: mode));
+            SearchSurfaceOpacityCard.Visibility = mode == SearchSurfaceMaterialMode.Glass
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+        }
+    }
+
+    private void SearchSurfaceOpacitySlider_ValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+    {
+        if (_isLoading || !IsLoaded || _viewModel is null) return;
+        double value = Math.Clamp(e.NewValue, 0.05, 1.0);
+        SearchSurfaceOpacityValue.Text = $"{Math.Round(value * 100):0}%";
+        _surfaceOpacityDebounceTimer.Stop();
+        _surfaceOpacityDebounceTimer.Start();
+    }
+
+    private void SurfaceOpacityDebounceTimer_Tick(object? sender, object e)
+    {
+        _surfaceOpacityDebounceTimer.Stop();
+        if (_viewModel is null) return;
+        double value = Math.Clamp(SearchSurfaceOpacitySlider.Value, 0.05, 1.0);
+        _viewModel.UpdatePreferences(new(SurfaceMaterialOpacity: value));
+    }
 }

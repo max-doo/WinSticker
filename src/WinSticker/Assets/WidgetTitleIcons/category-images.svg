@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <defs>
+    <!-- 外框与天空剪裁 -->
+    <clipPath id="img_frame_clip">
+      <rect x="2.5" y="3" width="15" height="14" rx="2.8" />
+    </clipPath>
+    <!-- 天空渐变 -->
+    <linearGradient id="img_sky" x1="10" y1="3" x2="10" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DD3FC" />
+      <stop offset="0.6" stop-color="#38BDF8" />
+      <stop offset="1" stop-color="#0284C7" />
+    </linearGradient>
+    <!-- 日轮渐变 -->
+    <linearGradient id="img_sun" x1="13.5" y1="4" x2="13.5" y2="8.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE047" />
+      <stop offset="1" stop-color="#F97316" />
+    </linearGradient>
+    <!-- 远山渐变 -->
+    <linearGradient id="img_back_mount" x1="13" y1="8" x2="13" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818CF8" />
+      <stop offset="1" stop-color="#4338CA" />
+    </linearGradient>
+    <!-- 近山渐变 -->
+    <linearGradient id="img_front_mount" x1="6.5" y1="9" x2="6.5" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399" />
+      <stop offset="1" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#img_frame_clip)">
+    <!-- 天空底色 -->
+    <rect x="2.5" y="3" width="15" height="14" fill="url(#img_sky)" />
+    <!-- 太阳 -->
+    <circle cx="13.5" cy="6.2" r="2.2" fill="url(#img_sun)" />
+    <!-- 远山 -->
+    <path d="M7 17 L12.2 10.2 C12.6 9.7 13.4 9.7 13.8 10.2 L18 15.5 L18 17 Z" fill="url(#img_back_mount)" />
+    <!-- 近山 -->
+    <path d="M2.5 17 L2.5 14 L5.6 9.8 C6 9.3 6.8 9.3 7.2 9.8 L12.8 17 Z" fill="url(#img_front_mount)" />
+  </g>
+
+  <!-- 外边框高光描边增强立体感 -->
+  <rect x="2.5" y="3" width="15" height="14" rx="2.8" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="0.8" />
+</svg>

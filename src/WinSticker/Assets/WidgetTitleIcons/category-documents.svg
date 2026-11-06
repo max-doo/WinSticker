@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <defs>
+    <linearGradient id="doc_surface" x1="4" y1="2.5" x2="16" y2="17.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8" />
+      <stop offset="0.5" stop-color="#0284C7" />
+      <stop offset="1" stop-color="#0369A1" />
+    </linearGradient>
+    <linearGradient id="doc_fold" x1="11.5" y1="2.5" x2="16" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BAE6FD" />
+      <stop offset="1" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="doc_fold_shadow" x1="12" y1="6" x2="10.5" y2="4.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#000000" stop-opacity="0.25" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <!-- 主纸张 -->
+  <path d="M5.5 2.5 C4.4 2.5 3.5 3.4 3.5 4.5 L3.5 15.5 C3.5 16.6 4.4 17.5 5.5 17.5 L14.5 17.5 C15.6 17.5 16.5 16.6 16.5 15.5 L16.5 7 L12 2.5 Z" fill="url(#doc_surface)" />
+  <!-- 折角背阴影 -->
+  <path d="M12 2.5 L12 6 C12 6.55 12.45 7 13 7 L16.5 7 Z" fill="url(#doc_fold_shadow)" />
+  <!-- 折角 -->
+  <path d="M12 2.5 L12 5.5 C12 6.33 12.67 7 13.5 7 L16.5 7 Z" fill="url(#doc_fold)" />
+  <!-- 文本线条 -->
+  <rect x="6" y="8.5" width="8" height="1.2" rx="0.6" fill="#FFFFFF" fill-opacity="0.95" />
+  <rect x="6" y="11" width="8" height="1.2" rx="0.6" fill="#FFFFFF" fill-opacity="0.75" />
+  <rect x="6" y="13.5" width="5.5" height="1.2" rx="0.6" fill="#FFFFFF" fill-opacity="0.6" />
+</svg>

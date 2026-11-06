@@ -61,6 +61,11 @@ public sealed partial class SearchWidgetContent : UserControl, IDisposable
         }
 
         _localizationService.LanguageChanged += OnLanguageChanged;
+        if (_settingsService is not null)
+        {
+            _settingsService.SettingsChanged += OnSettingsChanged;
+            _settingsService.AppearancePreviewChanged += OnSettingsChanged;
+        }
         _externalSubscriptionsAttached = true;
         SynchronizeHistoryServiceSubscription();
     }
@@ -73,6 +78,11 @@ public sealed partial class SearchWidgetContent : UserControl, IDisposable
         }
 
         _localizationService.LanguageChanged -= OnLanguageChanged;
+        if (_settingsService is not null)
+        {
+            _settingsService.SettingsChanged -= OnSettingsChanged;
+            _settingsService.AppearancePreviewChanged -= OnSettingsChanged;
+        }
         if (_subscribedHistoryService is not null)
         {
             _subscribedHistoryService.RecentQueriesChanged -= OnHistoryChanged;
@@ -236,6 +246,20 @@ public sealed partial class SearchWidgetContent : UserControl, IDisposable
         UpdateSearchIcon();
     }
 
+    private void OnSettingsChanged()
+    {
+        if (_isDisposed) return;
+        if (DispatcherQueue.HasThreadAccess)
+        {
+            UpdateContent();
+            return;
+        }
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (!_isDisposed) UpdateContent();
+        });
+    }
+
     private void UpdateSearchIcon()
     {
         SearchIcon.Mode = _settingsService?.Settings.WidgetTitleIconMode
@@ -353,9 +377,20 @@ public sealed partial class SearchWidgetContent : UserControl, IDisposable
             HistoryArea.Visibility = historyVisibility;
         }
 
-        if (HotkeyBadge.Visibility != hotkeyVisibility)
+        if (HotkeyBadgeContainer.Visibility != hotkeyVisibility)
         {
-            HotkeyBadge.Visibility = hotkeyVisibility;
+            HotkeyBadgeContainer.Visibility = hotkeyVisibility;
+        }
+
+        if (historyVisibility == Visibility.Collapsed)
+        {
+            Grid.SetRowSpan(SearchBarButton, 2);
+            SearchBarButton.VerticalAlignment = VerticalAlignment.Center;
+        }
+        else
+        {
+            Grid.SetRowSpan(SearchBarButton, 1);
+            SearchBarButton.VerticalAlignment = VerticalAlignment.Top;
         }
     }
 

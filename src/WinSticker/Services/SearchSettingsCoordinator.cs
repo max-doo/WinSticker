@@ -88,7 +88,8 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
         SearchSettingsSlice search = _settings.Settings.Search;
         return new(search.SearchEverythingEnabled, search.SearchEverythingAdvancedSyntaxEnabled,
             search.SearchIncludeWinStickerContent, search.SearchShowRecommendations,
-            search.SearchDefaultTab, search.SearchAppIconAnimation);
+            search.SearchDefaultTab, search.SearchAppIconAnimation,
+            search.SearchSurfaceMaterial, search.SearchSurfaceMaterialOpacity);
     }
 
     public async Task SetEnabledAsync(bool enabled, bool reveal = true,
@@ -198,9 +199,16 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
             search.SearchDefaultTab = tab is "all" or "app" or "file" or "winsticker" ? tab : "all";
         }
         if (change.IconAnimation is { } animation) search.SearchAppIconAnimation = Math.Clamp(animation, 0, 3);
+        if (change.SurfaceMaterial is { } material) search.SearchSurfaceMaterial = material;
+        if (change.SurfaceMaterialOpacity is { } opacity) search.SearchSurfaceMaterialOpacity = Math.Clamp(opacity, 0.05, 1.0);
         SearchPreferences after = ReadPreferences();
         if (before == after) return;
         _settings.SaveDebounced();
+        if (before.SurfaceMaterial != after.SurfaceMaterial ||
+            Math.Abs(before.SurfaceMaterialOpacity - after.SurfaceMaterialOpacity) > 0.001)
+        {
+            _settings.NotifyAppearancePreviewNow();
+        }
         if (before.IncludeWinStickerContent != after.IncludeWinStickerContent)
             _setContentSearchEnabled(after.IncludeWinStickerContent);
     }

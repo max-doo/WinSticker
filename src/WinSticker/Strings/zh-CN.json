@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "新建待办",
   "Todo.Draft.Create": "创建",
   "Todo.Draft.DiscardTitle": "放弃这次创建？",
@@ -2634,7 +2634,10 @@
   "Widget.Foreground.ContrastHint": "浅色文字在浅色背景或浅色内容上会难以阅读；深色背景选浅色，浅色背景选深色",
   "Widget.CustomIcon.MenuLabel": "自定义图标…",
   "Widget.CustomIcon.Title": "自定义图标",
-  "Widget.CustomIcon.Subtitle": "为这个贴纸选择表情或图片",
+  "Widget.CustomIcon.Subtitle": "为这个贴纸选择图标、表情或图片",
+  "Widget.CustomIcon.TabPreset": "图标",
+  "Widget.CustomIcon.PresetCategories": "桌面分类",
+  "Widget.CustomIcon.PresetStickers": "贴纸类型",
   "Widget.CustomIcon.TabEmoji": "表情",
   "Widget.CustomIcon.TabImage": "图片",
   "Widget.CustomIcon.Random": "随机",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "剪贴板设置",
   "Settings.Clipboard.Open.Description": "管理便签和快捷面板共用的剪贴板历史",
   "Settings.Clipboard.RetentionGroup": "保留与清理",
-  "Settings.QuickCapture.ResetDialogBody": "这会删除全部便签、剪贴板历史及收藏，停止剪贴板记录，并关闭便签贴纸、恢复其默认设置。此操作不可撤消。"
+  "Settings.QuickCapture.ResetDialogBody": "这会删除全部便签、剪贴板历史及收藏，停止剪贴板记录，并关闭便签贴纸、恢复其默认设置。此操作不可撤消。",
+  "Search.Surface.FollowSystem": "跟随系统",
+  "Settings.Search.Surface.Transparent": "透明",
+  "Search.Surface.Transparent": "透明",
+  "Settings.Search.Surface.FollowSystem": "跟随系统",
+  "Settings.Search.Surface.TransparencyDescription": "仅对「磨砂玻璃」生效，越低越通透",
+  "Settings.Search.Surface.Title": "背景材质",
+  "Search.Surface.Glass": "玻璃",
+  "Settings.Search.Surface.Transparency": "玻璃不透明度",
+  "Settings.Search.SurfaceGroup.Title": "贴纸背景与透明",
+  "Settings.Search.SurfaceGroup.Description": "自定义桌面搜索贴纸的背景材质与透明度",
+  "Search.Surface.Title": "背景材质",
+  "Settings.Search.Surface.Glass": "磨砂玻璃"
 }

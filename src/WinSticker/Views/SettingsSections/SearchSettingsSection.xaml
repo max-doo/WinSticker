@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <UserControl
     x:Class="WinSticker.Views.SettingsSections.SearchSettingsSection"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -293,6 +293,44 @@
                     </ComboBoxItem>
                 </ComboBox>
             </toolkit:SettingsCard>
+
+            <!-- Sticker surface material (Background and Transparency) -->
+            <toolkit:SettingsExpander
+                x:Name="SearchSurfaceExpander"
+                IsExpanded="False"
+                svc:Localized.DescriptionKey="Settings.Search.SurfaceGroup.Description"
+                svc:Localized.HeaderKey="Settings.Search.SurfaceGroup.Title">
+                <toolkit:SettingsExpander.HeaderIcon>
+                    <FontIcon Glyph="&#xE790;" />
+                </toolkit:SettingsExpander.HeaderIcon>
+                <ComboBox svc:Localized.AutomationNameKey="Settings.Search.Surface.Title"
+                    x:Name="SearchSurfaceMaterialComboBox"
+                    Width="220"
+                    MaxDropDownHeight="240"
+                    SelectionChanged="SearchSurfaceMaterialComboBox_SelectionChanged" />
+                <toolkit:SettingsExpander.Items>
+                    <toolkit:SettingsCard
+                        x:Name="SearchSurfaceOpacityCard"
+                        HorizontalContentAlignment="Right"
+                        Visibility="Collapsed"
+                        svc:Localized.DescriptionKey="Settings.Search.Surface.TransparencyDescription"
+                        svc:Localized.HeaderKey="Settings.Search.Surface.Transparency">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock
+                                x:Name="SearchSurfaceOpacityValue"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource SettingValueTextStyle}" />
+                            <Slider svc:Localized.AutomationNameKey="Settings.Search.Surface.Transparency"
+                                x:Name="SearchSurfaceOpacitySlider"
+                                Width="190"
+                                Minimum="0.05"
+                                Maximum="1"
+                                StepFrequency="0.01"
+                                ValueChanged="SearchSurfaceOpacitySlider_ValueChanged" />
+                        </StackPanel>
+                    </toolkit:SettingsCard>
+                </toolkit:SettingsExpander.Items>
+            </toolkit:SettingsExpander>
 
         </StackPanel>
     </StackPanel>

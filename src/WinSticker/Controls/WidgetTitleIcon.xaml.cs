@@ -347,6 +347,12 @@ public sealed partial class WidgetTitleIcon : UserControl
                 WidgetTitleIconKind.Tags => "FilledTagsPath",
                 WidgetTitleIconKind.Search => "FilledSearchPath",
                 WidgetTitleIconKind.SystemMonitor => "FilledSystemMonitorPath",
+                WidgetTitleIconKind.CategoryDocuments => "FilledCategoryDocumentsPath",
+                WidgetTitleIconKind.CategoryImages => "FilledCategoryImagesPath",
+                WidgetTitleIconKind.CategoryShortcuts => "FilledCategoryShortcutsPath",
+                WidgetTitleIconKind.CategoryMedia => "FilledCategoryMediaPath",
+                WidgetTitleIconKind.CategoryPackages => "FilledCategoryPackagesPath",
+                WidgetTitleIconKind.CategoryOther => "FilledCategoryOtherPath",
                 _ => "FilledDefaultPath"
             }
             : kind switch
@@ -360,6 +366,12 @@ public sealed partial class WidgetTitleIcon : UserControl
                 WidgetTitleIconKind.Tags => "LineTagsPath",
                 WidgetTitleIconKind.Search => "LineSearchPath",
                 WidgetTitleIconKind.SystemMonitor => "LineSystemMonitorPath",
+                WidgetTitleIconKind.CategoryDocuments => "LineCategoryDocumentsPath",
+                WidgetTitleIconKind.CategoryImages => "LineCategoryImagesPath",
+                WidgetTitleIconKind.CategoryShortcuts => "LineCategoryShortcutsPath",
+                WidgetTitleIconKind.CategoryMedia => "LineCategoryMediaPath",
+                WidgetTitleIconKind.CategoryPackages => "LineCategoryPackagesPath",
+                WidgetTitleIconKind.CategoryOther => "LineCategoryOtherPath",
                 _ => "LineDefaultPath"
             };
 
@@ -389,7 +401,13 @@ public sealed partial class WidgetTitleIcon : UserControl
             or WidgetTitleIconKind.QuickCapture
             or WidgetTitleIconKind.Todo
             or WidgetTitleIconKind.Music
-            or WidgetTitleIconKind.Search;
+            or WidgetTitleIconKind.Search
+            or WidgetTitleIconKind.CategoryDocuments
+            or WidgetTitleIconKind.CategoryImages
+            or WidgetTitleIconKind.CategoryShortcuts
+            or WidgetTitleIconKind.CategoryMedia
+            or WidgetTitleIconKind.CategoryPackages
+            or WidgetTitleIconKind.CategoryOther;
     }
 
     private void ApplyLegacyGlyphFallback()

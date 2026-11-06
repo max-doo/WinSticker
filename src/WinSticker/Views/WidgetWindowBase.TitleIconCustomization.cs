@@ -32,7 +32,7 @@ public abstract partial class WidgetWindowBase
     /// refresh. Decoded sources are memoized per path so appearance refreshes
     /// reuse the surface instead of reallocating an ImageSource each time.
     /// </summary>
-    protected void ApplyCustomTitleIcon()
+    protected virtual void ApplyCustomTitleIcon()
     {
         WidgetShell shell = WidgetShellControl;
         string? emoji = WidgetTitleIconCustomization.GetEmojiOverride(Config);
@@ -42,6 +42,18 @@ public abstract partial class WidgetWindowBase
                 Config.Id,
                 WidgetTitleIconCustomization.GetImageFileNameOverride(Config)))
             : null;
+
+        string? kindOverride = WidgetTitleIconCustomization.GetKindOverride(Config);
+        if (!string.IsNullOrWhiteSpace(kindOverride))
+        {
+            shell.TitleIconKind = WidgetTitleIconKindNames.ToSettingValue(WidgetTitleIconKindNames.NormalizeKind(kindOverride));
+        }
+        else
+        {
+            shell.TitleIconKind = Config.WidgetKind == WidgetKind.File
+                ? WidgetTitleIconKindNames.FromFileWidget(Config.FollowsDefaultStoragePath)
+                : WidgetTitleIconKindNames.FromWidgetKind(Config.WidgetKind);
+        }
     }
 
     /// <summary>

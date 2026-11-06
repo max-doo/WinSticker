@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "Nouvelle tâche",
   "Todo.Draft.Create": "Créer",
   "Todo.Draft.DiscardTitle": "Abandonner cette tâche ?",
@@ -2606,7 +2606,10 @@
   "Widget.Foreground.ContrastHint": "Un texte clair est difficile à lire sur un fond ou un contenu clair ; choisissez un texte clair pour les fonds sombres et sombre pour les fonds clairs",
   "Widget.CustomIcon.MenuLabel": "Personnaliser l'icône…",
   "Widget.CustomIcon.Title": "Personnaliser l'icône",
-  "Widget.CustomIcon.Subtitle": "Choisir un emoji ou une image pour ce sticker",
+  "Widget.CustomIcon.Subtitle": "Choisissez une icône, un emoji ou une image pour ce widget",
+  "Widget.CustomIcon.TabPreset": "Icônes",
+  "Widget.CustomIcon.PresetCategories": "Catégories de bureau",
+  "Widget.CustomIcon.PresetStickers": "Types de widget",
   "Widget.CustomIcon.TabEmoji": "Emoji",
   "Widget.CustomIcon.TabImage": "Image",
   "Widget.CustomIcon.Random": "Aléatoire",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "Paramètres du presse-papiers",
   "Settings.Clipboard.Open.Description": "Gérez l’historique partagé entre les notes et le panneau rapide",
   "Settings.Clipboard.RetentionGroup": "Conservation et nettoyage",
-  "Settings.QuickCapture.ResetDialogBody": "Toutes les notes, l’historique du presse-papiers et les favoris seront supprimés. L’enregistrement s’arrêtera et le widget de notes sera fermé et réinitialisé. Cette action est irréversible."
+  "Settings.QuickCapture.ResetDialogBody": "Toutes les notes, l’historique du presse-papiers et les favoris seront supprimés. L’enregistrement s’arrêtera et le widget de notes sera fermé et réinitialisé. Cette action est irréversible.",
+  "Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.Transparent": "Transparent",
+  "Search.Surface.Transparent": "Transparent",
+  "Settings.Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.TransparencyDescription": "Only applies to Frosted glass, lower is more transparent",
+  "Settings.Search.Surface.Title": "Background Material",
+  "Search.Surface.Glass": "Glass",
+  "Settings.Search.Surface.Transparency": "Glass opacity",
+  "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
+  "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
+  "Search.Surface.Title": "Background material",
+  "Settings.Search.Surface.Glass": "Frosted glass"
 }

@@ -71,7 +71,8 @@ public sealed class AppSettingsFacadeNarrowingContractTests
         // tab visibility; additive — absent files deserialize to the shown
         // default true).
         // +1 = schema v16 clipboard retention days.
-        Assert.Equal(252, Passthroughs.Length);
+        // +2 = SearchSurfaceMaterial + SearchSurfaceMaterialOpacity (desktop search surface customization).
+        Assert.Equal(254, Passthroughs.Length);
         Assert.Equal(13, SliceAccessors.Length);
     }
 
@@ -90,7 +91,7 @@ public sealed class AppSettingsFacadeNarrowingContractTests
         Assert.True(
             SerializedMemberNames.SetEquals(expected),
             "Serialized member set must equal schemaVersion + the 251 passthrough wire names.");
-        Assert.Equal(253, SerializedMemberNames.Count);
+        Assert.Equal(255, SerializedMemberNames.Count);
     }
 
     [Fact]

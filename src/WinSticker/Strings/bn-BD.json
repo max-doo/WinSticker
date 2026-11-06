@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "নতুন কাজ",
   "Todo.Draft.Create": "তৈরি করুন",
   "Todo.Draft.DiscardTitle": "এই কাজটি বাতিল করবেন?",
@@ -2606,7 +2606,10 @@
   "Widget.Foreground.ContrastHint": "হালকা রঙের লেখা হালকা পটভূমি বা হালকা কনটেন্টের ওপর পড়া কঠিন; গাঢ় পটভূমিতে হালকা, হালকা পটভূমিতে গাঢ় রঙ বেছে নিন",
   "Widget.CustomIcon.MenuLabel": "আইকন কাস্টমাইজ করুন…",
   "Widget.CustomIcon.Title": "আইকন কাস্টমাইজ করুন",
-  "Widget.CustomIcon.Subtitle": "এই sticker জন্য একটি ইমোজি বা ছবি বেছে নিন",
+  "Widget.CustomIcon.Subtitle": "এই স্টিকারের জন্য একটি আইকন, ইমোজি বা ছবি বেছে নিন",
+  "Widget.CustomIcon.TabPreset": "আইকন",
+  "Widget.CustomIcon.PresetCategories": "ডেস্কটপ বিভাগ",
+  "Widget.CustomIcon.PresetStickers": "স্টিকারের ধরন",
   "Widget.CustomIcon.TabEmoji": "ইমোজি",
   "Widget.CustomIcon.TabImage": "ছবি",
   "Widget.CustomIcon.Random": "এলোমেলো",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "ক্লিপবোর্ড সেটিংস",
   "Settings.Clipboard.Open.Description": "নোট ও দ্রুত প্যানেলের যৌথ ইতিহাস পরিচালনা করুন",
   "Settings.Clipboard.RetentionGroup": "সংরক্ষণ ও পরিষ্কার",
-  "Settings.QuickCapture.ResetDialogBody": "সব নোট, ক্লিপবোর্ডের ইতিহাস ও পছন্দের আইটেম মুছে যাবে, রেকর্ডিং বন্ধ হবে এবং নোট উইজেট বন্ধ হয়ে রিসেট হবে। এই কাজ ফিরিয়ে নেওয়া যাবে না।"
+  "Settings.QuickCapture.ResetDialogBody": "সব নোট, ক্লিপবোর্ডের ইতিহাস ও পছন্দের আইটেম মুছে যাবে, রেকর্ডিং বন্ধ হবে এবং নোট উইজেট বন্ধ হয়ে রিসেট হবে। এই কাজ ফিরিয়ে নেওয়া যাবে না।",
+  "Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.Transparent": "Transparent",
+  "Search.Surface.Transparent": "Transparent",
+  "Settings.Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.TransparencyDescription": "Only applies to Frosted glass, lower is more transparent",
+  "Settings.Search.Surface.Title": "Background Material",
+  "Search.Surface.Glass": "Glass",
+  "Settings.Search.Surface.Transparency": "Glass opacity",
+  "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
+  "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
+  "Search.Surface.Title": "Background material",
+  "Settings.Search.Surface.Glass": "Frosted glass"
 }

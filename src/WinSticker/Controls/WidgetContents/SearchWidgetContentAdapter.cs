@@ -10,8 +10,10 @@ namespace WinSticker.Controls.WidgetContents;
 /// </summary>
 public sealed class SearchWidgetContentAdapter :
     WidgetContentAdapterBase,
-    IWidgetResponsiveLayoutContent
+    IWidgetResponsiveLayoutContent,
+    IWidgetSurfaceAppearanceSource
 {
+    private readonly SettingsService? _settingsService;
     private EventHandler? _searchRequested;
 
     public SearchWidgetContentAdapter(
@@ -26,6 +28,13 @@ public sealed class SearchWidgetContentAdapter :
         if (config.WidgetKind != WidgetKind.Search)
         {
             throw new ArgumentException("Search content requires a Search widget config.", nameof(config));
+        }
+
+        _settingsService = settingsService;
+        if (_settingsService is not null)
+        {
+            _settingsService.SettingsChanged += OnSettingsChanged;
+            _settingsService.AppearancePreviewChanged += OnSettingsChanged;
         }
     }
 
@@ -106,8 +115,44 @@ public sealed class SearchWidgetContentAdapter :
         }
     }
 
+    // ── IWidgetSurfaceAppearanceSource ─────────────────────────
+    public string? SurfaceMaterialTypeOverride =>
+        _settingsService?.Settings.Search.SearchSurfaceMaterial switch
+        {
+            SearchSurfaceMaterialMode.Transparent => SettingsService.WidgetMaterialTypeNone,
+            SearchSurfaceMaterialMode.Glass => SettingsService.WidgetMaterialTypeAcrylic,
+            _ => null
+        };
+
+    public double? SurfaceOpacityOverride =>
+        _settingsService?.Settings.Search.SearchSurfaceMaterial switch
+        {
+            SearchSurfaceMaterialMode.Transparent => 0.0,
+            SearchSurfaceMaterialMode.Glass => Math.Clamp(
+                _settingsService.Settings.Search.SearchSurfaceMaterialOpacity,
+                0.05,
+                1.0),
+            _ => null
+        };
+
+    public bool SuppressSurfaceChrome =>
+        _settingsService?.Settings.Search.SearchSurfaceMaterial == SearchSurfaceMaterialMode.Transparent;
+
+    public event EventHandler? SurfaceAppearanceChanged;
+
+    private void OnSettingsChanged()
+    {
+        SurfaceAppearanceChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     protected override void Dispose(bool disposing)
     {
+        if (_settingsService is not null)
+        {
+            _settingsService.SettingsChanged -= OnSettingsChanged;
+            _settingsService.AppearancePreviewChanged -= OnSettingsChanged;
+        }
+
         if (MaterializedView is SearchWidgetContent content)
         {
             content.SearchRequested -= Content_SearchRequested;

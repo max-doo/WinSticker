@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "新しいタスク",
   "Todo.Draft.Create": "作成",
   "Todo.Draft.DiscardTitle": "作成を破棄しますか？",
@@ -2606,7 +2606,10 @@
   "Widget.Foreground.ContrastHint": "明るい文字は明るい背景や明るい内容の上では読みにくくなります。暗い背景には明るい文字を、明るい背景には暗い文字を選んでください",
   "Widget.CustomIcon.MenuLabel": "アイコンをカスタマイズ…",
   "Widget.CustomIcon.Title": "アイコンをカスタマイズ",
-  "Widget.CustomIcon.Subtitle": "このstickerの絵文字か画像を選びます",
+  "Widget.CustomIcon.Subtitle": "このステッカーのアイコン、絵文字、または画像を選択",
+  "Widget.CustomIcon.TabPreset": "アイコン",
+  "Widget.CustomIcon.PresetCategories": "デスクトップ分類",
+  "Widget.CustomIcon.PresetStickers": "ステッカーの種類",
   "Widget.CustomIcon.TabEmoji": "絵文字",
   "Widget.CustomIcon.TabImage": "画像",
   "Widget.CustomIcon.Random": "ランダム",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "クリップボード設定",
   "Settings.Clipboard.Open.Description": "メモとクイックパネルで共有する履歴を管理します",
   "Settings.Clipboard.RetentionGroup": "保存と消去",
-  "Settings.QuickCapture.ResetDialogBody": "すべてのメモ、クリップボード履歴、お気に入りを削除し、記録を停止して、メモウィジェットを閉じて初期化します。この操作は取り消せません。"
+  "Settings.QuickCapture.ResetDialogBody": "すべてのメモ、クリップボード履歴、お気に入りを削除し、記録を停止して、メモウィジェットを閉じて初期化します。この操作は取り消せません。",
+  "Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.Transparent": "Transparent",
+  "Search.Surface.Transparent": "Transparent",
+  "Settings.Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.TransparencyDescription": "Only applies to Frosted glass, lower is more transparent",
+  "Settings.Search.Surface.Title": "Background Material",
+  "Search.Surface.Glass": "Glass",
+  "Settings.Search.Surface.Transparency": "Glass opacity",
+  "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
+  "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
+  "Search.Surface.Title": "Background material",
+  "Settings.Search.Surface.Glass": "Frosted glass"
 }

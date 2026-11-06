@@ -83,6 +83,7 @@ public sealed partial class ContentWidgetWindow
         _titleViewModel.SetConfig(config);
         ApplyTitleIdentity(config, descriptor, content);
         AttachGlanceSurfaceDrag(content.View);
+        AttachSearchSurfaceDrag(content.View);
         AttachGlanceScaleEnforcement(content);
         AttachCompactPresentationSource(content);
         AttachFeedbackSource(content);

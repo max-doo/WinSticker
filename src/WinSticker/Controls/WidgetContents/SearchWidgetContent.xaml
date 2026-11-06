@@ -9,6 +9,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:models="using:WinSticker.Models"
     Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+    Background="Transparent"
     mc:Ignorable="d"
     xmlns:svc="using:WinSticker.Services">
 
@@ -76,6 +77,7 @@
 
     <Grid
         x:Name="RootGrid"
+        Background="Transparent"
         Padding="12,14,12,10"
         SizeChanged="RootGrid_SizeChanged">
         <Grid.RowDefinitions>
@@ -104,18 +106,24 @@
 
                 <TextBlock
                     x:Name="PlaceholderText"
+                    helpers:WidgetTextShadow.Cast="True"
                     Grid.Column="1"
                     VerticalAlignment="Center"
                     FontSize="12.5"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     TextTrimming="CharacterEllipsis" />
 
-                <TextBlock
-                    x:Name="HotkeyBadge"
+                <Border
+                    x:Name="HotkeyBadgeContainer"
                     Grid.Column="2"
-                    VerticalAlignment="Center"
-                    FontSize="9.5"
-                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        x:Name="HotkeyBadge"
+                        helpers:WidgetTextShadow.Cast="True"
+                        VerticalAlignment="Center"
+                        FontSize="9.5"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </Border>
             </Grid>
         </Button>
 
@@ -131,6 +139,7 @@
 
             <TextBlock
                 x:Name="HistorySectionTitle"
+                helpers:WidgetTextShadow.Cast="True"
                 Margin="3,0,0,0"
                 VerticalAlignment="Center"
                 FontSize="10.5"
@@ -219,6 +228,7 @@
                             Glyph="&#xE81C;" />
                         <TextBlock
                             x:Name="EmptyStateHintText"
+                            helpers:WidgetTextShadow.Cast="True"
                             VerticalAlignment="Center"
                             FontSize="10.5"
                             Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
@@ -236,6 +246,7 @@
                 Visibility="Collapsed">
                 <TextBlock
                     x:Name="ClearHistoryLabel"
+                    helpers:WidgetTextShadow.Cast="True"
                     FontSize="10.5"
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </Button>

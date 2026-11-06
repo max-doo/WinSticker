@@ -64,11 +64,105 @@
             </StackPanel>
         </Grid>
 
-        <!-- Emoji / Image segmented tabs -->
+        <!-- Preset / Emoji / Image segmented tabs -->
         <toolkit:Segmented x:Name="IconTabSegmented" HorizontalAlignment="Stretch">
+            <toolkit:SegmentedItem x:Name="PresetTabItem" HorizontalAlignment="Stretch" />
             <toolkit:SegmentedItem x:Name="EmojiTabItem" HorizontalAlignment="Stretch" />
             <toolkit:SegmentedItem x:Name="ImageTabItem" HorizontalAlignment="Stretch" />
         </toolkit:Segmented>
+
+        <!-- Preset Icons panel -->
+        <ScrollViewer x:Name="PresetPanel" MaxHeight="280" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="10">
+                <TextBlock
+                    x:Name="PresetCategoriesLabel"
+                    FontSize="11"
+                    Opacity="0.7"
+                    FontWeight="SemiBold" />
+                <GridView
+                    x:Name="PresetCategoriesGrid"
+                    IsItemClickEnabled="True"
+                    SelectionMode="Single"
+                    ScrollViewer.VerticalScrollMode="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                    <GridView.ItemContainerTransitions>
+                        <TransitionCollection />
+                    </GridView.ItemContainerTransitions>
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="local:WidgetPresetIconOption">
+                            <Border
+                                Width="92"
+                                Height="54"
+                                Padding="6,4"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
+                                    <Image
+                                        Width="22"
+                                        Height="22"
+                                        HorizontalAlignment="Center"
+                                        Stretch="Uniform"
+                                        Source="{x:Bind IconSource}" />
+                                    <TextBlock
+                                        helpers:WidgetTextShadow.Cast="False"
+                                        Text="{x:Bind Label}"
+                                        FontSize="11"
+                                        MaxLines="1"
+                                        TextTrimming="CharacterEllipsis"
+                                        HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+
+                <TextBlock
+                    x:Name="PresetStickersLabel"
+                    FontSize="11"
+                    Opacity="0.7"
+                    FontWeight="SemiBold" />
+                <GridView
+                    x:Name="PresetStickersGrid"
+                    IsItemClickEnabled="True"
+                    SelectionMode="Single"
+                    ScrollViewer.VerticalScrollMode="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                    <GridView.ItemContainerTransitions>
+                        <TransitionCollection />
+                    </GridView.ItemContainerTransitions>
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="local:WidgetPresetIconOption">
+                            <Border
+                                Width="92"
+                                Height="54"
+                                Padding="6,4"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
+                                    <Image
+                                        Width="22"
+                                        Height="22"
+                                        HorizontalAlignment="Center"
+                                        Stretch="Uniform"
+                                        Source="{x:Bind IconSource}" />
+                                    <TextBlock
+                                        helpers:WidgetTextShadow.Cast="False"
+                                        Text="{x:Bind Label}"
+                                        FontSize="11"
+                                        MaxLines="1"
+                                        TextTrimming="CharacterEllipsis"
+                                        HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+            </StackPanel>
+        </ScrollViewer>
 
         <!-- Emoji panel -->
         <StackPanel x:Name="EmojiPanel" Spacing="8">

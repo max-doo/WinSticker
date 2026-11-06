@@ -351,6 +351,66 @@ public sealed partial class ContentWidgetWindow
             "glance-surface-released");
     }
 
+    // ── Search surface drag ─────────────────────────────────────
+    private WinSticker.Controls.WidgetContents.SearchWidgetContent? _searchDragSurface;
+
+    private void AttachSearchSurfaceDrag(FrameworkElement? view)
+    {
+        if (ReferenceEquals(_searchDragSurface, view))
+        {
+            return;
+        }
+
+        if (_searchDragSurface is not null)
+        {
+            _searchDragSurface.PointerPressed -= SearchSurface_PointerPressed;
+            _searchDragSurface.PointerMoved -= SearchSurface_PointerMoved;
+            _searchDragSurface.PointerReleased -= SearchSurface_PointerReleased;
+            _searchDragSurface.PointerCaptureLost -= DragPointerCaptureLostCore;
+            _searchDragSurface = null;
+        }
+
+        if (view is not WinSticker.Controls.WidgetContents.SearchWidgetContent search)
+        {
+            return;
+        }
+
+        _searchDragSurface = search;
+        search.PointerPressed += SearchSurface_PointerPressed;
+        search.PointerMoved += SearchSurface_PointerMoved;
+        search.PointerReleased += SearchSurface_PointerReleased;
+        search.PointerCaptureLost += DragPointerCaptureLostCore;
+    }
+
+    private void SearchSurface_PointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (_searchDragSurface is null ||
+            IsGroupNavigationInput(e.OriginalSource) ||
+            HasBlockingFlyoutOpen())
+        {
+            return;
+        }
+
+        if (!e.GetCurrentPoint(_searchDragSurface).Properties.IsLeftButtonPressed ||
+            _config.IsPositionLocked ||
+            IsCompactTransitionActive)
+        {
+            return;
+        }
+
+        BeginWindowDragCore(e, _searchDragSurface);
+    }
+
+    private void SearchSurface_PointerMoved(object sender, PointerRoutedEventArgs e)
+        => ContinueWindowDragCore(e);
+
+    private void SearchSurface_PointerReleased(object sender, PointerRoutedEventArgs e)
+    {
+        EndWindowDragCore(e);
+        App.Current.WidgetManager?.RestoreTemporarilyRaisedWidgetsToDesktopLayer(
+            "search-surface-released");
+    }
+
     // ── Glance settings-driven size ─────────────────────────────
     // Manual resizing is supported for Glance; when SizeScale changes
     // in settings, the window follows it.
@@ -359,9 +419,12 @@ public sealed partial class ContentWidgetWindow
     {
         // The clock layout cannot survive the 25×25 global floor: clamp it to
         // the smallest size the scale slider can produce instead.
-        return Config.WidgetKind == WidgetKind.Glance
-            ? (Services.GlanceWindowDefaults.MinimumWidth, Services.GlanceWindowDefaults.MinimumHeight)
-            : base.GetMinimumLogicalContentSize();
+        return Config.WidgetKind switch
+        {
+            WidgetKind.Glance => (Services.GlanceWindowDefaults.MinimumWidth, Services.GlanceWindowDefaults.MinimumHeight),
+            WidgetKind.Search => (220, 90),
+            _ => base.GetMinimumLogicalContentSize()
+        };
     }
 
     private System.ComponentModel.INotifyPropertyChanged? _glanceScaleSource;

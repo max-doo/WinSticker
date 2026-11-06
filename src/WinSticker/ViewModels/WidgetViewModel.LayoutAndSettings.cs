@@ -47,14 +47,17 @@ public partial class WidgetViewModel
         ApplyLayoutSettings();
     }
 
-    private void UpdateDependentProperties()
+    internal void UpdateDependentProperties()
     {
         string mappedFolderName = GetMappedFolderDisplayName();
         string managedAction = GetManagedActionText();
         bool isManagedStorage = FollowsDefaultStoragePath;
 
         IconGlyph = isManagedStorage ? "\uE8B7" : "\uE71B";
-        TitleIconKind = WidgetTitleIconKindNames.FromFileWidget(isManagedStorage);
+        string? customKind = WidgetTitleIconCustomization.GetKindOverride(Config);
+        TitleIconKind = !string.IsNullOrWhiteSpace(customKind)
+            ? WidgetTitleIconKindNames.ToSettingValue(WidgetTitleIconKindNames.NormalizeKind(customKind))
+            : WidgetTitleIconKindNames.FromFileWidget(isManagedStorage);
         TopAddButtonVisibility = Visibility.Visible;
         IconViewVisibility = ViewMode == ViewMode.Icon ? Visibility.Visible : Visibility.Collapsed;
         ListViewVisibility = ViewMode == ViewMode.List ? Visibility.Visible : Visibility.Collapsed;

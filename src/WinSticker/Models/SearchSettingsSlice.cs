@@ -68,6 +68,12 @@ public sealed class SearchSettingsSlice
     /// </summary>
     public int SearchAppIconAnimation { get; set; } = 0;
 
+    /// <summary>Surface material mode for the search sticker window.</summary>
+    public SearchSurfaceMaterialMode SearchSurfaceMaterial { get; set; } = SearchSurfaceMaterialMode.FollowSystem;
+
+    /// <summary>Surface material opacity when SearchSurfaceMaterial is Glass. Default: 0.6.</summary>
+    public double SearchSurfaceMaterialOpacity { get; set; } = 0.6;
+
     /// <summary>
     /// Custom search popup window bounds (physical pixels). When all four are set the
     /// popup opens at this position/size instead of the default centered, mode-based

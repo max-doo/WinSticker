@@ -330,6 +330,65 @@ public sealed partial class ContentWidgetWindow
             return flyout;
         }
 
+        if (CurrentContent is SearchWidgetContentAdapter)
+        {
+            SearchWidgetContextMenuBuilder.Append(
+                flyout,
+                SettingsService,
+                App.Current.LocalizationService);
+
+            flyout.Items.Add(WidgetLockMenuBuilder.Create(
+                App.Current.LocalizationService,
+                _config.IsPositionLocked,
+                _config.IsSizeLocked,
+                SetPositionLocked,
+                SetSizeLocked));
+
+            if (WidgetScreenMenuBuilder.TryCreate(
+                    App.Current.LocalizationService,
+                    _config,
+                    ApplyScreenBinding) is { } searchScreenMenu)
+            {
+                flyout.Items.Add(searchScreenMenu);
+            }
+
+            flyout.Items.Add(WidgetSettingsMenuHelper.CreateMenuItem(
+                _config.WidgetKind,
+                App.Current.LocalizationService,
+                beforeClick: flyout.Hide,
+                widgetId: _config.Id));
+
+            flyout.Items.Add(new MenuFlyoutSeparator());
+            var searchDisable = new MenuFlyoutItem
+            {
+                Text = GetFeatureWidgetCloseMenuText(),
+                Icon = new FontIcon { Glyph = "\uE7E8" }
+            };
+            WidgetDangerActionStyle.Apply(searchDisable);
+            bool showSearchClose = false;
+            IDisposable? searchCloseHandoff = null;
+            searchDisable.Click += (_, _) =>
+            {
+                showSearchClose = true;
+                searchCloseHandoff ??= AcquireCloseWidgetFlyoutHandoff();
+            };
+            flyout.Closed += (_, _) =>
+            {
+                if (showSearchClose)
+                {
+                    QueueCloseWidgetFlyout(searchCloseHandoff);
+                    searchCloseHandoff = null;
+                }
+                else
+                {
+                    searchCloseHandoff?.Dispose();
+                }
+            };
+            flyout.Items.Add(searchDisable);
+
+            return flyout;
+        }
+
         var rename = new MenuFlyoutItem
         {
             Text = App.Current.LocalizationService.T("Common.Rename"),
@@ -585,7 +644,7 @@ public sealed partial class ContentWidgetWindow
     private string GetFeatureWidgetCloseMenuText()
     {
         LocalizationService localization = App.Current.LocalizationService;
-        return _config.WidgetKind == WidgetKind.Glance
+        return _config.WidgetKind is WidgetKind.Glance or WidgetKind.Search
             ? localization.Format(
                 "Widget.FeatureWidget.DisableConfirmTitle",
                 _config.Name)

@@ -494,6 +494,8 @@ public sealed class SettingsSliceContractBaselineTests
         "searchMaxResults",
         "searchDefaultTab",
         "searchAppIconAnimation",
+        "searchSurfaceMaterial",
+        "searchSurfaceMaterialOpacity",
         "searchPopupCustomX",
         "searchPopupCustomY",
         "searchPopupCustomWidth",

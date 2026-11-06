@@ -801,6 +801,12 @@ public class AppSettings
     /// <inheritdoc cref="SearchSettingsSlice.SearchAppIconAnimation"/>
     public int SearchAppIconAnimation { get => Search.SearchAppIconAnimation; set => Search.SearchAppIconAnimation = value; }
 
+    /// <inheritdoc cref="SearchSettingsSlice.SearchSurfaceMaterial"/>
+    public SearchSurfaceMaterialMode SearchSurfaceMaterial { get => Search.SearchSurfaceMaterial; set => Search.SearchSurfaceMaterial = value; }
+
+    /// <inheritdoc cref="SearchSettingsSlice.SearchSurfaceMaterialOpacity"/>
+    public double SearchSurfaceMaterialOpacity { get => Search.SearchSurfaceMaterialOpacity; set => Search.SearchSurfaceMaterialOpacity = value; }
+
     /// <inheritdoc cref="SearchSettingsSlice.SearchPopupCustomX"/>
     public int? SearchPopupCustomX { get => Search.SearchPopupCustomX; set => Search.SearchPopupCustomX = value; }
 

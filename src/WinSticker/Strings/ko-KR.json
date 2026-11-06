@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "새 할 일",
   "Todo.Draft.Create": "만들기",
   "Todo.Draft.DiscardTitle": "작성을 취소할까요?",
@@ -2606,7 +2606,10 @@
   "Widget.Foreground.ContrastHint": "밝은 텍스트는 밝은 배경이나 밝은 콘텐츠 위에서 읽기 어렵습니다. 어두운 배경에는 밝은 텍스트를, 밝은 배경에는 어두운 텍스트를 선택하세요",
   "Widget.CustomIcon.MenuLabel": "사용자 지정 아이콘…",
   "Widget.CustomIcon.Title": "사용자 지정 아이콘",
-  "Widget.CustomIcon.Subtitle": "이 sticker에 사용할 이모지나 이미지를 선택하세요",
+  "Widget.CustomIcon.Subtitle": "이 스티커의 아이콘, 이모지 또는 이미지를 선택하세요",
+  "Widget.CustomIcon.TabPreset": "아이콘",
+  "Widget.CustomIcon.PresetCategories": "데스크톱 분류",
+  "Widget.CustomIcon.PresetStickers": "스티커 유형",
   "Widget.CustomIcon.TabEmoji": "이모지",
   "Widget.CustomIcon.TabImage": "이미지",
   "Widget.CustomIcon.Random": "무작위",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "클립보드 설정",
   "Settings.Clipboard.Open.Description": "메모와 빠른 패널에서 공유하는 기록 관리",
   "Settings.Clipboard.RetentionGroup": "보관 및 정리",
-  "Settings.QuickCapture.ResetDialogBody": "모든 메모, 클립보드 기록 및 즐겨찾기를 삭제하고, 기록을 끄고, 메모 위젯을 닫아 초기화합니다. 이 작업은 되돌릴 수 없습니다."
+  "Settings.QuickCapture.ResetDialogBody": "모든 메모, 클립보드 기록 및 즐겨찾기를 삭제하고, 기록을 끄고, 메모 위젯을 닫아 초기화합니다. 이 작업은 되돌릴 수 없습니다.",
+  "Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.Transparent": "Transparent",
+  "Search.Surface.Transparent": "Transparent",
+  "Settings.Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.TransparencyDescription": "Only applies to Frosted glass, lower is more transparent",
+  "Settings.Search.Surface.Title": "Background Material",
+  "Search.Surface.Glass": "Glass",
+  "Settings.Search.Surface.Transparency": "Glass opacity",
+  "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
+  "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
+  "Search.Surface.Title": "Background material",
+  "Settings.Search.Surface.Glass": "Frosted glass"
 }

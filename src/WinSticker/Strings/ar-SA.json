@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "مهمة جديدة",
   "Todo.Draft.Create": "إنشاء",
   "Todo.Draft.DiscardTitle": "هل تريد تجاهل هذه المهمة؟",
@@ -2606,7 +2606,10 @@
   "Widget.Foreground.ContrastHint": "النص الفاتح يصعب قراءته على خلفيات أو محتويات فاتحة؛ اختر نصًا فاتحًا للخلفيات الداكنة ونصًا داكنًا للخلفيات الفاتحة",
   "Widget.CustomIcon.MenuLabel": "تخصيص الأيقونة…",
   "Widget.CustomIcon.Title": "تخصيص الأيقونة",
-  "Widget.CustomIcon.Subtitle": "اختر رمزًا تعبيريًا أو صورة لهذه sticker",
+  "Widget.CustomIcon.Subtitle": "اختر أيقونة أو رمزاً تعبيرياً أو صورة لهذا الملصق",
+  "Widget.CustomIcon.TabPreset": "الأيقونات",
+  "Widget.CustomIcon.PresetCategories": "فئات سطح المكتب",
+  "Widget.CustomIcon.PresetStickers": "أنواع الملصقات",
   "Widget.CustomIcon.TabEmoji": "رمز تعبيري",
   "Widget.CustomIcon.TabImage": "صورة",
   "Widget.CustomIcon.Random": "عشوائي",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "إعدادات الحافظة",
   "Settings.Clipboard.Open.Description": "إدارة السجل المشترك بين الملاحظات واللوحة السريعة",
   "Settings.Clipboard.RetentionGroup": "الاحتفاظ والتنظيف",
-  "Settings.QuickCapture.ResetDialogBody": "سيتم حذف كل الملاحظات وسجل الحافظة والمفضلة، وإيقاف التسجيل، وإغلاق أداة الملاحظات وإعادة ضبطها. لا يمكن التراجع عن هذا الإجراء."
+  "Settings.QuickCapture.ResetDialogBody": "سيتم حذف كل الملاحظات وسجل الحافظة والمفضلة، وإيقاف التسجيل، وإغلاق أداة الملاحظات وإعادة ضبطها. لا يمكن التراجع عن هذا الإجراء.",
+  "Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.Transparent": "Transparent",
+  "Search.Surface.Transparent": "Transparent",
+  "Settings.Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.TransparencyDescription": "Only applies to Frosted glass, lower is more transparent",
+  "Settings.Search.Surface.Title": "Background Material",
+  "Search.Surface.Glass": "Glass",
+  "Settings.Search.Surface.Transparency": "Glass opacity",
+  "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
+  "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
+  "Search.Surface.Title": "Background material",
+  "Settings.Search.Surface.Glass": "Frosted glass"
 }

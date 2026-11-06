@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "Новая задача",
   "Todo.Draft.Create": "Создать",
   "Todo.Draft.DiscardTitle": "Отменить создание задачи?",
@@ -2606,7 +2606,10 @@
   "Widget.Foreground.ContrastHint": "Светлый текст плохо читается на светлом фоне или светлом содержимом; для тёмного фона выбирайте светлый текст, для светлого — тёмный",
   "Widget.CustomIcon.MenuLabel": "Настроить значок…",
   "Widget.CustomIcon.Title": "Настройка значка",
-  "Widget.CustomIcon.Subtitle": "Выберите эмодзи или картинку для этого sticker",
+  "Widget.CustomIcon.Subtitle": "Выберите значок, эмодзи или изображение для этого стикера",
+  "Widget.CustomIcon.TabPreset": "Значки",
+  "Widget.CustomIcon.PresetCategories": "Категории рабочего стола",
+  "Widget.CustomIcon.PresetStickers": "Типы стикеров",
   "Widget.CustomIcon.TabEmoji": "Эмодзи",
   "Widget.CustomIcon.TabImage": "Картинка",
   "Widget.CustomIcon.Random": "Случайно",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "Настройки буфера обмена",
   "Settings.Clipboard.Open.Description": "Управление общей историей заметок и быстрой панели",
   "Settings.Clipboard.RetentionGroup": "Хранение и очистка",
-  "Settings.QuickCapture.ResetDialogBody": "Все заметки, история буфера обмена и избранное будут удалены. Запись остановится, а виджет заметок закроется и вернётся к настройкам по умолчанию. Это действие нельзя отменить."
+  "Settings.QuickCapture.ResetDialogBody": "Все заметки, история буфера обмена и избранное будут удалены. Запись остановится, а виджет заметок закроется и вернётся к настройкам по умолчанию. Это действие нельзя отменить.",
+  "Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.Transparent": "Transparent",
+  "Search.Surface.Transparent": "Transparent",
+  "Settings.Search.Surface.FollowSystem": "Follow system",
+  "Settings.Search.Surface.TransparencyDescription": "Only applies to Frosted glass, lower is more transparent",
+  "Settings.Search.Surface.Title": "Background Material",
+  "Search.Surface.Glass": "Glass",
+  "Settings.Search.Surface.Transparency": "Glass opacity",
+  "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
+  "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
+  "Search.Surface.Title": "Background material",
+  "Settings.Search.Surface.Glass": "Frosted glass"
 }

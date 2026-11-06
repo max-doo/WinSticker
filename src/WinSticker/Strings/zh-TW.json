@@ -1,4 +1,4 @@
-﻿{
+{
   "Todo.Draft.Title": "新增待辦",
   "Todo.Draft.Create": "建立",
   "Todo.Draft.DiscardTitle": "放棄這次建立？",
@@ -2606,7 +2606,10 @@
   "Widget.Foreground.ContrastHint": "淺色文字在淺色背景或淺色內容上會難以閱讀；深色背景選淺色，淺色背景選深色",
   "Widget.CustomIcon.MenuLabel": "自訂圖示…",
   "Widget.CustomIcon.Title": "自訂圖示",
-  "Widget.CustomIcon.Subtitle": "為這個貼紙選擇表情或圖片",
+  "Widget.CustomIcon.Subtitle": "為此貼紙選擇圖示、表情或圖片",
+  "Widget.CustomIcon.TabPreset": "圖示",
+  "Widget.CustomIcon.PresetCategories": "桌面分類",
+  "Widget.CustomIcon.PresetStickers": "貼紙類型",
   "Widget.CustomIcon.TabEmoji": "表情",
   "Widget.CustomIcon.TabImage": "圖片",
   "Widget.CustomIcon.Random": "隨機",
@@ -3072,5 +3075,17 @@
   "Settings.Clipboard.Open.Title": "剪貼簿設定",
   "Settings.Clipboard.Open.Description": "管理便箋與快速面板共用的剪貼簿記錄",
   "Settings.Clipboard.RetentionGroup": "保留與清理",
-  "Settings.QuickCapture.ResetDialogBody": "這會刪除所有便箋、剪貼簿記錄及收藏，停止記錄，並關閉便箋貼紙及還原其預設設定。此操作無法復原。"
+  "Settings.QuickCapture.ResetDialogBody": "這會刪除所有便箋、剪貼簿記錄及收藏，停止記錄，並關閉便箋貼紙及還原其預設設定。此操作無法復原。",
+  "Search.Surface.FollowSystem": "跟隨系統",
+  "Settings.Search.Surface.Transparent": "透明",
+  "Search.Surface.Transparent": "透明",
+  "Settings.Search.Surface.FollowSystem": "跟隨系統",
+  "Settings.Search.Surface.TransparencyDescription": "僅對「磨砂玻璃」生效，越低越通透",
+  "Settings.Search.Surface.Title": "背景材質",
+  "Search.Surface.Glass": "玻璃",
+  "Settings.Search.Surface.Transparency": "玻璃不透明度",
+  "Settings.Search.SurfaceGroup.Title": "貼紙背景與透明",
+  "Settings.Search.SurfaceGroup.Description": "自訂桌面搜尋貼紙的背景材質與透明度",
+  "Search.Surface.Title": "背景材質",
+  "Settings.Search.Surface.Glass": "磨砂玻璃"
 }
