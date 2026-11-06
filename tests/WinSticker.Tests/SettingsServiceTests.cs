@@ -353,6 +353,11 @@ public sealed class SettingsServiceTests : IDisposable
         Assert.Equal(SettingsLoadRecoveryState.DefaultsAfterFailure, service.LastLoadRecoveryState);
         Assert.Equal("System", service.Settings.Theme);
         Assert.True(service.Settings.HasResolvedInitialFileWidgetSetup);
+        // A recovery-default session never auto-enters the clipboard
+        // monitoring state — the user's persisted choice was lost, so
+        // defaults must not restart capture they may have turned off.
+        Assert.False(service.Settings.QuickCaptureEnabled);
+        Assert.False(service.Settings.QuickCaptureClipboardEnabled);
     }
 
     [Fact]
@@ -636,7 +641,7 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task LoadAsync_DefaultsQuickCaptureClipboardRecordingToDisabled()
+    public async Task LoadAsync_DefaultsQuickCaptureClipboardRecordingToEnabled()
     {
         await File.WriteAllTextAsync(
             Path.Combine(_settingsRoot, "settings.json"),
@@ -645,7 +650,8 @@ public sealed class SettingsServiceTests : IDisposable
         var service = new SettingsService(_settingsRoot);
         await service.LoadAsync();
 
-        Assert.False(service.Settings.QuickCaptureClipboardEnabled);
+        Assert.True(FeatureWidgetSettings.IsEnabled(service.Settings, WidgetKind.QuickCapture));
+        Assert.True(service.Settings.QuickCaptureClipboardEnabled);
         Assert.False(service.Settings.QuickCaptureImageClipboardEnabled);
     }
 
@@ -667,7 +673,7 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task LoadAsync_DisabledQuickCaptureDisablesClipboardRecording()
+    public async Task LoadAsync_DisabledNotesPreservesClipboardRecording()
     {
         await File.WriteAllTextAsync(
             Path.Combine(_settingsRoot, "settings.json"),
@@ -683,8 +689,8 @@ public sealed class SettingsServiceTests : IDisposable
         await service.LoadAsync();
 
         Assert.False(FeatureWidgetSettings.IsEnabled(service.Settings, WidgetKind.QuickCapture));
-        Assert.False(service.Settings.QuickCaptureClipboardEnabled);
-        Assert.False(service.Settings.QuickCaptureImageClipboardEnabled);
+        Assert.True(service.Settings.QuickCaptureClipboardEnabled);
+        Assert.True(service.Settings.QuickCaptureImageClipboardEnabled);
     }
 
     [Fact]
@@ -696,7 +702,8 @@ public sealed class SettingsServiceTests : IDisposable
             {
               "quickCaptureEnabled": true,
               "quickCaptureClipboardEnabled": false,
-              "quickCaptureImageClipboardEnabled": true
+              "quickCaptureImageClipboardEnabled": true,
+              "quickPanelHotkeyEnabled": true
             }
             """);
 
@@ -706,6 +713,7 @@ public sealed class SettingsServiceTests : IDisposable
         Assert.True(FeatureWidgetSettings.IsEnabled(service.Settings, WidgetKind.QuickCapture));
         Assert.False(service.Settings.QuickCaptureClipboardEnabled);
         Assert.False(service.Settings.QuickCaptureImageClipboardEnabled);
+        Assert.True(service.Settings.Core.QuickPanelHotkeyEnabled);
     }
 
     [Fact]
@@ -1414,7 +1422,8 @@ public sealed class SettingsServiceTests : IDisposable
         Assert.Equal(newUserDefaults.WidgetMaterialIntensity, restoredDefaults.WidgetMaterialIntensity);
         Assert.True(newUserDefaults.AutoCheckForUpdates);
         Assert.Equal(newUserDefaults.AutoCheckForUpdates, restoredDefaults.AutoCheckForUpdates);
-        Assert.False(newUserDefaults.QuickCaptureClipboardEnabled);
+        Assert.True(newUserDefaults.QuickCaptureEnabled);
+        Assert.True(newUserDefaults.QuickCaptureClipboardEnabled);
         Assert.False(newUserDefaults.QuickCaptureImageClipboardEnabled);
         Assert.Equal(newUserDefaults.QuickCaptureClipboardEnabled, restoredDefaults.QuickCaptureClipboardEnabled);
         Assert.Equal(newUserDefaults.QuickCaptureImageClipboardEnabled, restoredDefaults.QuickCaptureImageClipboardEnabled);

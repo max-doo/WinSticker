@@ -506,11 +506,6 @@ public sealed partial class QuickCaptureWidgetViewModel : ObservableObject, IDis
         get
         {
             var settings = _settingsService.Settings;
-            if (!settings.QuickCaptureEnabled)
-            {
-                return _localizationService.T("QuickCapture.RecentStatus.FeatureOff");
-            }
-
             if (!settings.QuickCaptureClipboardEnabled)
             {
                 return _localizationService.T("QuickCapture.RecentStatus.Off");

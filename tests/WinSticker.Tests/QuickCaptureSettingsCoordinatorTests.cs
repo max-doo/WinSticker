@@ -584,7 +584,7 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
     }
 
     [Fact]
-    public async Task RapidEnableThenDisable_KeepsLatestSettingsAndStopsListener()
+    public async Task RapidEnableThenDisable_KeepsLatestNotesSettingAndLeavesListenerRunning()
     {
         var settings = new SettingsService(Path.Combine(_root, "settings"));
         var pendingEnable = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -608,8 +608,8 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
         pendingEnable.SetResult();
         await Task.WhenAll(first, last);
         Assert.Equal([true, false], calls);
-        Assert.Equal(new(false, false, false), coordinator.Read());
-        Assert.Null(clipboard.Current);
+        Assert.Equal(new(false, true, false), coordinator.Read());
+        Assert.NotNull(clipboard.Current);
         await coordinator.StopAsync();
     }
 
@@ -620,6 +620,8 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
         string settingsPath = Path.Combine(settingsDirectory, "settings.json");
         var settings = new SettingsService(settingsDirectory);
         Assert.False(File.Exists(settingsPath));
+        settings.Settings.QuickCapture.QuickCaptureEnabled = false;
+        settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = false;
         bool savedBeforeRefresh = false;
         int widgetApplies = 0;
         var clipboard = new QuickCaptureClipboardRuntime(
@@ -640,19 +642,21 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
 
         Assert.True(savedBeforeRefresh);
         Assert.Equal(0, widgetApplies);
-        Assert.Equal(new(true, true, false), coordinator.Read());
+        Assert.Equal(new(false, true, false), coordinator.Read());
         var reloaded = new SettingsService(settingsDirectory);
         await reloaded.LoadAsync();
-        Assert.True(FeatureWidgetSettings.IsEnabled(reloaded.Settings,
+        Assert.False(FeatureWidgetSettings.IsEnabled(reloaded.Settings,
             WidgetKind.QuickCapture));
         Assert.True(reloaded.Settings.QuickCapture.QuickCaptureClipboardEnabled);
         await coordinator.StopAsync();
     }
 
     [Fact]
-    public async Task ImageRecordingEnablesDependencies_AndDisablingTextRetiresListener()
+    public async Task ImageRecordingRequiresHistory_AndDisablingHistoryRetiresListener()
     {
         var settings = new SettingsService(Path.Combine(_root, "settings"));
+        settings.Settings.QuickCapture.QuickCaptureEnabled = false;
+        settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = false;
         var sessions = new List<FakeSession>();
         var clipboard = new QuickCaptureClipboardRuntime(
             () => CanListen(settings), () =>
@@ -665,20 +669,23 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
             (_, _) => Task.CompletedTask, action => { action(); return true; }, _ => { });
 
         await coordinator.SetImageEnabledAsync(true);
-        Assert.Equal(new(true, true, true), coordinator.Read());
+        Assert.Equal(new(false, false, false), coordinator.Read());
+        Assert.Empty(sessions);
+        await coordinator.SetClipboardEnabledAsync(true);
+        await coordinator.SetImageEnabledAsync(true);
+        Assert.Equal(new(false, true, true), coordinator.Read());
         Assert.Single(sessions);
         Assert.Same(sessions[0], clipboard.Current);
         await coordinator.SetClipboardEnabledAsync(false);
-        Assert.Equal(new(true, false, false), coordinator.Read());
+        Assert.Equal(new(false, false, false), coordinator.Read());
         Assert.Null(clipboard.Current);
         Assert.True(sessions[0].Disposed);
 
-        // Restored settings bypass the editor but still reconcile through
-        // the same owner, including the dependency invariant.
-        FeatureWidgetSettings.SetEnabled(settings.Settings, WidgetKind.QuickCapture, false);
+        // Restored settings can enable history without enabling notes.
         settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = true;
         coordinator.RefreshFromSettings();
-        Assert.Equal(new(false, false, false), coordinator.Read());
+        Assert.Equal(new(false, true, false), coordinator.Read());
+        Assert.NotNull(clipboard.Current);
         await coordinator.StopAsync();
     }
 
@@ -710,6 +717,10 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
     public async Task ExternalSettingsNotificationReconcilesWindow_AndCannotRestartAfterStop()
     {
         var settings = new SettingsService(Path.Combine(_root, "settings"));
+        // Fresh installs default the feature on; this scenario starts disabled
+        // so the external enablement is a real state change.
+        FeatureWidgetSettings.SetEnabled(settings.Settings, WidgetKind.QuickCapture, false);
+        settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = false;
         var applied = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         int created = 0;
         var clipboard = new QuickCaptureClipboardRuntime(() => CanListen(settings),
@@ -732,7 +743,7 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
     }
 
     [Fact]
-    public async Task DisableWaitsForRetiredClipboardCapture()
+    public async Task DisablingHistoryWaitsForRetiredClipboardCapture()
     {
         var settings = new SettingsService(Path.Combine(_root, "settings"));
         var pendingStop = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -741,9 +752,9 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
         var coordinator = new QuickCaptureSettingsCoordinator(settings, clipboard,
             (_, _) => Task.CompletedTask, action => { action(); return true; }, _ => { });
         await coordinator.SetClipboardEnabledAsync(true);
-        Task disable = coordinator.SetEnabledAsync(false);
+        Task disable = coordinator.SetClipboardEnabledAsync(false);
         Assert.False(disable.IsCompleted);
-        Assert.Equal(new(false, false, false), coordinator.Read());
+        Assert.Equal(new(true, false, false), coordinator.Read());
         pendingStop.SetResult();
         await disable;
         await coordinator.StopAsync();
@@ -841,7 +852,6 @@ public sealed class QuickCaptureSettingsCoordinatorTests : IDisposable
     }
 
     private static bool CanListen(SettingsService settings) =>
-        FeatureWidgetSettings.IsEnabled(settings.Settings, WidgetKind.QuickCapture) &&
         settings.Settings.QuickCapture.QuickCaptureClipboardEnabled;
 
     public void Dispose()

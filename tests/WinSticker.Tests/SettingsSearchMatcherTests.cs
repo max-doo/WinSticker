@@ -40,6 +40,12 @@ public sealed class SettingsSearchMatcherTests
     }
 
     [Fact]
+    public void ClipboardAliasMatchesThePageTitle()
+    {
+        Assert.Equal(0, SettingsSearchMatcher.GetScore("粘贴板", "剪贴板", "剪贴板", ""));
+    }
+
+    [Fact]
     public void MissingTermDoesNotMatch()
     {
         int score = SettingsSearchMatcher.GetScore(

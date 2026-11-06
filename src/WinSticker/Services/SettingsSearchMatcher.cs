@@ -20,7 +20,8 @@ internal static class SettingsSearchMatcher
         int totalScore = 0;
         foreach (string term in terms)
         {
-            int termScore = GetTermScore(term, title, breadcrumb, description);
+            string normalizedTerm = term.Replace("粘贴板", "剪贴板", StringComparison.Ordinal);
+            int termScore = GetTermScore(normalizedTerm, title, breadcrumb, description);
             if (termScore == NoMatch)
             {
                 return NoMatch;

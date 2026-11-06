@@ -180,23 +180,32 @@ public sealed class QuickCaptureSettingsEditorTests : IDisposable
     }
 
     [Fact]
-    public void RecordingChain_ImageSwitchOnFromDisabledState_ChainsThroughCoordinator()
+    public void RecordingSwitches_WorkWithoutEnablingNotes()
     {
         (SettingsService settings, QuickCaptureSettingsCoordinator coordinator, QuickCaptureSettingsViewModel editor) =
-            CreateEditor(_root);
+            CreateEditor(_root, settings =>
+            {
+                // Fresh installs default the feature and text recording on;
+                // this chain starts from the disabled state on purpose.
+                FeatureWidgetSettings.SetEnabled(settings.Settings, WidgetKind.QuickCapture, false);
+                settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = false;
+                settings.Settings.QuickCapture.QuickCaptureImageClipboardEnabled = false;
+            });
         coordinator.Changed += () => editor.SyncPresentation();
         Assert.False(editor.Enabled);
 
-        // Turning image recording on while the feature is off enables the
-        // feature and text recording in the coordinator; the Changed
-        // broadcast re-projects all three switches on the editor.
+        editor.ImageClipboardEnabled = true;
+        Assert.False(editor.ImageClipboardEnabled);
+        Assert.False(settings.Settings.QuickCapture.QuickCaptureImageClipboardEnabled);
+
+        editor.ClipboardEnabled = true;
         editor.ImageClipboardEnabled = true;
 
         Assert.True(settings.Settings.QuickCapture.QuickCaptureImageClipboardEnabled);
         Assert.True(settings.Settings.QuickCapture.QuickCaptureClipboardEnabled);
-        Assert.True(FeatureWidgetSettings.IsEnabled(
+        Assert.False(FeatureWidgetSettings.IsEnabled(
             settings.Settings, WidgetKind.QuickCapture));
-        Assert.True(editor.Enabled);
+        Assert.False(editor.Enabled);
         Assert.True(editor.ClipboardEnabled);
         Assert.True(editor.ImageClipboardEnabled);
     }
@@ -281,7 +290,14 @@ public sealed class QuickCaptureSettingsEditorTests : IDisposable
     [Fact]
     public void DerivedGatesAndSummaries_TrackThePersistedProjection()
     {
-        (_, _, QuickCaptureSettingsViewModel editor) = CreateEditor(_root);
+        (_, _, QuickCaptureSettingsViewModel editor) = CreateEditor(
+            _root,
+            settings =>
+            {
+                // The disabled-status projection needs a disabled feature.
+                FeatureWidgetSettings.SetEnabled(settings.Settings, WidgetKind.QuickCapture, false);
+                settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = false;
+            });
 
         Assert.True(editor.ShowWideOptions);
         editor.WideLayout = QuickCaptureOptionKinds.WideLayoutSinglePane;
@@ -343,7 +359,12 @@ public sealed class QuickCaptureSettingsEditorTests : IDisposable
     [Fact]
     public void RefreshLocalization_RebuildsCachesAndDerivations()
     {
-        (_, _, QuickCaptureSettingsViewModel editor) = CreateEditor(_root);
+        (_, _, QuickCaptureSettingsViewModel editor) = CreateEditor(
+            _root,
+            settings =>
+            {
+                settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = false;
+            });
         SettingsOption firstBefore = editor.AvailableWideLayoutOptions[0];
 
         editor.RefreshLocalization();
@@ -355,7 +376,7 @@ public sealed class QuickCaptureSettingsEditorTests : IDisposable
         Assert.Equal(
             PassthroughFormat(
                 "Settings.QuickCapture.ClipboardDiagnosticsNotRecordingNoCapture",
-                [PassthroughLocalize("Settings.QuickCapture.ClipboardReason.QuickCaptureOff")]),
+                [PassthroughLocalize("Settings.QuickCapture.ClipboardReason.ClipboardOff")]),
             editor.ClipboardDiagnosticsText);
     }
 

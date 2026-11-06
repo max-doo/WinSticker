@@ -6,12 +6,12 @@ namespace WinSticker.Models;
 public sealed class QuickCaptureSettingsSlice
 {
     /// <summary>Whether the built-in Quick Capture widget is enabled.</summary>
-    public bool QuickCaptureEnabled { get; set; }
+    public bool QuickCaptureEnabled { get; set; } = true;
 
-    /// <summary>Whether Quick Capture should record recent clipboard text and links.</summary>
-    public bool QuickCaptureClipboardEnabled { get; set; }
+    /// <summary>Whether to record clipboard history.</summary>
+    public bool QuickCaptureClipboardEnabled { get; set; } = true;
 
-    /// <summary>Whether Quick Capture should record clipboard images.</summary>
+    /// <summary>Whether to include images when recording clipboard history.</summary>
     public bool QuickCaptureImageClipboardEnabled { get; set; }
 
     /// <summary>Maximum number of unpinned clipboard entries, including images.</summary>

@@ -21,7 +21,8 @@ public sealed class QuickCaptureClipboardServiceTests : IDisposable
     public async Task CaptureCurrentForTestingAsync_DoesNotRecordWhenDisabled()
     {
         var settingsService = await CreateLoadedSettingsServiceAsync();
-        settingsService.Settings.QuickCaptureEnabled = false;
+        settingsService.Settings.QuickCaptureClipboardEnabled = false;
+        settingsService.Settings.Core.QuickPanelHotkeyEnabled = true;
         var quickCaptureService = CreateQuickCaptureService();
         var reader = new FakeClipboardReader { Text = "disabled text" };
         using var service = new QuickCaptureClipboardService(settingsService, quickCaptureService, reader);
@@ -32,7 +33,7 @@ public sealed class QuickCaptureClipboardServiceTests : IDisposable
         Assert.Empty(data.RecentItems);
         var diagnostics = service.GetDiagnostics();
         Assert.False(diagnostics.IsRecording);
-        Assert.Equal("disabled:quick-capture-off", diagnostics.LastReason);
+        Assert.Equal("disabled:clipboard-off", diagnostics.LastReason);
     }
 
     [Fact]
@@ -40,6 +41,7 @@ public sealed class QuickCaptureClipboardServiceTests : IDisposable
     {
         var settingsService = await CreateLoadedSettingsServiceAsync();
         EnableClipboardCapture(settingsService);
+        settingsService.Settings.QuickCaptureEnabled = false;
         var quickCaptureService = CreateQuickCaptureService();
         var reader = new FakeClipboardReader { Text = "captured text" };
         using var service = new QuickCaptureClipboardService(settingsService, quickCaptureService, reader);
@@ -167,6 +169,7 @@ public sealed class QuickCaptureClipboardServiceTests : IDisposable
         var settingsService = await CreateLoadedSettingsServiceAsync();
         EnableClipboardCapture(settingsService);
         settingsService.Settings.QuickCaptureImageClipboardEnabled = false;
+        settingsService.Settings.Core.QuickPanelHotkeyEnabled = true;
         var quickCaptureService = CreateQuickCaptureService();
         var reader = new FakeClipboardReader { ImagePngBytes = [1, 2, 3, 4] };
         using var service = new QuickCaptureClipboardService(settingsService, quickCaptureService, reader);
@@ -241,7 +244,7 @@ public sealed class QuickCaptureClipboardServiceTests : IDisposable
         using var service = new QuickCaptureClipboardService(settingsService, quickCaptureService, reader);
 
         Task capture = service.CaptureCurrentForTestingAsync();
-        settingsService.Settings.QuickCaptureEnabled = false;
+        settingsService.Settings.QuickCaptureClipboardEnabled = false;
         Task stopping = service.StopAsync();
         await stopping.WaitAsync(TimeSpan.FromSeconds(2));
         await capture;

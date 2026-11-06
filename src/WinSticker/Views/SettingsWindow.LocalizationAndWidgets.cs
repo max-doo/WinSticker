@@ -365,7 +365,9 @@ public sealed partial class SettingsWindow
             SettingsRoot.XamlRoot,
             _localizationService,
             _localizationService.Format("Settings.FeatureWidgets.ResetDialogTitle", widgetName),
-            _localizationService.T("Settings.FeatureWidgets.ResetDialogBody"),
+            _localizationService.T(kind == WidgetKind.QuickCapture
+                ? "Settings.QuickCapture.ResetDialogBody"
+                : "Settings.FeatureWidgets.ResetDialogBody"),
             _localizationService.T("Settings.FeatureWidgets.ResetConfirm"));
     }
 

@@ -255,6 +255,17 @@ Text="WinSticker" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem
+                    Tag="ClipboardSettings"
+                    svc:Localized.Key="Settings.Clipboard.Title">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Style="{StaticResource SettingsNavImageIconStyle}">
+                            <ImageIcon.Source>
+                                <media:SvgImageSource UriSource="ms-appx:///Assets/SettingsNavIcons/clipboard.svg" />
+                            </ImageIcon.Source>
+                        </ImageIcon>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
                     Tag="Interaction"
                     svc:Localized.Key="Settings.Nav.Interaction">
                     <NavigationViewItem.Icon>
@@ -1700,15 +1711,6 @@ Text="WinSticker" />
                                 IsOn="{x:Bind QuickPanelHotkeyEnabled, Mode=TwoWay}" />
                             <toolkit:SettingsExpander.Items>
                                 <toolkit:SettingsCard
-                                    svc:Localized.HeaderKey="Settings.QuickPanel.AutoPaste.Title"
-                                    svc:Localized.DescriptionKey="Settings.QuickPanel.AutoPaste.Description">
-                                    <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickPanel.AutoPaste.Title"
-                                        MinWidth="0"
-                                        OffContent=""
-                                        OnContent=""
-                                        IsOn="{x:Bind QuickPanelAutoPaste, Mode=TwoWay}" />
-                                </toolkit:SettingsCard>
-                                <toolkit:SettingsCard
                                     svc:Localized.HeaderKey="Settings.QuickPanel.ShowTodoTab.Title"
                                     svc:Localized.DescriptionKey="Settings.QuickPanel.ShowTodoTab.Description">
                                     <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickPanel.ShowTodoTab.Title"
@@ -1722,6 +1724,12 @@ Text="WinSticker" />
                                         MinWidth="0" OffContent="" OnContent=""
                                         IsOn="{x:Bind QuickPanelShowNotesTab, Mode=TwoWay}" />
                                 </toolkit:SettingsCard>
+                                <toolkit:SettingsCard
+                                    Click="NestedSettingsButton_Click"
+                                    IsClickEnabled="True"
+                                    Tag="ClipboardSettings"
+                                    svc:Localized.HeaderKey="Settings.Clipboard.Open.Title"
+                                    svc:Localized.DescriptionKey="Settings.Clipboard.Open.Description" />
                             </toolkit:SettingsExpander.Items>
                         </toolkit:SettingsExpander>
 
@@ -1876,6 +1884,59 @@ Text="WinSticker" />
                     </StackPanel>
                 </StackPanel>
                     </DataTemplate>
+                    <DataTemplate x:Key="ClipboardSettingsSectionTemplate" x:DataType="viewModels:SettingsViewModel">
+                        <StackPanel x:Name="ClipboardSettingsSection" Visibility="Collapsed" Style="{StaticResource SectionPanelStyle}">
+                            <TextBlock Style="{StaticResource SectionTitleTextStyle}" AutomationProperties.HeadingLevel="Level1"
+                                svc:Localized.Key="Settings.Clipboard.Title" />
+                            <StackPanel Margin="0,8,0,0" Spacing="4">
+                                <toolkit:SettingsCard HorizontalContentAlignment="Right"
+                                    svc:Localized.HeaderKey="Settings.QuickCapture.ClipboardTitle"
+                                    svc:Localized.DescriptionKey="Settings.QuickCapture.ClipboardDescription">
+                                    <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickCapture.ClipboardTitle"
+                                        MinWidth="0" OffContent="" OnContent="" IsOn="{Binding ClipboardEnabled, Mode=TwoWay}" />
+                                </toolkit:SettingsCard>
+                                <TextBlock Margin="4,2,4,6" Style="{StaticResource SettingDescriptionTextStyle}"
+                                    Text="{Binding ClipboardDiagnosticsText}" />
+                                <toolkit:SettingsCard IsEnabled="{Binding ClipboardEnabled}" HorizontalContentAlignment="Right"
+                                    svc:Localized.HeaderKey="Settings.QuickCapture.ImageClipboardTitle"
+                                    svc:Localized.DescriptionKey="Settings.QuickCapture.ImageClipboardDescription">
+                                    <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickCapture.ImageClipboardTitle"
+                                        MinWidth="0" OffContent="" OnContent="" IsOn="{Binding ImageClipboardEnabled, Mode=TwoWay}" />
+                                </toolkit:SettingsCard>
+                                <toolkit:SettingsCard HorizontalContentAlignment="Right"
+                                    svc:Localized.HeaderKey="Settings.QuickPanel.AutoPaste.Title"
+                                    svc:Localized.DescriptionKey="Settings.QuickPanel.AutoPaste.Description">
+                                    <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickPanel.AutoPaste.Title"
+                                        MinWidth="0" OffContent="" OnContent="" IsOn="{x:Bind QuickPanelAutoPaste, Mode=TwoWay}" />
+                                </toolkit:SettingsCard>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource SettingsSubsectionHeaderStyle}">
+                                <TextBlock Style="{StaticResource SettingsSubsectionTitleTextStyle}" AutomationProperties.HeadingLevel="Level2"
+                                    svc:Localized.Key="Settings.Clipboard.RetentionGroup" />
+                            </StackPanel>
+                            <toolkit:SettingsCard Description="{Binding RecentLimitText}" HorizontalContentAlignment="Right"
+                                svc:Localized.HeaderKey="Settings.QuickCapture.RecentLimitTitle">
+                                <NumberBox svc:Localized.AutomationNameKey="Settings.QuickCapture.RecentLimitTitle"
+                                    Style="{StaticResource CompactNumberBoxStyle}" Minimum="10" Maximum="1000" Value="{Binding RecentLimit, Mode=TwoWay}" />
+                            </toolkit:SettingsCard>
+                            <toolkit:SettingsCard HorizontalContentAlignment="Right"
+                                svc:Localized.HeaderKey="Settings.QuickCapture.RetentionTitle"
+                                svc:Localized.DescriptionKey="Settings.QuickCapture.RetentionDescription">
+                                <NumberBox svc:Localized.AutomationNameKey="Settings.QuickCapture.RetentionTitle"
+                                    Style="{StaticResource CompactNumberBoxStyle}" Minimum="1" Maximum="365" Value="{Binding RetentionDays, Mode=TwoWay}" />
+                            </toolkit:SettingsCard>
+                            <toolkit:SettingsCard HorizontalContentAlignment="Right"
+                                svc:Localized.HeaderKey="Settings.QuickCapture.ClearRecentTitle"
+                                svc:Localized.DescriptionKey="Settings.QuickCapture.ClearRecentDescription">
+                                <Button Click="ClearQuickCaptureRecentButton_Click" Style="{StaticResource DangerActionButtonStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE74D;" FontSize="16" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                                        <TextBlock svc:Localized.Key="Common.Delete" />
+                                    </StackPanel>
+                                </Button>
+                            </toolkit:SettingsCard>
+                        </StackPanel>
+                    </DataTemplate>
                     <DataTemplate x:Key="QuickCaptureSettingsSectionTemplate" x:DataType="viewModels:SettingsViewModel">
                         <StackPanel
                     x:Name="QuickCaptureSettingsSection"
@@ -2018,29 +2079,16 @@ Text="WinSticker" />
                                 </toolkit:SettingsExpander.Items>
                             </toolkit:SettingsExpander>
 
-                            <toolkit:SettingsExpander
-                                Tag="QuickCapture"
-                                IsEnabled="{Binding Enabled}"
-                                Loaded="FeatureSettingsExpander_Loaded"
-                                HorizontalContentAlignment="Stretch"
-                                Description="{Binding ClipboardDiagnosticsText}"
-                                svc:Localized.HeaderKey="Settings.QuickCapture.ClipboardTitle">
-                                <toolkit:SettingsExpander.HeaderIcon>
+                            <toolkit:SettingsCard
+                                Click="NestedSettingsButton_Click"
+                                IsClickEnabled="True"
+                                Tag="ClipboardSettings"
+                                svc:Localized.HeaderKey="Settings.Clipboard.Open.Title"
+                                svc:Localized.DescriptionKey="Settings.Clipboard.Open.Description">
+                                <toolkit:SettingsCard.HeaderIcon>
                                     <FontIcon Glyph="&#xE8C8;" />
-                                </toolkit:SettingsExpander.HeaderIcon>
-                                <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickCapture.ClipboardTitle"  x:Name="QuickCaptureClipboardToggle" MinWidth="0" OffContent="" OnContent="" IsOn="{Binding ClipboardEnabled, Mode=TwoWay}" />
-                                <toolkit:SettingsExpander.Items>
-                                    <toolkit:SettingsCard IsEnabled="{Binding ClipboardEnabled}" HorizontalContentAlignment="Right" svc:Localized.DescriptionKey="Settings.QuickCapture.ImageClipboardDescription" svc:Localized.HeaderKey="Settings.QuickCapture.ImageClipboardTitle">
-                                        <ToggleSwitch svc:Localized.AutomationNameKey="Settings.QuickCapture.ImageClipboardTitle"  MinWidth="0" OffContent="" OnContent="" IsOn="{Binding ImageClipboardEnabled, Mode=TwoWay}" />
-                                    </toolkit:SettingsCard>
-                                    <toolkit:SettingsCard Description="{Binding RecentLimitText}" HorizontalContentAlignment="Right" svc:Localized.HeaderKey="Settings.QuickCapture.RecentLimitTitle">
-                                        <NumberBox svc:Localized.AutomationNameKey="Settings.QuickCapture.RecentLimitTitle" Style="{StaticResource CompactNumberBoxStyle}" Minimum="10" Maximum="1000" Value="{Binding RecentLimit, Mode=TwoWay}" />
-                                    </toolkit:SettingsCard>
-                                    <toolkit:SettingsCard HorizontalContentAlignment="Right" svc:Localized.HeaderKey="Settings.QuickCapture.RetentionTitle" svc:Localized.DescriptionKey="Settings.QuickCapture.RetentionDescription">
-                                        <NumberBox svc:Localized.AutomationNameKey="Settings.QuickCapture.RetentionTitle" Style="{StaticResource CompactNumberBoxStyle}" Minimum="1" Maximum="365" Value="{Binding RetentionDays, Mode=TwoWay}" />
-                                    </toolkit:SettingsCard>
-                                </toolkit:SettingsExpander.Items>
-                            </toolkit:SettingsExpander>
+                                </toolkit:SettingsCard.HeaderIcon>
+                            </toolkit:SettingsCard>
 
                             <toolkit:SettingsExpander
                                 Tag="QuickCapture"
@@ -2056,11 +2104,6 @@ Text="WinSticker" />
                                     <toolkit:SettingsCard Description="{Binding ImageCacheText}" HorizontalContentAlignment="Right" svc:Localized.HeaderKey="Settings.QuickCapture.ImageCacheTitle">
                                         <Button Click="CleanupQuickCaptureImageCacheButton_Click" IsEnabled="{Binding CanClearImageCache}" Style="{StaticResource ActionButtonStyle}" svc:Localized.ToolTipKey="Settings.QuickCapture.ImageCacheCleanupTooltip">
                                             <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE74D;" FontSize="16" /><TextBlock svc:Localized.Key="Common.Cleanup" /></StackPanel>
-                                        </Button>
-                                    </toolkit:SettingsCard>
-                                    <toolkit:SettingsCard HorizontalContentAlignment="Right" svc:Localized.DescriptionKey="Settings.QuickCapture.ClearRecentDescription" svc:Localized.HeaderKey="Settings.QuickCapture.ClearRecentTitle">
-                                        <Button Click="ClearQuickCaptureRecentButton_Click" Style="{StaticResource DangerActionButtonStyle}" svc:Localized.ToolTipKey="Settings.QuickCapture.ClearRecentTooltip">
-                                            <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE74D;" FontSize="16" Foreground="{ThemeResource SystemFillColorCriticalBrush}" /><TextBlock svc:Localized.Key="Common.Delete" /></StackPanel>
                                         </Button>
                                     </toolkit:SettingsCard>
                                     <toolkit:SettingsCard HorizontalContentAlignment="Right" svc:Localized.DescriptionKey="Settings.QuickCapture.ClearDescription" svc:Localized.HeaderKey="Settings.QuickCapture.ClearTitle">

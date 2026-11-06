@@ -593,7 +593,6 @@ public sealed partial class QuickPanelWindow : Window
         using var timing = PerformanceLogger.Measure("QuickPanel.Refresh");
         try
         {
-            (App.Current as App)?.RefreshQuickCaptureClipboardService(captureCurrent: true);
             await _viewModel.RefreshAllAsync();
         }
         catch (Exception ex)

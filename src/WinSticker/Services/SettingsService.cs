@@ -614,7 +614,7 @@ public const int DefaultSearchMaxResults = 100;
         settings.WidgetHoverButtonActions = DefaultWidgetHoverButtonActions;
         settings.AutoCheckForUpdates = true;
         settings.SilentStartup = false;
-        settings.QuickCaptureClipboardEnabled = false;
+        settings.QuickCaptureClipboardEnabled = true;
         settings.QuickCaptureImageClipboardEnabled = false;
         settings.QuickCaptureRecentLimit = QuickCaptureService.DefaultRecentLimit;
         settings.QuickCapture.QuickCaptureRetentionDays = Contracts.QuickCaptureOptionKinds.DefaultRetentionDays;
@@ -876,6 +876,25 @@ settings.FocusClickedWidgetOnRaise = false;
                 {
                     _settings.HasResolvedInitialFileWidgetSetup = true;
                     changed = true;
+                }
+
+                // A recovery-default session must never auto-enter the
+                // monitoring state: the user's persisted choice was lost, so
+                // re-enabling clipboard recording from defaults would start
+                // capture they explicitly turned off. Manual re-enable in
+                // settings is the way back.
+                if (shouldResolveInitialFileWidgetSetup)
+                {
+                    if (_settings.QuickCapture.QuickCaptureEnabled)
+                    {
+                        _settings.QuickCapture.QuickCaptureEnabled = false;
+                        changed = true;
+                    }
+                    if (_settings.QuickCapture.QuickCaptureClipboardEnabled)
+                    {
+                        _settings.QuickCapture.QuickCaptureClipboardEnabled = false;
+                        changed = true;
+                    }
                 }
 
                 changed |= PerformanceSettingsPolicy.Normalize(_settings);
@@ -3273,21 +3292,7 @@ settings.FocusClickedWidgetOnRaise = false;
             changed = true;
         }
 
-        if (!FeatureWidgetSettings.IsEnabled(settings, WidgetKind.QuickCapture))
-        {
-            if (settings.QuickCaptureClipboardEnabled)
-            {
-                settings.QuickCaptureClipboardEnabled = false;
-                changed = true;
-            }
-
-            if (settings.QuickCaptureImageClipboardEnabled)
-            {
-                settings.QuickCaptureImageClipboardEnabled = false;
-                changed = true;
-            }
-        }
-        else if (!settings.QuickCaptureClipboardEnabled && settings.QuickCaptureImageClipboardEnabled)
+        if (!settings.QuickCaptureClipboardEnabled && settings.QuickCaptureImageClipboardEnabled)
         {
             settings.QuickCaptureImageClipboardEnabled = false;
             changed = true;

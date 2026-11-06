@@ -96,6 +96,7 @@ public sealed partial class SettingsWindow : Window
             ["WidgetGroups"] = new("WidgetGroups", "Settings.Section.WidgetGroups", "Appearance", "Appearance"),
             ["AppearanceDetail"] = new("AppearanceDetail", "Settings.Appearance.DetailTitle", null, "AppearanceDetail"),
             ["FeatureWidgets"] = new("FeatureWidgets", "Settings.Section.FeatureWidgets", null, "FeatureWidgets"),
+            ["ClipboardSettings"] = new("ClipboardSettings", "Settings.Clipboard.Title", null, "ClipboardSettings"),
             ["Interaction"] = new("Interaction", "Settings.Section.Interaction", null, "Interaction"),
             ["Displays"] = new("Displays", "Settings.Displays.Title", "General", "General"),
             ["Advanced"] = new("Advanced", "Settings.Section.Advanced", null, "Interaction"),

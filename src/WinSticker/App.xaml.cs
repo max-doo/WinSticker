@@ -1359,10 +1359,7 @@ public partial class App : Application
             _performanceSettings = new PerformanceSettingsCoordinator(SettingsService);
             _quickCaptureClipboardRuntime = _featureRuntimes.Register(QuickCaptureFeatureRuntimeId,
                 new QuickCaptureClipboardRuntime(
-                    () => !IsShuttingDown &&
-                        ((FeatureWidgetSettings.IsEnabled(SettingsService.Settings, WidgetKind.QuickCapture) &&
-                          SettingsService.Settings.QuickCapture.QuickCaptureClipboardEnabled) ||
-                         SettingsService.Settings.Core.QuickPanelHotkeyEnabled),
+                    () => !IsShuttingDown && SettingsService.Settings.QuickCapture.QuickCaptureClipboardEnabled,
                     () => new QuickCaptureClipboardService(SettingsService, QuickCaptureService),
                     ex => Log($"[QuickCaptureClipboard] Stop failed: {ex}")));
             _quickCaptureSettings = new QuickCaptureSettingsCoordinator(

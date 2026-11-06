@@ -104,29 +104,12 @@ public sealed class QuickCaptureClipboardService : IQuickCaptureClipboardSession
         await _activeCapture;
     }
 
-    private bool ShouldCaptureClipboard()
-    {
-        if (_stopping || _disposed) return false;
-        bool quickCaptureAllowed = _settingsService.Settings.QuickCaptureEnabled &&
-                                   _settingsService.Settings.QuickCaptureClipboardEnabled;
-        bool quickPanelAllowed = _settingsService.Settings.Core.QuickPanelHotkeyEnabled;
-        return quickCaptureAllowed || quickPanelAllowed;
-    }
+    private bool ShouldCaptureClipboard() =>
+        !_stopping && !_disposed && _settingsService.Settings.QuickCaptureClipboardEnabled;
 
-    private string BuildDisabledReason()
-    {
-        if (!_settingsService.Settings.QuickCaptureEnabled && !_settingsService.Settings.Core.QuickPanelHotkeyEnabled)
-        {
-            return "disabled:quick-capture-off";
-        }
-
-        if (!_settingsService.Settings.QuickCaptureClipboardEnabled && !_settingsService.Settings.Core.QuickPanelHotkeyEnabled)
-        {
-            return "disabled:clipboard-off";
-        }
-
-        return "disabled:unknown";
-    }
+    private string BuildDisabledReason() => !_settingsService.Settings.QuickCaptureClipboardEnabled
+        ? "disabled:clipboard-off"
+        : "disabled:unknown";
 
     private void LogState(string state)
     {
@@ -260,7 +243,7 @@ public sealed class QuickCaptureClipboardService : IQuickCaptureClipboardSession
                 QuickCaptureItem? item;
                 if (content.HasImage)
                 {
-                    if (!_settingsService.Settings.QuickCaptureImageClipboardEnabled && !_settingsService.Settings.Core.QuickPanelHotkeyEnabled)
+                    if (!_settingsService.Settings.QuickCaptureImageClipboardEnabled)
                     {
                         SetReason("ignored:image-recording-off");
                         continue;

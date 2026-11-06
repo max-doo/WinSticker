@@ -191,6 +191,11 @@ public sealed partial class QuickCaptureSettingsViewModel : ObservableObject
         get => _imageClipboardEnabled;
         set
         {
+            if (value && !ClipboardEnabled)
+            {
+                return;
+            }
+
             if (!SetProperty(ref _imageClipboardEnabled, value))
             {
                 return;
@@ -888,11 +893,7 @@ public sealed partial class QuickCaptureSettingsViewModel : ObservableObject
         if (diagnostics is null)
         {
             QuickCaptureSettingsSnapshot state = _settings.Read();
-            string inactiveReason = !state.Enabled
-                ? "disabled:quick-capture-off"
-                : !state.ClipboardEnabled
-                    ? "disabled:clipboard-off"
-                    : "disabled:unknown";
+            string inactiveReason = state.ClipboardEnabled ? "disabled:unknown" : "disabled:clipboard-off";
             ClipboardDiagnosticsText = _format(
                 "Settings.QuickCapture.ClipboardDiagnosticsNotRecordingNoCapture",
                 [GetClipboardReasonText(inactiveReason)]);
@@ -936,7 +937,6 @@ public sealed partial class QuickCaptureSettingsViewModel : ObservableObject
         string key = reason switch
         {
             "enabled" => "Settings.QuickCapture.ClipboardReason.Enabled",
-            "disabled:quick-capture-off" => "Settings.QuickCapture.ClipboardReason.QuickCaptureOff",
             "disabled:clipboard-off" => "Settings.QuickCapture.ClipboardReason.ClipboardOff",
             "disabled:notice-unconfirmed" => "Settings.QuickCapture.ClipboardReason.NoticeUnconfirmed",
             "ignored:empty-or-unsupported" => "Settings.QuickCapture.ClipboardReason.EmptyOrUnsupported",

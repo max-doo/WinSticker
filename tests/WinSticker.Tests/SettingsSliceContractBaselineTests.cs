@@ -1,5 +1,7 @@
 // Settings-slice baseline, originally generated from pre-refactor AppSettings.cs.
 // Schema v16 adds clipboard retention and changes fresh-install clipboard capacity.
+// Fresh installs now enable the Quick Capture widget and its clipboard recording by
+// default; image recording stays opt-in.
 using WinSticker.Models;
 using Xunit;
 
@@ -40,10 +42,10 @@ public sealed class SettingsSliceContractBaselineTests
         Assert.Null(s.LastRunVersion);
         Assert.True(s.AutoDownloadUpdates);
         Assert.True(s.ShowUpdateToastNotification);
-        Assert.False(s.QuickCaptureEnabled);
+        Assert.True(s.QuickCaptureEnabled);
         Assert.False(s.TodoEnabled);
         Assert.Empty(s.FeatureWidgetEnabledStates);
-        Assert.False(s.QuickCaptureClipboardEnabled);
+        Assert.True(s.QuickCaptureClipboardEnabled);
         Assert.False(s.QuickCaptureImageClipboardEnabled);
         Assert.Equal(300, s.QuickCaptureRecentLimit);
         Assert.Equal(7, s.QuickCaptureRetentionDays);

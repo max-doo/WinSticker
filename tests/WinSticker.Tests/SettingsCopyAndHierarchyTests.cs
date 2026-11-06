@@ -646,7 +646,7 @@ public sealed class SettingsCopyAndHierarchyTests
 
         Assert.Contains("IsOn=\"{Binding Enabled, Mode=TwoWay}\"", quickCapture, StringComparison.Ordinal);
         Assert.Contains("IsOn=\"{Binding Enabled, Mode=TwoWay}\"", todo, StringComparison.Ordinal);
-        Assert.Equal(5, CountOccurrences(quickCapture, "Loaded=\"FeatureSettingsExpander_Loaded\""));
+        Assert.Equal(4, CountOccurrences(quickCapture, "Loaded=\"FeatureSettingsExpander_Loaded\""));
         Assert.Equal(4, CountOccurrences(todo, "Loaded=\"FeatureSettingsExpander_Loaded\""));
 
         AssertInOrder(
@@ -654,7 +654,7 @@ public sealed class SettingsCopyAndHierarchyTests
             "Settings.QuickCapture.WideLayout.Title",
             "Settings.QuickCapture.Tabs.Title",
             "Settings.ContentEditor.Group.Title",
-            "Settings.QuickCapture.ClipboardTitle",
+            "Settings.Clipboard.Open.Title",
             "Settings.QuickCapture.Group.Data.Title");
         AssertInOrder(
             todo,
@@ -679,6 +679,26 @@ public sealed class SettingsCopyAndHierarchyTests
             quickCapture,
             StringComparison.Ordinal);
         Assert.DoesNotContain("QuickCaptureDefaultFormat", quickCapture, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ClipboardSettings_HasItsOwnEntryAndTheSharedHistoryControls()
+    {
+        string windowXaml = File.ReadAllText(Path.Combine(
+            FindRepositoryRoot(), "src/WinSticker/Views/SettingsWindow.xaml"));
+        string nav = SliceSection(windowXaml, "<NavigationView.MenuItems>", "</NavigationView.MenuItems>");
+        AssertInOrder(nav, "Tag=\"FeatureWidgets\"", "Tag=\"ClipboardSettings\"", "Tag=\"Interaction\"");
+
+        string clipboard = SliceSection(
+            windowXaml, "x:Name=\"ClipboardSettingsSection\"", "x:Name=\"QuickCaptureSettingsSection\"");
+        AssertInOrder(clipboard,
+            "Settings.QuickCapture.ClipboardTitle",
+            "Settings.QuickCapture.ImageClipboardTitle",
+            "Settings.QuickPanel.AutoPaste.Title",
+            "Settings.QuickCapture.RecentLimitTitle",
+            "Settings.QuickCapture.RetentionTitle",
+            "Settings.QuickCapture.ClearRecentTitle");
+        Assert.Equal(1, CountOccurrences(windowXaml, "IsOn=\"{x:Bind QuickPanelAutoPaste, Mode=TwoWay}\""));
     }
 
     [Fact]

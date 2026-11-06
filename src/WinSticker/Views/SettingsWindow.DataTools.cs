@@ -34,7 +34,7 @@ public sealed partial class SettingsWindow
         bool confirmed = await ConfirmDialog.ShowAsync(
             SettingsRoot.XamlRoot,
             _localizationService,
-            _localizationService.T("QuickCapture.ClearDataTitle"),
+            _localizationService.T("Settings.QuickCapture.ClearTitle"),
             _localizationService.Format(
                 "QuickCapture.ClearDataDescriptionWithCount",
                 recordCount,
@@ -61,11 +61,11 @@ public sealed partial class SettingsWindow
         }
 
         var data = await App.Current.QuickCaptureService.GetDataAsync();
-        int recentCount = data.RecentItems.Count(item => !item.IsDeleted);
+        int recentCount = data.RecentItems.Count(item => !item.IsDeleted && !item.IsPinned);
         bool confirmed = await ConfirmDialog.ShowAsync(
             SettingsRoot.XamlRoot,
             _localizationService,
-            _localizationService.T("QuickCapture.ClearRecentTitle"),
+            _localizationService.T("Settings.QuickCapture.ClearRecentTitle"),
             _localizationService.Format(
                 "QuickCapture.ClearRecentDescriptionWithCount",
                 recentCount),

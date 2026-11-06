@@ -113,11 +113,11 @@ public sealed partial class SettingsWindow
             section.DataContext = _interactionSettingsViewModel;
         }
 
-        // The Quick Capture section binds through the Quick Capture editor
+        // The notes and clipboard sections bind through the Quick Capture editor
         // (batch 46): {Binding} markup resolves through its generated custom
         // property provider under Native AOT. The clipboard-diagnostics and
         // image-cache lines are pushed in by the shell (host services).
-        if (sectionTag == "QuickCaptureSettings")
+        if (sectionTag is "QuickCaptureSettings" or "ClipboardSettings")
         {
             section.DataContext = _quickCaptureSettingsViewModel;
         }

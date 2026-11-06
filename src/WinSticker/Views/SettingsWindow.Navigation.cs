@@ -617,9 +617,12 @@ public sealed partial class SettingsWindow
         {
             RefreshFeatureWidgetList();
         }
-        if (sectionTag == "QuickCaptureSettings")
+        if (sectionTag == "ClipboardSettings")
         {
             ViewModel.RefreshQuickCaptureClipboardDiagnostics();
+        }
+        if (sectionTag == "QuickCaptureSettings")
+        {
             _ = ViewModel.RefreshQuickCaptureImageCacheInfoAsync();
         }
         UpdateSearchSettingsActivity();

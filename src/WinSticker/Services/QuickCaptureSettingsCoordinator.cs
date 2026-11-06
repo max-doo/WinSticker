@@ -583,8 +583,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         cancellationToken.ThrowIfCancellationRequested();
         WriteEnabled(enabled);
         int generation = ++_requestGeneration;
-        try { await ApplyWidgetAsync(generation, enabled, reveal, cancellationToken); }
-        finally { if (!enabled) await _clipboard.DrainRetiredAsync(); }
+        await ApplyWidgetAsync(generation, enabled, reveal, cancellationToken);
     }
 
     public async Task SetClipboardEnabledAsync(bool enabled, bool captureCurrent = true,
@@ -592,13 +591,8 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
     {
         ObjectDisposedException.ThrowIf(_stopping, this);
         cancellationToken.ThrowIfCancellationRequested();
-        bool enableWidget = enabled && !Read().Enabled;
-        if (enableWidget) WriteEnabled(true);
         WriteRecording(enabled, enabled && Read().ImageEnabled, captureCurrent && enabled);
-        Task widget = enableWidget
-            ? ApplyWidgetAsync(++_requestGeneration, enabled: true, reveal: true, cancellationToken)
-            : Task.CompletedTask;
-        await SaveRecordingAsync(widget);
+        await SaveRecordingAsync();
     }
 
     /// <summary>The open widget enables recent capture without revealing another window.</summary>
@@ -607,10 +601,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         ObjectDisposedException.ThrowIf(_stopping, this);
         QuickCaptureSettingsSnapshot before = Read();
         AppSettings settings = _settings.Settings;
-        FeatureWidgetSettings.SetEnabled(settings, WidgetKind.QuickCapture, true);
         settings.QuickCapture.QuickCaptureClipboardEnabled = true;
-        _desiredEnabled = true;
-        ++_requestGeneration;
         QuickCaptureSettingsSnapshot current = Read();
         _last = current;
 
@@ -634,23 +625,15 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
     {
         ObjectDisposedException.ThrowIf(_stopping, this);
         cancellationToken.ThrowIfCancellationRequested();
-        bool enableWidget = enabled && !Read().Enabled;
-        if (enableWidget) WriteEnabled(true);
-        WriteRecording(enabled || Read().ClipboardEnabled, enabled, captureCurrent && enabled);
-        Task widget = enableWidget
-            ? ApplyWidgetAsync(++_requestGeneration, enabled: true, reveal: true, cancellationToken)
-            : Task.CompletedTask;
-        await SaveRecordingAsync(widget);
+        bool clipboardEnabled = Read().ClipboardEnabled;
+        WriteRecording(clipboardEnabled, enabled, captureCurrent && enabled && clipboardEnabled);
+        await SaveRecordingAsync();
     }
 
-    private async Task SaveRecordingAsync(Task widget)
+    private async Task SaveRecordingAsync()
     {
-        try { await widget; }
-        finally
-        {
-            try { await _settings.SaveAsync(); }
-            finally { await _clipboard.DrainRetiredAsync(); }
-        }
+        try { await _settings.SaveAsync(); }
+        finally { await _clipboard.DrainRetiredAsync(); }
     }
 
     public async Task ResetRecordingAsync()
@@ -666,7 +649,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         if (_stopping) return;
         // An older window operation may finish after a newer settings click.
         // Its window can be closed by the queued successor, but it must not
-        // re-enable the listener or rewrite the newer persisted choice.
+        // rewrite the newer persisted choice.
         if (_widgetOperationActive && enabled != _desiredEnabled) return;
         WriteEnabled(enabled);
     }
@@ -676,11 +659,6 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         AppSettings settings = _settings.Settings;
         QuickCaptureSettingsSnapshot before = Read();
         FeatureWidgetSettings.SetEnabled(settings, WidgetKind.QuickCapture, enabled);
-        if (!enabled)
-        {
-            settings.QuickCapture.QuickCaptureClipboardEnabled = false;
-            settings.QuickCapture.QuickCaptureImageClipboardEnabled = false;
-        }
         _desiredEnabled = enabled;
         PublishIfChanged(before, captureCurrent: false);
     }
@@ -702,12 +680,15 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
             _settings.SaveDebounced();
             Changed?.Invoke();
         }
-        if (before != current || captureCurrent || !_hasReconciledClipboard)
+        if (RecordingChanged(before, current) || captureCurrent || !_hasReconciledClipboard)
         {
             _clipboard.Refresh(captureCurrent);
             _hasReconciledClipboard = true;
         }
     }
+
+    private static bool RecordingChanged(QuickCaptureSettingsSnapshot before, QuickCaptureSettingsSnapshot current) =>
+        before.ClipboardEnabled != current.ClipboardEnabled || before.ImageEnabled != current.ImageEnabled;
 
     private async Task ApplyWidgetAsync(int generation, bool enabled, bool reveal,
         CancellationToken cancellationToken)
@@ -744,17 +725,12 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         int recentLimit = ReadRecentLimit();
         int retentionDays = ReadRetentionDays();
         bool normalized = false;
-        if (!current.Enabled && (current.ClipboardEnabled || current.ImageEnabled))
+        if (!current.ClipboardEnabled && current.ImageEnabled)
         {
-            QuickCaptureSettingsSnapshot before = current;
-            _settings.Settings.QuickCapture.QuickCaptureClipboardEnabled = false;
             _settings.Settings.QuickCapture.QuickCaptureImageClipboardEnabled = false;
             current = Read();
-            if (before != current)
-            {
-                normalized = true;
-                _settings.SaveDebounced();
-            }
+            normalized = true;
+            _settings.SaveDebounced();
         }
         bool enabledChanged = current.Enabled != _last.Enabled;
         bool stateChanged = current != _last || normalized;
@@ -762,7 +738,7 @@ public sealed class QuickCaptureSettingsCoordinator : IQuickCaptureSettings
         bool presentationChanged = presentation != _lastPresentation;
         bool textSizesChanged = textSizes != _lastTextSizes;
         bool recentLimitChanged = recentLimit != _lastRecentLimit || retentionDays != _lastRetentionDays;
-        bool refreshClipboard = stateChanged || captureCurrent || !_hasReconciledClipboard;
+        bool refreshClipboard = RecordingChanged(_last, current) || captureCurrent || !_hasReconciledClipboard;
         if (!stateChanged && !tabsChanged && !presentationChanged &&
             !textSizesChanged &&
             !recentLimitChanged && !refreshClipboard) return;
