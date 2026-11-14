@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [ValidateSet("x64", "ARM64")]
@@ -169,12 +169,12 @@ $directRequiredFiles = @(
     "WinSticker.Updater.exe",
     "WinSticker.ThumbnailProxy.exe",
     "winsticker_native.dll",
-    "EverythingSdk.dll",
+    "WinSticker.SearchService.exe",
     "Microsoft.UI.Input.dll",
     "Microsoft.ui.xaml.dll",
     "Microsoft.WindowsAppRuntime.dll",
     "Microsoft.WindowsAppRuntime.Insights.Resource.dll",
-    "ThirdParty/Everything/LICENSE.txt",
+    "ThirdParty/FindMyFiles/LICENSE.txt",
     "WinSticker.pri",
     "WinSticker.InstallManifest.txt"
 )
@@ -211,14 +211,14 @@ $winstickerMachine = Get-PeMachine -Path (Join-Path $directPublishDirectory "Win
 $updaterMachine = Get-PeMachine -Path (Join-Path $directPublishDirectory "WinSticker.Updater.exe")
 $thumbnailProxyMachine = Get-PeMachine -Path (
     Join-Path $directPublishDirectory "WinSticker.ThumbnailProxy.exe")
-$everythingSdkMachine = Get-PeMachine -Path (
-    Join-Path $directPublishDirectory "EverythingSdk.dll")
+$searchServiceMachine = Get-PeMachine -Path (
+    Join-Path $directPublishDirectory "WinSticker.SearchService.exe")
 $windowsAppRuntimeInsightsMachine = Get-PeMachine -Path (
     Join-Path $directPublishDirectory "Microsoft.WindowsAppRuntime.Insights.Resource.dll")
 if ($winstickerMachine -ne $expectedMachine -or
     $updaterMachine -ne $expectedMachine -or
     $thumbnailProxyMachine -ne $expectedMachine -or
-    $everythingSdkMachine -ne $expectedMachine -or
+    $searchServiceMachine -ne $expectedMachine -or
     $windowsAppRuntimeInsightsMachine -ne $expectedMachine) {
     throw "The Direct AOT executable architecture does not match $Platform."
 }

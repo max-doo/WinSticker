@@ -1305,7 +1305,6 @@ public sealed partial class SearchPopupWindow : Window
         ToolTipService.SetToolTip(ClosePopupButton, _localizationService.T("Search.Close"));
         NoResultsTitle.Text = _localizationService.T("Search.NoResults.Title");
         NoResultsSubtitle.Text = _localizationService.T("Search.NoResults.Subtitle");
-        NoResultsEverythingHint.Text = _localizationService.T("Search.NoResults.EverythingHint");
         EmptyTabHintText.Text = _localizationService.T("Search.Tab.Empty");
 
         OpenSettingsLabel.Text = _localizationService.T("Search.Action.OpenSettings");
@@ -1708,13 +1707,10 @@ public sealed partial class SearchPopupWindow : Window
             ? Visibility.Visible
             : Visibility.Collapsed;
 
-        // File-name search is fully delegated to Everything and requires the
-        // user's opt-in. When nothing matched and that provider is not
-        // connected, say so instead of leaving an unexplained empty state
-        // (feedback 291).
-        NoResultsEverythingHint.Visibility =
+        NoResultsFileSearchHint.Text = _viewModel.StatusText;
+        NoResultsFileSearchHint.Visibility =
             NoResultsPanel.Visibility == Visibility.Visible &&
-            _viewModel.IsFileSearchProviderUnavailable
+            _viewModel.ShouldExplainFileSearchStatus
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 

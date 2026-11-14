@@ -235,10 +235,9 @@ public sealed class SettingsServiceTests : IDisposable
         Assert.Null(service.Settings.ActiveWidgetTopologyKey);
 
         // 6→7: the retired local filename index needs fresh consent, so all
-        // three Everything settings reset regardless of the stored values.
-        Assert.False(service.Settings.SearchEverythingEnabled);
-        Assert.Equal(string.Empty, service.Settings.SearchEverythingExecutablePath);
-        Assert.False(service.Settings.SearchEverythingAdvancedSyntaxEnabled);
+        // Obsolete provider keys do not disable the new local provider.
+        Assert.True(service.Settings.SearchFilesEnabled);
+        Assert.False(service.Settings.SearchAdvancedSyntaxEnabled);
 
         // 7→8: the all-or-nothing decorative switch fans out to the
         // individual effects; glance rotation becomes independent and on.

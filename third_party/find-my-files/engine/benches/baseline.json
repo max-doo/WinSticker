@@ -1,0 +1,161 @@
+{
+  "entries": 3510665,
+  "index_ms": 34292,
+  "measurement": {
+    "cargo_lock_sha256": "fb302d2ed2e2b0df4521d24e372d0c45ae733097023ddf62c7076d5f14744399",
+    "counters": {
+      "during": {
+        "max_processor_time": 96.877182,
+        "mean_processor_performance": 78.31546059649122,
+        "mean_processor_time": 56.33913110526317,
+        "min_processor_performance": 63.840408
+      },
+      "postflight": {
+        "max_processor_time": 7.015346,
+        "mean_processor_performance": 95.830654,
+        "mean_processor_time": 2.2081228333333334,
+        "min_processor_performance": 92.955168
+      },
+      "preflight": {
+        "max_processor_time": 3.007837,
+        "mean_processor_performance": 96.37500900000002,
+        "mean_processor_time": 2.1859683333333333,
+        "min_processor_performance": 93.519555
+      }
+    },
+    "finished_unix": 1789429710,
+    "git": {
+      "commit": "1d301e3416fcf01280a8b9397686f8cfc7263a83",
+      "dirty": false,
+      "dirty_sha256": "5edc6db52db2c52cf4491cc1c0545e4205e40c1ed41805b7b7b47b244680ce19"
+    },
+    "kind": "real-baseline",
+    "logical_processors": "16",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.97.1\nLLVM version: 22.1.6",
+    "schema": 1,
+    "started_unix": 1789429639
+  },
+  "peak_working_set_bytes": 423276544,
+  "queries": [
+    {
+      "cold_us": 7958,
+      "hits": 2605552,
+      "max_us": 7958,
+      "p50_materialize_us": 4556,
+      "p50_memo_us": 0,
+      "p50_scan_us": 0,
+      "p50_us": 4562,
+      "p99_us": 7553,
+      "query": ""
+    },
+    {
+      "cold_us": 17654,
+      "hits": 1976916,
+      "max_us": 23299,
+      "p50_materialize_us": 19018,
+      "p50_memo_us": 1,
+      "p50_scan_us": 0,
+      "p50_us": 19038,
+      "p99_us": 22228,
+      "query": "e"
+    },
+    {
+      "cold_us": 18260,
+      "hits": 1713819,
+      "max_us": 20571,
+      "p50_materialize_us": 18854,
+      "p50_memo_us": 1,
+      "p50_scan_us": 0,
+      "p50_us": 18876,
+      "p99_us": 20414,
+      "query": "a"
+    },
+    {
+      "cold_us": 7313,
+      "hits": 182889,
+      "max_us": 7957,
+      "p50_materialize_us": 4792,
+      "p50_memo_us": 0,
+      "p50_scan_us": 2545,
+      "p50_us": 7352,
+      "p99_us": 7922,
+      "query": "win"
+    },
+    {
+      "cold_us": 8011,
+      "hits": 39230,
+      "max_us": 9100,
+      "p50_materialize_us": 5594,
+      "p50_memo_us": 0,
+      "p50_scan_us": 2471,
+      "p50_us": 8075,
+      "p99_us": 8899,
+      "query": "Win"
+    },
+    {
+      "cold_us": 5830,
+      "hits": 17,
+      "max_us": 6406,
+      "p50_materialize_us": 3892,
+      "p50_memo_us": 0,
+      "p50_scan_us": 1750,
+      "p50_us": 5673,
+      "p99_us": 6397,
+      "query": "qzx"
+    },
+    {
+      "cold_us": 6462,
+      "hits": 65143,
+      "max_us": 6819,
+      "p50_materialize_us": 4349,
+      "p50_memo_us": 0,
+      "p50_scan_us": 1860,
+      "p50_us": 6224,
+      "p99_us": 6777,
+      "query": "ext:dll"
+    },
+    {
+      "cold_us": 35940,
+      "hits": 57,
+      "max_us": 35940,
+      "p50_materialize_us": 11133,
+      "p50_memo_us": 1,
+      "p50_scan_us": 0,
+      "p50_us": 11155,
+      "p99_us": 12186,
+      "query": "size:>100mb path:windows"
+    },
+    {
+      "cold_us": 6552,
+      "hits": 54484,
+      "max_us": 7697,
+      "p50_materialize_us": 4539,
+      "p50_memo_us": 0,
+      "p50_scan_us": 1883,
+      "p50_us": 6448,
+      "p99_us": 7158,
+      "query": "*.rs"
+    },
+    {
+      "cold_us": 11664,
+      "hits": 10046,
+      "max_us": 11664,
+      "p50_materialize_us": 7655,
+      "p50_memo_us": 0,
+      "p50_scan_us": 1998,
+      "p50_us": 10459,
+      "p99_us": 11362,
+      "query": "regex:win.*\\.dll"
+    }
+  ],
+  "restore": {
+    "entries": 3510665,
+    "file_bytes": 168435997,
+    "min_ms": 352,
+    "p50_ms": 358,
+    "save_ms": 82
+  },
+  "volume": "C:",
+  "working_set_bytes": 195522560
+}

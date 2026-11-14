@@ -44,7 +44,7 @@ public sealed class FeatureSettingsBoundaryContractTests
                 bool searchViewUsesRuntime = searchView &&
                     name is "WinSticker.Services.SettingsService" or
                         "WinSticker.Services.SearchHotkeyService" or
-                        "WinSticker.Services.EverythingSearchService";
+                        "WinSticker.Services.LocalFileSearchService";
                 if (globalAccess || featureUsesAdapter || searchViewUsesRuntime)
                     violations.Add($"{type.FullName} -> {name}");
             }

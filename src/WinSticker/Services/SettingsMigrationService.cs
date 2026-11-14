@@ -312,20 +312,11 @@ internal sealed class Migration_5_To_6 : ISettingsMigration
     }
 }
 
-/// <summary>
-/// Retires WinSticker's local filename index. Existing users must explicitly opt in
-/// before WinSticker sends queries to an installed Everything process.
-/// </summary>
+// Version slot retained for older settings files. Obsolete provider keys are ignored.
 internal sealed class Migration_6_To_7 : ISettingsMigration
 {
     public int FromVersion => 6;
-
-    public void Migrate(AppSettings settings)
-    {
-        settings.SearchEverythingEnabled = false;
-        settings.SearchEverythingExecutablePath = string.Empty;
-        settings.SearchEverythingAdvancedSyntaxEnabled = false;
-    }
+    public void Migrate(AppSettings settings) { }
 }
 
 /// <summary>

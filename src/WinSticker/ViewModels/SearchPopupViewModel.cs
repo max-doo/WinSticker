@@ -78,14 +78,9 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
 
     public Action? HidePopupCallback;
 
-    /// <summary>
-    /// True when the Everything-backed file-name search is not connected
-    /// (not installed, not enabled, or not running). Drives the empty-state
-    /// hint so an all-empty result list is explained instead of silent.
-    /// </summary>
-    public bool IsFileSearchProviderUnavailable =>
-        _searchEngine.EverythingProvider.CurrentSnapshot.State is
-            not EverythingConnectionState.Connected;
+    public bool ShouldExplainFileSearchStatus =>
+        _searchEngine.FileProvider.State is FileSearchState.Unavailable or FileSearchState.Updating or
+            FileSearchState.AdvancedUnavailable or FileSearchState.InvalidQuery;
 
     public IntPtr OwnerWindowHandle { get; set; }
 
@@ -218,7 +213,9 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
         RebuildCurrentResults(preserveSelection: true);
     }
 
-    private void OnResultsChanged()
+    private void OnResultsChanged() => ScheduleResultRefresh(ProviderRefreshDebounceDelay);
+
+    private void ScheduleResultRefresh(TimeSpan delay)
     {
         void ScheduleRefresh()
         {
@@ -230,7 +227,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
             _resultRefreshCts?.Cancel();
             _resultRefreshCts?.Dispose();
             _resultRefreshCts = new CancellationTokenSource();
-            _ = RefreshAfterResultsChangedAsync(Query, _resultRefreshCts.Token);
+            _ = RefreshAfterResultsChangedAsync(Query, delay, _resultRefreshCts.Token);
         }
 
         if (_uiContext is not null)
@@ -245,6 +242,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
 
     private async Task RefreshAfterResultsChangedAsync(
         string query,
+        TimeSpan delay,
         CancellationToken cancellationToken)
     {
         try
@@ -252,7 +250,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
             // File-system watchers can produce bursts for a single user operation.
             // Wait for a quiet interval, then leave an active user search alone; its
             // own result set is newer than this background invalidation request.
-            await Task.Delay(ProviderRefreshDebounceDelay, cancellationToken);
+            await Task.Delay(delay, cancellationToken);
             if (!string.IsNullOrWhiteSpace(query) &&
                 string.Equals(query, Query, StringComparison.Ordinal) &&
                 !IsSearching)
@@ -516,6 +514,8 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
             }
 
             ApplySearchResponse(response, token, refreshKind);
+            if (response.FileProviderState == FileSearchState.Updating)
+                ScheduleResultRefresh(TimeSpan.FromMilliseconds(750));
         }
         catch (OperationCanceledException)
         {
@@ -579,7 +579,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
             item.TypeDisplay = GetTypeDisplay(item);
         }
 
-        if (refreshKind == SearchRefreshKind.LoadMore)
+        if (refreshKind == SearchRefreshKind.LoadMore && !response.FilePageReset)
         {
             incoming = MergeLoadedPage(_allResults, incoming);
         }
@@ -597,6 +597,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
             HasMoreResults = response.HasMoreResults;
             TotalResultCount = response.TotalResultCount;
             _nextFileResultOffset = response.NextFileResultOffset;
+            StatusText = GetSearchStatusText(response);
             return;
         }
 
@@ -662,20 +663,8 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
     {
         string? providerStatusKey = response.FileProviderState switch
         {
-            EverythingConnectionState.NotConfirmed =>
-                "Settings.Search.Everything.Status.NotConfirmed",
-            EverythingConnectionState.NotInstalled =>
-                "Settings.Search.Everything.Status.NotInstalled",
-            EverythingConnectionState.NotRunning =>
-                "Settings.Search.Everything.Status.NotRunning",
-            EverythingConnectionState.PermissionMismatch =>
-                "Settings.Search.Everything.Status.PermissionMismatch",
-            EverythingConnectionState.IpcUnavailable =>
-                "Settings.Search.Everything.Status.IpcUnavailable",
-            EverythingConnectionState.SdkUnavailable =>
-                "Settings.Search.Everything.Status.SdkUnavailable",
-            EverythingConnectionState.Error =>
-                "Search.Status.Error",
+            FileSearchState.Updating or FileSearchState.Unavailable or FileSearchState.InvalidQuery or
+            FileSearchState.AdvancedUnavailable or FileSearchState.WindowsIndex => $"Search.Files.Status.{response.FileProviderState}",
             _ => null
         };
         if (providerStatusKey is not null)
@@ -1304,6 +1293,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
     public void ClearSearch()
     {
         CancelCurrentSearch();
+        _searchEngine.FileProvider.CloseSession();
         Query = string.Empty;
         _allResults = [];
         _nextFileResultOffset = 0;
@@ -1323,6 +1313,7 @@ public sealed partial class SearchPopupViewModel : ObservableObject, IDisposable
     public void OnPopupHidden()
     {
         CancelCurrentSearch();
+        _searchEngine.FileProvider.CloseSession();
         _resultRefreshCts?.Cancel();
         _recommendationCts?.Cancel();
         Query = string.Empty;

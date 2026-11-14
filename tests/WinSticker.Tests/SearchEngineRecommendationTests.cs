@@ -31,13 +31,13 @@ public sealed class SearchEngineRecommendationTests : IDisposable
         });
 
         var localization = new LocalizationService(settings);
-        var everything = new EverythingSearchService(settings);
+        var fileSearch = new LocalFileSearchService(settings);
         var quickCapture = new QuickCaptureService(new QuickCaptureStore(
             Path.Combine(_root, "quick-capture")));
         using var engine = new SearchEngineService(
             settings,
             localization,
-            everything,
+            fileSearch,
             quickCapture);
 
         var recommendations = await engine.GetRecommendationsAsync();
@@ -69,11 +69,11 @@ public sealed class SearchEngineRecommendationTests : IDisposable
                 .ToList()
         });
         var quickCapture = new QuickCaptureService(store);
-        var everything = new EverythingSearchService(settings);
+        var fileSearch = new LocalFileSearchService(settings);
         using var engine = new SearchEngineService(
             settings,
             localization,
-            everything,
+            fileSearch,
             quickCapture);
 
         SearchResponse response = await engine.SearchAsync("needle");

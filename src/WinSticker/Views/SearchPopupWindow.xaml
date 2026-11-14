@@ -194,7 +194,7 @@
                 </Setter>
             </Style>
 
-            <!-- Counts are intentionally omitted: Everything pages continuously, so a
+            <!-- Counts are intentionally omitted: File search pages continuously, so a
                  loaded-row count would look like a total-result cap. -->
             <DataTemplate x:Key="TabPillTemplate" x:DataType="models:SearchTabItem">
                 <Grid>
@@ -595,7 +595,7 @@
                 <TextBlock x:Name="NoResultsSubtitle" FontSize="12"
                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                            HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                <TextBlock x:Name="NoResultsEverythingHint" FontSize="12"
+                <TextBlock x:Name="NoResultsFileSearchHint" FontSize="12"
                            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                            TextWrapping="Wrap" MaxWidth="320" TextAlignment="Center"
                            HorizontalAlignment="Center" Margin="0,12,0,0"

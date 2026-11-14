@@ -1228,13 +1228,13 @@
   "Settings.RuntimeHealth.Title": "백그라운드 서비스 상태",
   "Settings.RuntimeHealth.Description": "파일, 클립보드, 바탕 화면 또는 검색이 제때 반영되지 않으면 여기서 다시 동기화할 수 있습니다.",
   "Settings.RuntimeHealth.InfoTip.Title": "여기에 무엇이 더 표시되나요?",
-  "Settings.RuntimeHealth.InfoTip.Description": "**Everything 연결 상태**: 검색에서 Everything 서비스를 사용하면 그 연결 상태도 여기에 표시됩니다.",
+  "Settings.RuntimeHealth.InfoTip.Description": "Shows file index and folder watcher health.",
   "Settings.RuntimeHealth.Unavailable": "지금은 백그라운드 서비스를 확인할 수 없습니다",
   "Settings.RuntimeHealth.Summary.Healthy": "백그라운드 서비스가 정상 실행 중입니다",
-  "Settings.RuntimeHealth.Summary.Scanning": "Everything 연결 확인 중",
+  "Settings.RuntimeHealth.Summary.Scanning": "File index 연결 확인 중",
   "Settings.RuntimeHealth.Summary.Degraded": "일부 백그라운드 서비스 확인 필요",
   "Settings.RuntimeHealth.Never": "기록 없음",
-  "Settings.RuntimeHealth.Detail": "수명 주기 이벤트: {0}(최근 {1})\nEverything: {2}\n폴더 감시: 오프라인 {3} · 성능 저하 {4} · 액세스 거부됨 {5}\n최근 복구 사유: {6}",
+  "Settings.RuntimeHealth.Detail": "수명 주기 이벤트: {0}(최근 {1})\nFile index: {2}\n폴더 감시: 오프라인 {3} · 성능 저하 {4} · 액세스 거부됨 {5}\n최근 복구 사유: {6}",
   "Settings.RuntimeHealth.CapacityReached": "도달함",
   "Settings.RuntimeHealth.CapacityNotReached": "미도달",
   "Settings.RuntimeHealth.UsnAvailable": "사용 가능",
@@ -1881,7 +1881,7 @@
   "Search.Status.Error": "검색 오류",
   "Search.NoResults.Title": "결과를 찾을 수 없음",
   "Search.NoResults.Subtitle": "다른 키워드로 검색하거나 맞춤법을 확인해 보세요",
-  "Search.NoResults.EverythingHint": "파일 이름으로 파일을 검색하려면 Everything 연동이 필요합니다. 설정 → 검색에서 연결하면 모든 드라이브의 파일을 검색할 수 있습니다.",
+
   "Search.Group.Actions": "작업",
   "Search.Group.Todos": "할 일",
   "Search.Group.Notes": "메모",
@@ -1974,36 +1974,36 @@
   "Settings.Search.Mode.Home": "홈 모드",
   "Settings.Search.Mode.Palette": "명령 모드",
   "Settings.Search.Scope.Title": "검색 범위",
-  "Settings.Search.Everything.Title": "Everything 파일 검색",
-  "Settings.Search.Everything.StatusTitle": "연결 상태",
-  "Settings.Search.Everything.SharingNotice": "WinSticker는 로컬 IPC를 통해 Everything의 기존 인덱스만 읽으며, Everything 설정을 변경하지 않고 파일 인덱스를 별도로 만들지도 않습니다. 인덱스 범위와 제외 규칙은 계속 Everything에서 관리됩니다.",
-  "Settings.Search.Everything.Consent": "WinSticker가 로컬 IPC를 통해 Everything에서 파일 및 폴더 이름을 쿼리하도록 허용",
-  "Settings.Search.Everything.AdvancedSyntax.Title": "Everything 검색 구문",
-  "Settings.Search.Everything.AdvancedSyntax.Description": "끄면 입력한 내용이 파일 이름 그대로 검색됩니다. 켜면 연산자, 필터, 와일드카드 등 Everything 구문을 사용할 수 있습니다.",
-  "Settings.Search.Everything.Detect": "자동 검색",
-  "Settings.Search.Everything.Launch": "Everything 시작",
-  "Settings.Search.Everything.Browse": "Everything.exe 선택",
-  "Settings.Search.Everything.Download": "Everything 공식 사이트에서 다운로드",
-  "Settings.Search.Everything.About.Button": "설명",
-  "Settings.Search.Everything.About.Title": "Everything 통합 정보",
-  "Settings.Search.Everything.About.P1": "WinSticker의 파일과 폴더 검색은 무료 타사 데스크톱 검색 엔진인 Everything을 기반으로 작동합니다. WinSticker는 Everything의 기존 인덱스를 조회해 즉시 결과를 가져오고, 빠른 메모, 할 일, 설정 같은 사용자의 WinSticker 콘텐츠와 같은 검색 팝업에 함께 표시합니다.",
-  "Settings.Search.Everything.About.P3": "Everything은 voidtools에서 개발한 프로그램이며 WinSticker에 포함되어 배포되지 않습니다. 파일 검색을 사용하려면 Everything을 설치하고 실행 상태를 유지해야 합니다. 설치 버전을 권장합니다(Windows와 함께 시작). 포터블 버전도 같은 기능을 제공하지만 매번 직접 시작해야 하고 Lite 버전에는 연결할 수 없습니다. 설치되어 있지 않으면 WinSticker는 오류 대신 알림을 표시합니다. 처음 사용 시 검색 설정에서 “WinSticker가 Everything을 쿼리하도록 허용”을 선택해야 하며 이 스위치는 기본적으로 꺼져 있습니다.",
-  "Settings.Search.Everything.SetupHelp": "설정 방법",
-  "Settings.Search.Everything.Status.Unknown": "Everything을 아직 확인하지 않았습니다.",
-  "Settings.Search.Everything.Status.Checking": "이 컴퓨터의 Everything 설치 및 연결 상태를 확인하는 중…",
-  "Settings.Search.Everything.Status.NotConfirmed": "Everything을 찾았습니다. 아래에서 로컬 인덱스 공유를 확인한 후 파일 검색을 사용하도록 설정하세요.",
-  "Settings.Search.Everything.Status.NotInstalled": "Everything이 검색되지 않았습니다. www.voidtools.com에서 설치 버전을 다운로드해 설치하고(포터블 버전은 직접 시작해야 하며 Lite 버전에는 연결할 수 없습니다) 자동 검색을 다시 실행하세요.",
-  "Settings.Search.Everything.Status.NotRunning": "Everything이 설치되어 있지만 실행 중이 아닙니다. 파일을 검색하기 전에 Everything을 먼저 시작하세요.",
-  "Settings.Search.Everything.Status.PermissionMismatch": "Everything과 WinSticker의 권한 수준이 다릅니다. WinSticker는 표준 사용자 권한으로 유지하고 Everything 클라이언트는 일반적인 방식으로 실행하세요. Everything 서비스는 상위 권한으로 실행할 수 있습니다.",
-  "Settings.Search.Everything.Status.IpcUnavailable": "Everything이 실행 중이지만 로컬 IPC를 사용할 수 없습니다. IPC가 사용하도록 설정되어 있고 기본 Everything 인스턴스가 실행 중인지 확인하세요.",
-  "Settings.Search.Everything.Status.SdkUnavailable": "기본 제공 Everything SDK 구성 요소를 사용할 수 없거나 현재 앱 아키텍처와 일치하지 않습니다.",
-  "Settings.Search.Everything.Status.Connected": "Everything {0}에 연결되었습니다. 파일 결과는 기존 인덱스를 사용합니다.",
-  "Settings.Search.Everything.Status.Error": "Everything 연결을 확인할 수 없습니다. 다시 시도하세요.",
-  "Settings.Search.Everything.Status.InvalidExecutable": "유효한 Everything.exe 파일을 선택하세요.",
-  "Settings.Search.Everything.VersionUnknown": "버전 알 수 없음",
-  "Settings.Search.Everything.Path.NotFound": "프로그램 경로: 감지되지 않음",
-  "Settings.Search.Everything.Path.Manual": "수동으로 선택한 프로그램: {0}",
-  "Settings.Search.Everything.Path.Detected": "자동으로 감지된 프로그램: {0}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   "Settings.Search.Scope.WinSticker": "WinSticker 콘텐츠",
   "Settings.Search.Scope.SystemIndex": "Windows 검색 위치",
   "Settings.Search.Scope.CustomIndexer": "더 많은 로컬 파일 검색",
@@ -2028,7 +2028,7 @@
   "Settings.Search.Scope.Description": "검색에 포함할 데이터 원본 선택",
   "Settings.Search.Scope.WinSticker.Description": "할 일, 빠른 메모, sticker 내 파일 검색",
   "Settings.Search.Filter.SystemNoise.Title": "시스템 및 캐시 노이즈 필터링",
-  "Settings.Search.Filter.SystemNoise.Description": "Everything 검색 결과에서 가치가 낮은 시스템 및 캐시 폴더를 숨깁니다.",
+  "Settings.Search.Filter.SystemNoise.Description": "File index 검색 결과에서 가치가 낮은 시스템 및 캐시 폴더를 숨깁니다.",
   "Settings.Search.Scope.SystemIndex.Description": "Windows 인덱싱 위치 검색",
   "Settings.Search.Scope.CustomIndexer.Description": "백그라운드에서 고정 디스크를 검사해 범위를 넓힙니다. 디스크와 메모리 사용량이 늘어날 수 있습니다",
   "Settings.Search.Index.RustPreview.Title": "Rust 인덱스 백엔드",
@@ -3087,5 +3087,16 @@
   "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
   "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
   "Search.Surface.Title": "Background material",
-  "Settings.Search.Surface.Glass": "Frosted glass"
+  "Settings.Search.Surface.Glass": "Frosted glass",
+  "Search.Files.Title": "파일 검색",
+  "Search.Files.Description": "현재 계정에서 사용할 수 있는 인덱스에서 로컬 파일과 폴더를 검색합니다.",
+  "Search.Files.Advanced.Title": "고급 파일 검색",
+  "Search.Files.Advanced.Description": "ext:, file:, folder:, size:, dm: 등의 필터를 사용합니다. 로컬 인덱스 서비스가 필요합니다.",
+  "Search.Files.Status.Unknown": "파일 검색을 아직 사용하지 않았습니다.",
+  "Search.Files.Status.Updating": "로컬 파일 인덱스를 업데이트하는 중입니다. 일부 결과가 누락될 수 있습니다.",
+  "Search.Files.Status.Ready": "로컬 파일 인덱스를 검색하는 중입니다.",
+  "Search.Files.Status.WindowsIndex": "Windows Search에서 인덱싱한 폴더를 검색하는 중입니다.",
+  "Search.Files.Status.Unavailable": "파일 인덱스를 사용할 수 없습니다.",
+  "Search.Files.Status.InvalidQuery": "이 파일 검색 쿼리는 잘못되었거나 지원되지 않습니다.",
+  "Search.Files.Status.AdvancedUnavailable": "고급 검색에는 로컬 인덱스 서비스가 필요합니다. Windows Search를 사용하려면 고급 검색을 끄세요."
 }

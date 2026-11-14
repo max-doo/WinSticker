@@ -181,7 +181,7 @@ public partial class App : Application
     private DisplayTopologyTransitionCoordinator? _displayTopologyTransitionCoordinator;
     private AppLifecycleRecoveryWatcher? _lifecycleRecoveryWatcher;
     private HookHealthWatchdog? _hookHealthWatchdog;
-    private EverythingSearchService? _everythingSearchService;
+    private LocalFileSearchService? _localFileSearchService;
     private SearchEngineService? _searchEngineService;
     private FileMetaService? _fileMetaService;
     private SearchHotkeyService? _searchHotkeyService;
@@ -269,7 +269,7 @@ public partial class App : Application
     public DesktopDoubleClickActivationService? DesktopDoubleClickActivationService { get; private set; }
     public SearchHotkeyService? SearchHotkeyService => _searchHotkeyService;
     public SearchEngineService? SearchEngineService => _searchEngineService;
-    public EverythingSearchService? EverythingSearchService => _everythingSearchService;
+    public LocalFileSearchService? LocalFileSearchService => _localFileSearchService;
     public AppDiagnosticsService? DiagnosticsService => _diagnosticsService;
     internal SearchHistoryService? SearchHistoryService => _searchHistoryService;
     public SearchResultActionService? SearchActionService => _searchActionService;
@@ -277,8 +277,8 @@ public partial class App : Application
     public bool IsQuickPanelVisible => _quickPanelWindow?.IsPanelVisible == true;
     internal bool IsSearchPopupCreated => _searchPopupWindow is not null;
     internal bool IsSearchPopupVisible => _searchPopupWindow?.IsPopupVisible == true;
-    internal bool IsEverythingSearchConnected =>
-        _everythingSearchService?.CurrentSnapshot.State == EverythingConnectionState.Connected;
+    internal bool IsFileSearchReady =>
+        _localFileSearchService?.State is FileSearchState.Ready or FileSearchState.WindowsIndex;
     internal int SearchMetaCacheCount => _fileMetaService?.CachedIconCount ?? 0;
     public WidgetManager? WidgetManager { get; private set; }
     public ResizeGuideOverlayService ResizeGuideOverlay { get; private set; } = null!;
@@ -1321,8 +1321,7 @@ public partial class App : Application
                 checkNow => RefreshTodoReminderService(checkNow));
             _searchSettings = new SearchSettingsCoordinator(
                 SettingsService, LocalizationService,
-                () => _everythingSearchService,
-                () => EnsureSearchServicesForUserAction()?.EverythingProvider,
+                () => EnsureSearchServicesForUserAction(),
                 () => _searchHotkeyService,
                 enabled => _searchEngineService?.SetWinStickerContentSearchEnabled(enabled),
                 (enabled, reveal) => WidgetManager is { } manager
@@ -1400,7 +1399,7 @@ public partial class App : Application
 
             if (FeatureWidgetSettings.IsEnabled(SettingsService.Settings, WidgetKind.Search))
             {
-                // The search shell is lightweight. Everything owns the filename index;
+                // The search shell is lightweight. The file provider owns the query session;
                 // WinSticker does not scan, preload, or watch the filesystem at startup.
                 RunOptionalStartupStep("search-shell", EnsureSearchServices);
             }
@@ -2293,11 +2292,7 @@ public partial class App : Application
             }
 
             ScheduleExternalStateRecovery();
-            if (_everythingSearchService is not null &&
-                SettingsService.Settings.SearchEverythingEnabled)
-            {
-                _ = _everythingSearchService.RefreshConnectionAsync();
-            }
+            _localFileSearchService?.CloseSession();
         }
     }
 
@@ -4217,11 +4212,7 @@ public partial class App : Application
     {
         await RecoverExternalStateAsync();
         _displayAreaWatcher?.RefreshNow();
-        if (_everythingSearchService is not null &&
-            SettingsService.Settings.SearchEverythingEnabled)
-        {
-            await _everythingSearchService.RefreshConnectionAsync();
-        }
+        _localFileSearchService?.CloseSession();
     }
 
     private void OnLanguageChanged()
@@ -6612,17 +6603,17 @@ public partial class App : Application
 
         try
         {
-            _everythingSearchService = new EverythingSearchService(SettingsService);
+            _localFileSearchService = new LocalFileSearchService(SettingsService);
             _searchEngineService = new SearchEngineService(
                 SettingsService,
                 LocalizationService,
-                _everythingSearchService,
+                _localFileSearchService,
                 QuickCaptureService);
             _searchActionService = new SearchResultActionService(SettingsService);
 
             _searchSettings?.OnRuntimeChanged();
 
-            Log("[Search] Everything IPC provider initialized without a WinSticker file index");
+            Log("[Search] Local file search initialized");
         }
         catch (Exception ex)
         {
@@ -6693,7 +6684,7 @@ public partial class App : Application
         _searchHotkeyService = null;
         _searchEngineService?.Dispose();
         _searchEngineService = null;
-        _everythingSearchService = null;
+        _localFileSearchService = null;
         _searchHistoryService = null;
         _searchActionService = null;
         _searchSettings?.OnRuntimeChanged();
@@ -6855,7 +6846,7 @@ public partial class App : Application
         PerformanceLogger.Mark(
             "SearchPopupOpenRequested",
             $"shellReady=true visible={popup.IsPopupVisible} " +
-            $"everythingState={_everythingSearchService?.CurrentSnapshot.State}");
+            $"fileSearchState={_localFileSearchService?.State}");
 
         if (string.IsNullOrWhiteSpace(initialQuery))
         {
@@ -6866,7 +6857,6 @@ public partial class App : Application
             popup.ShowPopupWithQuery(initialQuery);
         }
 
-        // Everything is queried only after the user types and has explicitly enabled it.
     }
 
     private IReadOnlyList<IntPtr> GetRaisedBandAuxiliaryWindowHandles()

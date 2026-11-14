@@ -673,9 +673,8 @@ settings.WeatherRefreshIntervalMinutes = 60;
         settings.SearchHotkeyKey = 0x44;
         settings.SearchDisplayMode = "Spotlight";
         settings.SearchIncludeWinStickerContent = true;
-        settings.SearchEverythingEnabled = false;
-        settings.SearchEverythingExecutablePath = string.Empty;
-        settings.SearchEverythingAdvancedSyntaxEnabled = false;
+        settings.SearchFilesEnabled = true;
+        settings.SearchAdvancedSyntaxEnabled = false;
         settings.SearchShowRecommendations = true;
         settings.SearchMaxResults = DefaultSearchMaxResults;
         settings.SearchDefaultTab = "all";
@@ -3168,15 +3167,6 @@ settings.FocusClickedWidgetOnRaise = false;
     {
         bool changed = false;
 
-        string everythingPath = settings.SearchEverythingExecutablePath?.Trim() ?? string.Empty;
-        if (!string.Equals(
-                settings.SearchEverythingExecutablePath,
-                everythingPath,
-                StringComparison.Ordinal))
-        {
-            settings.SearchEverythingExecutablePath = everythingPath;
-            changed = true;
-        }
 
         string normalized = settings.SearchDefaultTab?.Trim().ToLowerInvariant() ?? "all";
         if (normalized is not ("all" or "app" or "file" or "winsticker"))

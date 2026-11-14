@@ -777,14 +777,11 @@ public class AppSettings
     /// <inheritdoc cref="SearchSettingsSlice.SearchIncludeWinStickerContent"/>
     public bool SearchIncludeWinStickerContent { get => Search.SearchIncludeWinStickerContent; set => Search.SearchIncludeWinStickerContent = value; }
 
-    /// <inheritdoc cref="SearchSettingsSlice.SearchEverythingEnabled"/>
-    public bool SearchEverythingEnabled { get => Search.SearchEverythingEnabled; set => Search.SearchEverythingEnabled = value; }
+    /// <inheritdoc cref="SearchSettingsSlice.SearchFilesEnabled"/>
+    public bool SearchFilesEnabled { get => Search.SearchFilesEnabled; set => Search.SearchFilesEnabled = value; }
 
-    /// <inheritdoc cref="SearchSettingsSlice.SearchEverythingExecutablePath"/>
-    public string SearchEverythingExecutablePath { get => Search.SearchEverythingExecutablePath; set => Search.SearchEverythingExecutablePath = value; }
-
-    /// <inheritdoc cref="SearchSettingsSlice.SearchEverythingAdvancedSyntaxEnabled"/>
-    public bool SearchEverythingAdvancedSyntaxEnabled { get => Search.SearchEverythingAdvancedSyntaxEnabled; set => Search.SearchEverythingAdvancedSyntaxEnabled = value; }
+    /// <inheritdoc cref="SearchSettingsSlice.SearchAdvancedSyntaxEnabled"/>
+    public bool SearchAdvancedSyntaxEnabled { get => Search.SearchAdvancedSyntaxEnabled; set => Search.SearchAdvancedSyntaxEnabled = value; }
 
     /// <inheritdoc cref="SearchSettingsSlice.SearchShowRecommendations"/>
     public bool SearchShowRecommendations { get => Search.SearchShowRecommendations; set => Search.SearchShowRecommendations = value; }

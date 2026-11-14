@@ -5,7 +5,7 @@ using WinSticker.Models;
 namespace WinSticker.Services;
 
 /// <summary>
-/// Coordinates Everything filename results with a small WinSticker-content snapshot.
+/// Coordinates Local file results with a small WinSticker-content snapshot.
 /// WinSticker owns no filename index, scanner, filesystem watcher, or persisted catalog.
 /// </summary>
 public sealed class SearchEngineService : IDisposable
@@ -16,7 +16,7 @@ public sealed class SearchEngineService : IDisposable
 
     private readonly SettingsService _settingsService;
     private readonly LocalizationService _localizationService;
-    private readonly EverythingSearchService _everythingSearchService;
+    private readonly LocalFileSearchService _localFileSearchService;
     private readonly QuickCaptureService _quickCaptureService;
     private readonly object _winstickerContentRefreshLock = new();
     private readonly CancellationTokenSource _winstickerContentLifetimeCts = new();
@@ -29,17 +29,17 @@ public sealed class SearchEngineService : IDisposable
     public SearchEngineService(
         SettingsService settingsService,
         LocalizationService localizationService,
-        EverythingSearchService everythingSearchService,
+        LocalFileSearchService localFileSearchService,
         QuickCaptureService quickCaptureService)
     {
         _settingsService = settingsService;
         _localizationService = localizationService;
-        _everythingSearchService = everythingSearchService;
+        _localFileSearchService = localFileSearchService;
         _quickCaptureService = quickCaptureService;
         _quickCaptureService.ChangeDetailed += OnQuickCaptureChangeDetailed;
     }
 
-    public EverythingSearchService EverythingProvider => _everythingSearchService;
+    public LocalFileSearchService FileProvider => _localFileSearchService;
 
     public event Action? ResultsChanged;
 
@@ -99,8 +99,8 @@ public sealed class SearchEngineService : IDisposable
         int normalizedPageSize = Math.Max(1, fileResultPageSize);
 
         Task<MeasuredProviderResult<SearchFileQueryPage>> fileTask = MeasureProviderAsync(
-            "everything",
-            () => _everythingSearchService.SearchPageAsync(
+            "local-files",
+            () => _localFileSearchService.SearchPageAsync(
                 query,
                 normalizedOffset,
                 normalizedPageSize,
@@ -146,7 +146,7 @@ public sealed class SearchEngineService : IDisposable
             stopwatch.Elapsed);
         App.Log(
             $"[Search] Query completed chars={query.Trim().Length} " +
-            $"everythingMs={measuredFile.ElapsedMilliseconds} " +
+            $"filesMs={measuredFile.ElapsedMilliseconds} " +
             $"winstickerMs={measuredWinSticker.ElapsedMilliseconds} " +
             $"totalMs={stopwatch.ElapsedMilliseconds} " +
             $"fileOffset={normalizedOffset}->{response.NextFileResultOffset} " +
@@ -184,8 +184,9 @@ public sealed class SearchEngineService : IDisposable
             NextFileResultOffset = filePage.NextOffset,
             HasMoreResults = filePage.NextOffset < filePage.TotalMatchedCount,
             Elapsed = elapsed,
-            IsComplete = true,
-            FileProviderState = _everythingSearchService.CurrentSnapshot.State
+            IsComplete = _localFileSearchService.State != FileSearchState.Updating,
+            FilePageReset = filePage.Reset,
+            FileProviderState = _localFileSearchService.State
         };
     }
 
@@ -882,6 +883,6 @@ public sealed class SearchEngineService : IDisposable
         _winstickerContentLifetimeCts.Dispose();
         Volatile.Write(ref _winstickerContentSnapshot, []);
         Volatile.Write(ref _winstickerContentInitialized, 0);
-        _everythingSearchService.Dispose();
+        _localFileSearchService.Dispose();
     }
 }

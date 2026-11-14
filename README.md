@@ -87,8 +87,8 @@ Every release publishes a matching `.sha256` sidecar for each installer. Code si
 ### Desktop search
 
 - Search files, folders, applications, settings, notes, and todos from one popup or search widget.
-- File results come from Everything's existing local index over IPC and merge with WinSticker content in the same window, without a duplicate file index on WinSticker's side.
-- Everything is detected or launched from Settings, where you can choose its executable, see connection and permission status, opt into advanced syntax, and filter low-value system and cache paths. Everything itself is not bundled and must be installed separately.
+- File and folder results appear alongside WinSticker content in the same search window.
+- The all-users installer registers an on-demand local index service for fixed NTFS drives. Uninstalling it removes the service, its scheduled task, and machine-wide index data. Per-user and Store installations search folders indexed by Windows Search. The search settings include an optional advanced query mode for the local service.
 - Use configurable filters, sortable detail columns, result limits, history, favorites, and a global search hotkey.
 - Select multiple rows with Ctrl or Shift, drag a selection rectangle with edge auto-scroll, and apply batch actions to the result set.
 - Receive staged incremental results while individual providers stay isolated from one another when a source fails.

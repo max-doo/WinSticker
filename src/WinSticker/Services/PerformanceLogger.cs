@@ -317,7 +317,7 @@ public static partial class PerformanceLogger
                 CaptureCachePerformanceSnapshot();
 
             var app = App.Current;
-            string everythingState = app.EverythingSearchService?.CurrentSnapshot.State.ToString()
+            string fileSearchState = app.LocalFileSearchService?.State.ToString()
                 ?? "uninitialized";
             bool searchEnabled = FeatureWidgetSettings.IsEnabled(
                 app.SettingsService.Settings,
@@ -417,8 +417,8 @@ public static partial class PerformanceLogger
                  $"materializedContentByKind={materializedContentByKind} " +
                  $"cachedContentByKind={cachedContentByKind} " +
                   $"searchEnabled={searchEnabled} " +
-                 $"everythingState={everythingState} " +
-                 $"everythingConnected={app.IsEverythingSearchConnected} " +
+                 $"fileSearchState={fileSearchState} " +
+                 $"fileSearchReady={app.IsFileSearchReady} " +
                  $"searchPopupCreated={app.IsSearchPopupCreated} " +
                 $"searchPopupVisible={app.IsSearchPopupVisible} " +
                 $"searchMetaCache={app.SearchMetaCacheCount}" +

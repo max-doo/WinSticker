@@ -1228,13 +1228,13 @@
   "Settings.RuntimeHealth.Title": "Состояние фоновых служб",
   "Settings.RuntimeHealth.Description": "Если файлы, буфер обмена, рабочий стол или поиск отстают, повторно синхронизируйте их здесь.",
   "Settings.RuntimeHealth.InfoTip.Title": "Что ещё здесь показывается?",
-  "Settings.RuntimeHealth.InfoTip.Description": "**Состояние Everything**: когда поиск пользуется службой Everything, её состояние подключения тоже отображается здесь.",
+  "Settings.RuntimeHealth.InfoTip.Description": "Shows file index and folder watcher health.",
   "Settings.RuntimeHealth.Unavailable": "Диагностика во время выполнения пока недоступна.",
   "Settings.RuntimeHealth.Summary.Healthy": "Прослушиватели среды выполнения активны",
-  "Settings.RuntimeHealth.Summary.Scanning": "Проверяется подключение к Everything",
+  "Settings.RuntimeHealth.Summary.Scanning": "Проверяется подключение к File index",
   "Settings.RuntimeHealth.Summary.Degraded": "Слушатели времени выполнения требуют внимания",
   "Settings.RuntimeHealth.Never": "Никогда",
-  "Settings.RuntimeHealth.Detail": "События жизненного цикла: {0} (последнее {1})\nEverything: {2}\nНаблюдение за папками — офлайн: {3} · снижено: {4} · доступ запрещён: {5}\nПоследняя причина восстановления: {6}",
+  "Settings.RuntimeHealth.Detail": "События жизненного цикла: {0} (последнее {1})\nFile index: {2}\nНаблюдение за папками — офлайн: {3} · снижено: {4} · доступ запрещён: {5}\nПоследняя причина восстановления: {6}",
   "Settings.RuntimeHealth.CapacityReached": "достиг",
   "Settings.RuntimeHealth.CapacityNotReached": "не достигнуто",
   "Settings.RuntimeHealth.UsnAvailable": "доступен",
@@ -1881,7 +1881,7 @@
   "Search.Status.Error": "Ошибка поиска",
   "Search.NoResults.Title": "Результаты не найдены",
   "Search.NoResults.Subtitle": "Попробуйте разные ключевые слова или проверьте правильность написания.",
-  "Search.NoResults.EverythingHint": "Для поиска файлов по имени нужна интеграция с Everything. Подключите её в разделе Настройки → Поиск, чтобы искать файлы на всех дисках.",
+
   "Search.Group.Actions": "Действия",
   "Search.Group.Todos": "Задачи",
   "Search.Group.Notes": "Примечания",
@@ -1974,36 +1974,36 @@
   "Settings.Search.Mode.Home": "Главная",
   "Settings.Search.Mode.Palette": "Палитра",
   "Settings.Search.Scope.Title": "Область поиска",
-  "Settings.Search.Everything.Title": "Поиск файлов через Everything",
-  "Settings.Search.Everything.StatusTitle": "Состояние подключения",
-  "Settings.Search.Everything.SharingNotice": "WinSticker только читает существующий индекс Everything через локальный IPC. Он не меняет настройки Everything и не создаёт второй индекс файлов.",
-  "Settings.Search.Everything.Consent": "Разрешить WinSticker искать имена файлов и папок в локальном экземпляре Everything",
-  "Settings.Search.Everything.AdvancedSyntax.Title": "Разрешить синтаксис поиска Everything",
-  "Settings.Search.Everything.AdvancedSyntax.Description": "Если выключено, ввод считается буквальной фразой имени файла. Включите для операторов, фильтров, подстановочных знаков и другого синтаксиса Everything.",
-  "Settings.Search.Everything.Detect": "Найти автоматически",
-  "Settings.Search.Everything.Launch": "Запустить Everything",
-  "Settings.Search.Everything.Browse": "Выбрать Everything.exe",
-  "Settings.Search.Everything.Download": "Открыть официальный сайт Everything для скачивания",
-  "Settings.Search.Everything.About.Button": "Об Everything",
-  "Settings.Search.Everything.About.Title": "Об интеграции Everything",
-  "Settings.Search.Everything.About.P1": "Поиск файлов и папок в WinSticker работает на движке Everything — бесплатном стороннем поисковом движке. WinSticker обращается к существующему индексу Everything для мгновенных результатов и объединяет их с содержимым WinSticker — заметками, задачами и настройками — в том же окне поиска.",
-  "Settings.Search.Everything.About.P3": "Everything разрабатывается voidtools и не поставляется вместе с WinSticker. Для файлового поиска нужен установленный и запущенный Everything: рекомендуется версия установщика (запускается вместе с Windows); портативная версия работает так же, но её нужно запускать вручную каждый раз; версию Lite подключить нельзя. Если его нет, WinSticker показывает напоминание вместо ошибки. При первом использовании включите также «Разрешить WinSticker обращаться к Everything» в настройках поиска — по умолчанию этот переключатель выключен.",
-  "Settings.Search.Everything.SetupHelp": "Как настроить?",
-  "Settings.Search.Everything.Status.Unknown": "Everything ещё не проверялся.",
-  "Settings.Search.Everything.Status.Checking": "Проверка локальной установки и подключения Everything…",
-  "Settings.Search.Everything.Status.NotConfirmed": "Everything найден. Подтвердите ниже совместное использование локального индекса.",
-  "Settings.Search.Everything.Status.NotInstalled": "Everything не найден. Скачайте и установите его с www.voidtools.com — рекомендуется версия установщика; портативную нужно запускать вручную, а Lite подключить нельзя. Затем снова запустите автоопределение.",
-  "Settings.Search.Everything.Status.NotRunning": "Everything установлен, но не запущен. Запустите его перед поиском файлов.",
-  "Settings.Search.Everything.Status.PermissionMismatch": "Everything и WinSticker запущены с разными уровнями прав. Оставьте WinSticker обычным приложением и запускайте клиент Everything без повышения; служба может иметь повышенные права.",
-  "Settings.Search.Everything.Status.IpcUnavailable": "Everything запущен, но локальный IPC недоступен. Проверьте IPC и стандартный экземпляр Everything.",
-  "Settings.Search.Everything.Status.SdkUnavailable": "Встроенный компонент Everything SDK недоступен или не соответствует архитектуре приложения.",
-  "Settings.Search.Everything.Status.Connected": "Подключено к Everything {0}. Результаты используют существующий индекс.",
-  "Settings.Search.Everything.Status.Error": "Не удалось проверить подключение Everything. Повторите попытку.",
-  "Settings.Search.Everything.Status.InvalidExecutable": "Выберите допустимый файл Everything.exe.",
-  "Settings.Search.Everything.VersionUnknown": "версия неизвестна",
-  "Settings.Search.Everything.Path.NotFound": "Программа: не найдена",
-  "Settings.Search.Everything.Path.Manual": "Выбранная программа: {0}",
-  "Settings.Search.Everything.Path.Detected": "Найденная программа: {0}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   "Settings.Search.Scope.WinSticker": "Содержимое WinSticker",
   "Settings.Search.Scope.SystemIndex": "Проиндексированные системой местоположения",
   "Settings.Search.Scope.CustomIndexer": "Расширенный локальный индекс",
@@ -2028,7 +2028,7 @@
   "Settings.Search.Scope.Description": "Выберите источники данных для поиска",
   "Settings.Search.Scope.WinSticker.Description": "Поиск задач, заметок и файлов sticker",
   "Settings.Search.Filter.SystemNoise.Title": "Скрывать системный и кэш-шум",
-  "Settings.Search.Filter.SystemNoise.Description": "Скрывает малоценные системные папки и папки кэша в результатах Everything.",
+  "Settings.Search.Filter.SystemNoise.Description": "Скрывает малоценные системные папки и папки кэша в результатах File index.",
   "Settings.Search.Scope.SystemIndex.Description": "Поиск в индексированных местоположениях Windows",
   "Settings.Search.Scope.CustomIndexer.Description": "Сканируйте фиксированные диски в фоновом режиме для более широкого охвата. Это может увеличить использование диска и памяти.",
   "Settings.Search.Index.RustPreview.Title": "Серверная часть индекса Rust",
@@ -3087,5 +3087,16 @@
   "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
   "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
   "Search.Surface.Title": "Background material",
-  "Settings.Search.Surface.Glass": "Frosted glass"
+  "Settings.Search.Surface.Glass": "Frosted glass",
+  "Search.Files.Title": "Поиск файлов",
+  "Search.Files.Description": "Поиск локальных файлов и папок в индексе, доступном вашей учётной записи.",
+  "Search.Files.Advanced.Title": "Расширенный поиск файлов",
+  "Search.Files.Advanced.Description": "Используйте фильтры ext:, file:, folder:, size: и dm:. Требуется локальная служба индексации.",
+  "Search.Files.Status.Unknown": "Поиск файлов ещё не использовался.",
+  "Search.Files.Status.Updating": "Локальный индекс обновляется. Некоторые результаты могут отсутствовать.",
+  "Search.Files.Status.Ready": "Выполняется поиск в локальном индексе файлов.",
+  "Search.Files.Status.WindowsIndex": "Выполняется поиск в папках, индексируемых Windows Search.",
+  "Search.Files.Status.Unavailable": "Индекс файлов недоступен.",
+  "Search.Files.Status.InvalidQuery": "Запрос недействителен или не поддерживается.",
+  "Search.Files.Status.AdvancedUnavailable": "Для расширенных запросов нужна локальная служба индексации. Отключите их, чтобы использовать Windows Search."
 }

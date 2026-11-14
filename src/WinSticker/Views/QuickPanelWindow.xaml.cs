@@ -561,6 +561,9 @@ public sealed partial class QuickPanelWindow : Window
         PopupShowStoryboard.Stop();
         PopupTranslateTransform.Y = 4;
         SetPreserveTargetFocus(_viewModel.ActiveTab == QuickPanelTab.Clipboard);
+        // The panel is reused between summons, so reset the history scroll to
+        // the newest record before it becomes visible.
+        ClipboardView.ScrollHistoryToTop();
         _appWindow?.Show(activateWindow: !_preserveTargetFocus);
         IsPanelVisible = true;
         UpdateTopMost();
@@ -594,6 +597,14 @@ public sealed partial class QuickPanelWindow : Window
         try
         {
             await _viewModel.RefreshAllAsync();
+            if (!_isClosed && IsPanelVisible && _viewModel.ActiveTab == QuickPanelTab.Clipboard)
+            {
+                DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+                {
+                    if (!_isClosed && IsPanelVisible && _viewModel.ActiveTab == QuickPanelTab.Clipboard)
+                        ClipboardView.ScrollHistoryToTop();
+                });
+            }
         }
         catch (Exception ex)
         {

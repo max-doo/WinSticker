@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [ValidateSet("x64", "ARM64")]
     [string]$Platform = "x64",
@@ -326,6 +326,24 @@ $nativeValidation = & (Join-Path $PSScriptRoot "build-rust-native.ps1") `
     -OutputDirectory $publishDir `
     -ValidateOnly
 $nativeStagingPath = Join-Path $rustIntermediateDir "winsticker_native.dll"
+$searchEngine = Join-Path $repoRoot "third_party\find-my-files\engine"
+$searchTarget = if ($Platform -eq "ARM64") { "aarch64-pc-windows-msvc" } else { "x86_64-pc-windows-msvc" }
+$searchEnvironment = Enter-WinStickerMsvcEnvironment -Toolchain $toolchain
+Push-Location -LiteralPath $searchEngine
+try {
+    & cargo +1.97.0 build --locked --release -p fmf-service --target $searchTarget
+    if ($LASTEXITCODE -ne 0) { throw "WinSticker search service build failed." }
+}
+finally {
+    Pop-Location
+    Exit-WinStickerMsvcEnvironment -State $searchEnvironment
+}
+Copy-Item -LiteralPath (Join-Path $searchEngine "..\build\engine\$searchTarget\release\fmf-service.exe") `
+    -Destination (Join-Path $publishDir "WinSticker.SearchService.exe") -Force
+$searchLicenseDirectory = Join-Path $publishDir "ThirdParty\FindMyFiles"
+New-Item -ItemType Directory -Path $searchLicenseDirectory -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $searchEngine "..\LICENSE") -Destination (Join-Path $searchLicenseDirectory "LICENSE.txt") -Force
+
 $nativePublishPath = Join-Path $publishDir "winsticker_native.dll"
 foreach ($requiredPath in @(
         $nativeStagingPath,
@@ -376,13 +394,13 @@ $requiredFiles = @(
     "WinSticker.ThumbnailProxy.exe",
     "WinSticker.pri",
     "winsticker_native.dll",
-    "EverythingSdk.dll",
+    "WinSticker.SearchService.exe",
     "Microsoft.UI.Input.dll",
     "Microsoft.ui.xaml.dll",
     "Microsoft.WindowsAppRuntime.dll",
     "Microsoft.WindowsAppRuntime.Insights.Resource.dll",
     $installManifestName,
-    "ThirdParty/Everything/LICENSE.txt"
+    "ThirdParty/FindMyFiles/LICENSE.txt"
 )
 foreach ($requiredFile in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $publishDir $requiredFile) -PathType Leaf)) {
@@ -426,7 +444,7 @@ $peResults = @(
             "WinSticker.Updater.exe",
             "WinSticker.ThumbnailProxy.exe",
             "winsticker_native.dll",
-            "EverythingSdk.dll",
+            "WinSticker.SearchService.exe",
             "Microsoft.WindowsAppRuntime.Insights.Resource.dll")) {
         $path = Join-Path $publishDir $fileName
         $machine = Get-PeMachine -Path $path

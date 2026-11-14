@@ -5,7 +5,7 @@ namespace WinSticker.Features.Search;
 /// <summary>
 /// Formal <see cref="IFeatureRuntime"/> lease over the App-owned search
 /// start/stop chain (batch 6): start ensures the search services, dispose
-/// releases the engine, Everything provider, hotkey, popup, history, and icon
+/// releases the engine, file provider, hotkey, popup, history, and icon
 /// caches back to zero. The delegates are the App chain itself; the chain
 /// owns its real idempotency (early return while the engine lives) and its
 /// partial-failure rollback, and it only ever runs on the host UI thread,

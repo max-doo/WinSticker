@@ -27,23 +27,11 @@ public sealed class SearchSettingsSlice
     /// <summary>Whether to include WinSticker internal content (todos, notes, widget files) in search.</summary>
     public bool SearchIncludeWinStickerContent { get; set; } = true;
 
-    /// <summary>
-    /// Whether the user has explicitly allowed WinSticker to query the locally running
-    /// Everything instance through its read-only IPC API.
-    /// </summary>
-    public bool SearchEverythingEnabled { get; set; }
+    /// <summary>Whether to include local files and folders.</summary>
+    public bool SearchFilesEnabled { get; set; } = true;
 
-    /// <summary>
-    /// An optional, user-selected Everything.exe path. An empty value keeps automatic
-    /// detection enabled and is also the default for normal installed copies.
-    /// </summary>
-    public string SearchEverythingExecutablePath { get; set; } = string.Empty;
-
-    /// <summary>
-    /// Whether search text is passed through as Everything syntax. Disabled by default
-    /// so ordinary WinSticker searches are treated as literal filename phrases.
-    /// </summary>
-    public bool SearchEverythingAdvancedSyntaxEnabled { get; set; }
+    /// <summary>Whether to interpret advanced file query syntax.</summary>
+    public bool SearchAdvancedSyntaxEnabled { get; set; }
 
     /// <summary>Whether to show recommendations when the search popup opens.</summary>
     public bool SearchShowRecommendations { get; set; } = true;

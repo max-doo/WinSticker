@@ -31,4 +31,6 @@ internal static partial class Ole32NativeMethods
 
     [LibraryImport("ole32.dll")]
     internal static partial int RevokeDragDrop(nint hwnd);
+    [LibraryImport("oleaut32.dll")]
+    internal static partial int VariantClear(nint variant);
 }

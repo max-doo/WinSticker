@@ -47,11 +47,10 @@ public sealed class AppDiagnosticsService : IDisposable
     public string LastLifecycleReason => _lastLifecycleReason;
 
     public AppRuntimeHealthSnapshot GetRuntimeHealthSnapshot(
-        EverythingSearchService? everythingSearch,
+        LocalFileSearchService? fileSearch,
         IEnumerable<FolderWatcherHealthSnapshot>? folderWatchers = null)
     {
         var folderHealth = folderWatchers?.ToList() ?? [];
-        EverythingConnectionSnapshot? everything = everythingSearch?.CurrentSnapshot;
         return new AppRuntimeHealthSnapshot(
             LifecycleEventCount,
             LastLifecycleEventAt,
@@ -60,7 +59,7 @@ public sealed class AppDiagnosticsService : IDisposable
             SearchWatcherRecoveryCount: 0,
             LastSearchWatcherRecoveryTime: null,
             IndexedEntryCount: 0,
-            IsSearchScanning: everything?.State == EverythingConnectionState.Checking,
+            IsSearchScanning: fileSearch?.State == FileSearchState.Updating,
             LastSearchScanTime: null,
             FailedSearchWatcherCount: 0,
             OfflineSearchRootCount: 0,
@@ -72,8 +71,7 @@ public sealed class AppDiagnosticsService : IDisposable
             OfflineFolderCount: folderHealth.Count(item => item.Status == FolderWatcherHealth.Unavailable),
             DegradedFolderCount: folderHealth.Count(item => item.Status == FolderWatcherHealth.Degraded),
             AccessDeniedFolderCount: folderHealth.Count(item => item.Status == FolderWatcherHealth.AccessDenied),
-            EverythingState: everything?.State,
-            EverythingVersion: everything?.Version);
+            FileState: fileSearch?.State);
     }
 
     /// <summary>
@@ -213,5 +211,4 @@ public sealed record AppRuntimeHealthSnapshot(
     int OfflineFolderCount = 0,
     int DegradedFolderCount = 0,
     int AccessDeniedFolderCount = 0,
-    EverythingConnectionState? EverythingState = null,
-    string? EverythingVersion = null);
+    FileSearchState? FileState = null);

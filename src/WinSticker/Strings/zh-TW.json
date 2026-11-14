@@ -1604,13 +1604,13 @@
   "Settings.RuntimeHealth.Title": "背景服務狀態",
   "Settings.RuntimeHealth.Description": "檔案、剪貼簿、桌面或搜尋未及時更新時，可在這裡重新同步。",
   "Settings.RuntimeHealth.InfoTip.Title": "這裡還顯示什麼？",
-  "Settings.RuntimeHealth.InfoTip.Description": "**Everything 連線狀態**：搜尋使用 Everything 服務時，其連線狀態也在此顯示。",
+  "Settings.RuntimeHealth.InfoTip.Description": "Shows file index and folder watcher health.",
   "Settings.RuntimeHealth.Unavailable": "暫時無法檢查背景服務",
   "Settings.RuntimeHealth.Summary.Healthy": "背景服務執行正常",
-  "Settings.RuntimeHealth.Summary.Scanning": "正在檢查 Everything 連線",
+  "Settings.RuntimeHealth.Summary.Scanning": "正在檢查 File index 連線",
   "Settings.RuntimeHealth.Summary.Degraded": "部分背景服務需要檢查",
   "Settings.RuntimeHealth.Never": "從未記錄",
-  "Settings.RuntimeHealth.Detail": "生命週期事件：{0}（最近 {1}）\nEverything：{2}\n資料夾監視：離線 {3} · 降級 {4} · 無權限 {5}\n最近復原原因：{6}",
+  "Settings.RuntimeHealth.Detail": "生命週期事件：{0}（最近 {1}）\nFile index：{2}\n資料夾監視：離線 {3} · 降級 {4} · 無權限 {5}\n最近復原原因：{6}",
   "Settings.RuntimeHealth.CapacityReached": "已達到",
   "Settings.RuntimeHealth.CapacityNotReached": "未達到",
   "Settings.RuntimeHealth.UsnAvailable": "可用",
@@ -1868,7 +1868,7 @@
   "Search.Status.Error": "搜尋出錯",
   "Search.NoResults.Title": "未找到結果",
   "Search.NoResults.Subtitle": "試試其他關鍵字，或檢查拼字",
-  "Search.NoResults.EverythingHint": "按檔案名稱搜尋檔案需要接入 Everything。在 設定 → 搜尋 中連線後，即可搜尋全部磁碟的檔案。",
+
   "Search.Group.Actions": "操作",
   "Search.Group.Todos": "待辦事項",
   "Search.Group.Notes": "便箋",
@@ -1961,36 +1961,36 @@
   "Settings.Search.Mode.Home": "首頁模式",
   "Settings.Search.Mode.Palette": "命令模式",
   "Settings.Search.Scope.Title": "搜尋範圍",
-  "Settings.Search.Everything.Title": "Everything 檔案搜尋",
-  "Settings.Search.Everything.StatusTitle": "連線狀態",
-  "Settings.Search.Everything.SharingNotice": "WinSticker 只透過本機 IPC 讀取 Everything 現有索引，不會修改 Everything 設定，也不會再建立一份檔案索引。索引範圍與排除規則仍由 Everything 管理。",
-  "Settings.Search.Everything.Consent": "允許 WinSticker 透過本機 IPC 查詢 Everything 中的檔案與資料夾名稱",
-  "Settings.Search.Everything.AdvancedSyntax.Title": "允許 Everything 搜尋語法",
-  "Settings.Search.Everything.AdvancedSyntax.Description": "關閉時會依檔名原文搜尋；開啟後可使用運算子、篩選器、萬用字元等 Everything 語法。",
-  "Settings.Search.Everything.Detect": "自動偵測",
-  "Settings.Search.Everything.Launch": "啟動 Everything",
-  "Settings.Search.Everything.Browse": "選擇 Everything.exe",
-  "Settings.Search.Everything.Download": "前往 Everything 官網下載",
-  "Settings.Search.Everything.About.Button": "說明",
-  "Settings.Search.Everything.About.Title": "關於 Everything 整合",
-  "Settings.Search.Everything.About.P1": "WinSticker 的檔案與資料夾搜尋由 Everything 驅動——一款免費的第三方桌面搜尋引擎。WinSticker 查詢 Everything 的既有索引獲得即時結果，並與你的 WinSticker 內容（便箋、待辦、設定）合併在同一搜尋彈出視窗中。",
-  "Settings.Search.Everything.About.P3": "Everything 由 voidtools 開發，並未隨 WinSticker 捆綁發佈。使用檔案搜尋需要安裝 Everything 並保持其執行：推薦安裝版（會隨系統自動啟動）；可攜版功能相同，但需每次手動啟動；Lite 版無法連接。未安裝時 WinSticker 會給出提示而不會出錯。首次使用還需在搜尋設定中勾選「允許 WinSticker 查詢 Everything」，該開關預設關閉。",
-  "Settings.Search.Everything.SetupHelp": "如何設定？",
-  "Settings.Search.Everything.Status.Unknown": "尚未偵測 Everything。",
-  "Settings.Search.Everything.Status.Checking": "正在偵測本機 Everything 的安裝與連線狀態…",
-  "Settings.Search.Everything.Status.NotConfirmed": "已找到 Everything。請在下方確認共用本機索引後啟用檔案搜尋。",
-  "Settings.Search.Everything.Status.NotInstalled": "未偵測到 Everything。請從 www.voidtools.com 下載安裝版並安裝（可攜版需手動啟動，Lite 版無法連接），然後重新自動偵測。",
-  "Settings.Search.Everything.Status.NotRunning": "已安裝 Everything，但程式尚未執行。搜尋檔案前請先啟動 Everything。",
-  "Settings.Search.Everything.Status.PermissionMismatch": "Everything 與 WinSticker 的權限層級不同。請讓 WinSticker 保持一般使用者權限，並以一般方式執行 Everything 使用者端；Everything 服務可以使用較高權限。",
-  "Settings.Search.Everything.Status.IpcUnavailable": "Everything 正在執行，但本機 IPC 無法使用。請確認已啟用 IPC，且預設 Everything 執行個體正在執行。",
-  "Settings.Search.Everything.Status.SdkUnavailable": "內建 Everything SDK 元件無法使用，或與目前應用程式架構不符。",
-  "Settings.Search.Everything.Status.Connected": "已連線 Everything {0}，檔案結果使用其現有索引。",
-  "Settings.Search.Everything.Status.Error": "無法偵測 Everything 連線，請再試一次。",
-  "Settings.Search.Everything.Status.InvalidExecutable": "請選擇有效的 Everything.exe 檔案。",
-  "Settings.Search.Everything.VersionUnknown": "版本未知",
-  "Settings.Search.Everything.Path.NotFound": "程式路徑：未偵測到",
-  "Settings.Search.Everything.Path.Manual": "手動選擇的程式：{0}",
-  "Settings.Search.Everything.Path.Detected": "自動偵測到的程式：{0}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   "Settings.Search.Scope.WinSticker": "WinSticker 內容",
   "Settings.Search.Scope.SystemIndex": "Windows 搜尋位置",
   "Settings.Search.Scope.CustomIndexer": "搜尋更多本機檔案",
@@ -2015,7 +2015,7 @@
   "Settings.Search.Scope.Description": "選擇搜尋覆蓋的資料來源",
   "Settings.Search.Scope.WinSticker.Description": "搜尋待辦、便箋和貼紙內檔案",
   "Settings.Search.Filter.SystemNoise.Title": "過濾系統與快取雜訊",
-  "Settings.Search.Filter.SystemNoise.Description": "從 Everything 搜尋結果中隱藏低價值的系統與快取目錄",
+  "Settings.Search.Filter.SystemNoise.Description": "從 File index 搜尋結果中隱藏低價值的系統與快取目錄",
   "Settings.Search.Scope.SystemIndex.Description": "搜尋 Windows 已索引的位置",
   "Settings.Search.Scope.CustomIndexer.Description": "背景掃描本機固定磁碟以擴大覆蓋範圍，可能增加磁碟和記憶體佔用",
   "Settings.Search.Index.RustPreview.Title": "Rust 索引後端",
@@ -3087,5 +3087,16 @@
   "Settings.Search.SurfaceGroup.Title": "貼紙背景與透明",
   "Settings.Search.SurfaceGroup.Description": "自訂桌面搜尋貼紙的背景材質與透明度",
   "Search.Surface.Title": "背景材質",
-  "Settings.Search.Surface.Glass": "磨砂玻璃"
+  "Settings.Search.Surface.Glass": "磨砂玻璃",
+  "Search.Files.Title": "檔案搜尋",
+  "Search.Files.Description": "搜尋本機檔案和資料夾，範圍取決於目前帳戶可用的索引。",
+  "Search.Files.Advanced.Title": "進階檔案查詢",
+  "Search.Files.Advanced.Description": "使用 ext:、file:、folder:、size: 和 dm: 等篩選條件，需要本機索引服務。",
+  "Search.Files.Status.Unknown": "尚未使用檔案搜尋。",
+  "Search.Files.Status.Updating": "本機檔案索引正在更新，部分結果暫時無法顯示。",
+  "Search.Files.Status.Ready": "正在使用本機檔案索引。",
+  "Search.Files.Status.WindowsIndex": "正在搜尋 Windows Search 已索引的資料夾。",
+  "Search.Files.Status.Unavailable": "檔案索引無法使用。",
+  "Search.Files.Status.InvalidQuery": "此檔案查詢格式有誤或暫不支援。",
+  "Search.Files.Status.AdvancedUnavailable": "進階查詢需要本機索引服務。關閉進階查詢可使用 Windows Search。"
 }

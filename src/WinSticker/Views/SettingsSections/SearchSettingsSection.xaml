@@ -17,122 +17,22 @@
     <StackPanel Style="{StaticResource SectionPanelStyle}">
         <StackPanel Margin="0,8,0,0" Spacing="4">
 
-            <toolkit:SettingsCard
-                x:Name="EverythingConnectionCard"
-                ContentAlignment="Vertical"
-                HorizontalContentAlignment="Stretch"
-                svc:Localized.HeaderKey="Settings.Search.Everything.Title">
-                <toolkit:SettingsCard.HeaderIcon>
-                    <FontIcon Glyph="&#xE721;" />
-                </toolkit:SettingsCard.HeaderIcon>
-                <StackPanel Margin="0,4,0,4" Spacing="10">
-                    <InfoBar
-                        x:Name="EverythingStatusInfoBar"
-                        IsClosable="False"
-                        IsOpen="True" />
+            <toolkit:SettingsExpander
+                IsExpanded="False"
+                svc:Localized.HeaderKey="Search.Files.Title"
+                svc:Localized.DescriptionKey="Search.Files.Description">
+                <ToggleSwitch svc:Localized.AutomationNameKey="Search.Files.Title"
+                    x:Name="SearchFilesToggle" MinWidth="0" OnContent="" OffContent="" Toggled="SearchFilesToggle_Toggled" />
+                <toolkit:SettingsExpander.Items>
+                    <toolkit:SettingsCard HorizontalContentAlignment="Right"
+                        svc:Localized.HeaderKey="Search.Files.Advanced.Title"
+                        svc:Localized.DescriptionKey="Search.Files.Advanced.Description">
+                        <ToggleSwitch svc:Localized.AutomationNameKey="Search.Files.Advanced.Title"
+                            x:Name="FileAdvancedSyntaxToggle" MinWidth="0" OnContent="" OffContent="" Toggled="FileAdvancedSyntaxToggle_Toggled" />
+                    </toolkit:SettingsCard>
+                </toolkit:SettingsExpander.Items>
+            </toolkit:SettingsExpander>
 
-                    <HyperlinkButton
-                        x:Name="EverythingDownloadLink"
-                        NavigateUri="https://www.voidtools.com/"
-                        Margin="0,-4,0,0"
-                        Padding="0"
-                        Visibility="Collapsed">
-                        <TextBlock svc:Localized.Key="Settings.Search.Everything.Download" />
-                    </HyperlinkButton>
-
-                    <TextBlock
-                        Style="{StaticResource SettingDescriptionTextStyle}"
-                        TextWrapping="Wrap"
-                        svc:Localized.Key="Settings.Search.Everything.SharingNotice" />
-
-                    <TextBlock
-                        x:Name="EverythingPathText"
-                        Style="{StaticResource SettingDescriptionTextStyle}"
-                        TextWrapping="Wrap" />
-
-                    <CheckBox
-                        x:Name="EverythingConsentCheckBox"
-                        Checked="EverythingConsentCheckBox_Changed"
-                        Unchecked="EverythingConsentCheckBox_Changed">
-                        <TextBlock
-                            MaxWidth="560"
-                            TextWrapping="Wrap"
-                            svc:Localized.Key="Settings.Search.Everything.Consent" />
-                    </CheckBox>
-
-                    <Grid ColumnSpacing="12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" Spacing="2">
-                            <TextBlock svc:Localized.Key="Settings.Search.Everything.AdvancedSyntax.Title" />
-                            <TextBlock
-                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
-                                Style="{StaticResource SettingDescriptionTextStyle}"
-                                TextWrapping="Wrap"
-                                svc:Localized.Key="Settings.Search.Everything.AdvancedSyntax.Description" />
-                        </StackPanel>
-                        <ToggleSwitch svc:Localized.AutomationNameKey="Settings.Search.Everything.Title"
-                            x:Name="EverythingAdvancedSyntaxToggle"
-                            Grid.Column="1"
-                            MinWidth="0"
-                            OffContent=""
-                            OnContent=""
-                            Toggled="EverythingAdvancedSyntaxToggle_Toggled" />
-                    </Grid>
-
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button
-                            x:Name="EverythingAboutButton"
-                            Click="EverythingAboutButton_Click"
-                            Style="{StaticResource ActionButtonStyle}">
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon Glyph="&#xE897;" FontSize="16" />
-                                <TextBlock svc:Localized.Key="Settings.Search.Everything.About.Button" />
-                            </StackPanel>
-                        </Button>
-                        <Button
-                            x:Name="EverythingDetectButton"
-                            Click="EverythingDetectButton_Click"
-                            Style="{StaticResource ActionButtonStyle}">
-                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                <FontIcon Glyph="&#xE72C;" FontSize="16" />
-                                <TextBlock svc:Localized.Key="Settings.Search.Everything.Detect" />
-                            </StackPanel>
-                        </Button>
-                        <Button
-                            x:Name="EverythingLaunchButton"
-                            Click="EverythingLaunchButton_Click"
-                            Style="{StaticResource ActionButtonStyle}"
-                            Visibility="Collapsed">
-                            <TextBlock svc:Localized.Key="Settings.Search.Everything.Launch" />
-                        </Button>
-                        <Button
-                            x:Name="EverythingBrowseButton"
-                            Click="EverythingBrowseButton_Click"
-                            Style="{StaticResource ActionButtonStyle}">
-                            <TextBlock svc:Localized.Key="Settings.Search.Everything.Browse" />
-                        </Button>
-                        <Button
-                            x:Name="EverythingDownloadButton"
-                            Click="EverythingDownloadButton_Click"
-                            Style="{StaticResource ActionButtonStyle}"
-                            Visibility="Collapsed">
-                            <TextBlock svc:Localized.Key="Settings.Search.Everything.Download" />
-                        </Button>
-                        <Button
-                            x:Name="EverythingHelpButton"
-                            Click="EverythingHelpButton_Click"
-                            Style="{StaticResource ActionButtonStyle}"
-                            Visibility="Collapsed">
-                            <TextBlock svc:Localized.Key="Settings.Search.Everything.SetupHelp" />
-                        </Button>
-                    </StackPanel>
-                </StackPanel>
-            </toolkit:SettingsCard>
-
-            <!-- The search hotkey depends on the search widget service, so keep it with search. -->
             <toolkit:SettingsExpander
                 x:Name="SearchHotkeyExpander"
                 HorizontalContentAlignment="Stretch"

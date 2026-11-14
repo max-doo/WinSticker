@@ -1,4 +1,4 @@
-﻿namespace WinSticker.Tests;
+namespace WinSticker.Tests;
 
 public sealed class AotStage7C1ContractTests
 {
@@ -61,31 +61,32 @@ public sealed class AotStage7C1ContractTests
     }
 
     [Fact]
-    public void ReleaseGates_RequireEverythingSdkAndLicenseInEveryPayload()
+    public void ReleaseGates_IncludeLocalSearchServiceOnlyInDirectPayloads()
     {
         string retail = Read("scripts/publish-aot-retail.ps1");
         string stage7c1 = Read("scripts/build-stage-7c1-distribution.ps1");
         string storeAudit = Read("scripts/audit-store-native-aot-package.ps1");
+        Assert.Contains("WinSticker.SearchService.exe", retail, StringComparison.Ordinal);
+        Assert.Contains("ThirdParty/FindMyFiles/LICENSE.txt", retail, StringComparison.Ordinal);
+        Assert.Contains("$searchServiceMachine = Get-PeMachine", stage7c1, StringComparison.Ordinal);
+        Assert.Contains("WinSticker.SearchService.exe", storeAudit, StringComparison.Ordinal);
+        Assert.DoesNotContain("EverythingSdk.dll", retail, StringComparison.Ordinal);
+    }
 
-        foreach (string script in new[] { retail, stage7c1, storeAudit })
+    [Fact]
+    public void DirectInstallers_KeepSearchServiceForCleanUninstall()
+    {
+        foreach (string installer in new[] { "installer/WinSticker.iss", "installer/WinSticker.arm64.iss" })
         {
-            Assert.Contains("EverythingSdk.dll", script, StringComparison.Ordinal);
-            Assert.Contains("ThirdParty/Everything/LICENSE.txt", script, StringComparison.Ordinal);
+            string script = Read(installer);
+            Assert.Contains("WinSticker.SearchService.exe\"; DestDir: \"{app}\"; Flags: ignoreversion; Check: IsAdminInstallMode", script, StringComparison.Ordinal);
+            Assert.Contains("Exec(SearchService, 'setup'", script, StringComparison.Ordinal);
+            Assert.Contains("RaiseException('WinSticker search service setup failed", script, StringComparison.Ordinal);
         }
 
-        // The retail gate must list the SDK twice: once in required files and
-        // once in the PE architecture check.
-        Assert.True(
-            retail.Split("EverythingSdk.dll").Length - 1 >= 2,
-            "publish-aot-retail.ps1 must gate EverythingSdk.dll in requiredFiles and the PE list.");
-        Assert.Contains(
-            "$everythingSdkMachine = Get-PeMachine",
-            stage7c1,
-            StringComparison.Ordinal);
-        Assert.Contains(
-            "$everythingSdkPe = Get-PeFacts",
-            storeAudit,
-            StringComparison.Ordinal);
+        string uninstall = Read("installer/WinSticker.Uninstall.iss");
+        Assert.Contains("Exec(SearchService, 'uninstall --purge-data'", uninstall, StringComparison.Ordinal);
+        Assert.Contains("RaiseException('WinSticker search service removal failed", uninstall, StringComparison.Ordinal);
     }
 
     [Fact]

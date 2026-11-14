@@ -938,9 +938,25 @@ begin
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  ResultCode: Integer;
+  SearchService: string;
 begin
   if CurUninstallStep = usUninstall then
+  begin
     StopWinStickerProcess;
+    #if WinStickerBundledRuntime
+    if IsAdminInstallMode then
+    begin
+      SearchService := ExpandConstant('{app}\WinSticker.SearchService.exe');
+      if not FileExists(SearchService) then
+        RaiseException('WinSticker search service removal requires WinSticker.SearchService.exe. Reinstall WinSticker and retry.');
+      if not Exec(SearchService, 'uninstall --purge-data', ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) or
+         (ResultCode <> 0) then
+        RaiseException('WinSticker search service removal failed. Check the uninstall log and retry.');
+    end;
+    #endif
+  end;
 
   if CurUninstallStep = usPostUninstall then
   begin

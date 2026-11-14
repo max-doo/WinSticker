@@ -121,6 +121,12 @@ jobs:
             throw "The runner image does not expose MakeAppx.exe."
           }
 
+      - name: Install search service Rust toolchain
+        shell: pwsh
+        run: |
+          $target = if ('${{ matrix.platform }}' -eq 'ARM64') { 'aarch64-pc-windows-msvc' } else { 'x86_64-pc-windows-msvc' }
+          rustup toolchain install 1.97.0 --profile minimal --target $target
+
       - name: Restore architecture-specific assets
         shell: pwsh
         run: >-

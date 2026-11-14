@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [string]$MsixPath,
@@ -219,8 +219,6 @@ $requiredFiles = @(
     "WinSticker.exe",
     "WinSticker.ThumbnailProxy.exe",
     "winsticker_native.dll",
-    "EverythingSdk.dll",
-    "ThirdParty/Everything/LICENSE.txt",
     "resources.pri",
     "Assets/Store/StoreLogo.png",
     "Assets/Store/Square44x44Logo.png",
@@ -234,6 +232,7 @@ foreach ($missingFile in $missingRequiredFiles) {
 }
 
 $forbiddenPatterns = @(
+    "WinSticker.SearchService.exe",
     '(^|/)WinSticker\.dll$',
     '(^|/)WinSticker\.deps\.json$',
     '(^|/)WinSticker\.runtimeconfig\.json$',
@@ -265,7 +264,6 @@ foreach ($forbiddenFile in $forbiddenFiles) {
 $winstickerExePath = Join-Path $layoutDirectory "WinSticker.exe"
 $thumbnailProxyPath = Join-Path $layoutDirectory "WinSticker.ThumbnailProxy.exe"
 $nativeDllPath = Join-Path $layoutDirectory "winsticker_native.dll"
-$everythingSdkPath = Join-Path $layoutDirectory "EverythingSdk.dll"
 $winstickerPe = $null
 $thumbnailProxyPe = $null
 $nativeContract = $null
@@ -292,15 +290,7 @@ if (Test-Path -LiteralPath $thumbnailProxyPath -PathType Leaf) {
     }
 }
 
-if (Test-Path -LiteralPath $everythingSdkPath -PathType Leaf) {
-    $everythingSdkPe = Get-PeFacts -Path $everythingSdkPath
-    if ($everythingSdkPe.Machine -ne $expectedMachine) {
-        Add-AuditFailure "EverythingSdk.dll machine '$($everythingSdkPe.MachineHex)' does not match $ExpectedPlatform."
-    }
-}
-else {
-    Add-AuditFailure "EverythingSdk.dll is missing from the Store layout."
-}
+
 
 $nativeExports = @(
     "winsticker_native_abi_version",

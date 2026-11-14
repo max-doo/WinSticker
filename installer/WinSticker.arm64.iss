@@ -237,8 +237,9 @@ Type: files; Name: "{autostartup}\{#MyAppName}.lnk"
 #if WinStickerBundledRuntime
 Source: "..\scripts\cleanup-winsticker-install.ps1"; Flags: dontcopy
 Source: "WinSticker.LegacyBundledRuntimeFiles.txt"; Flags: dontcopy
+Source: "{#MyAppReleaseDir}\WinSticker.SearchService.exe"; DestDir: "{app}"; Flags: ignoreversion; Check: IsAdminInstallMode
 Source: "{#MyAppReleaseDir}\WinSticker.InstallManifest.txt"; DestDir: "{tmp}"; DestName: "WinSticker.InstallManifest.current.txt"; Flags: ignoreversion deleteafterinstall
-Source: "{#MyAppReleaseDir}\*"; DestDir: "{app}"; Excludes: "WinSticker.Updater.*,winsticker_native.dll,winsticker_native.pdb,WinSticker.InstallManifest.txt"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#MyAppReleaseDir}\*"; DestDir: "{app}"; Excludes: "WinSticker.Updater.*,winsticker_native.dll,winsticker_native.pdb,WinSticker.InstallManifest.txt,WinSticker.SearchService.exe"; Flags: ignoreversion recursesubdirs createallsubdirs
 #if WinStickerNativeAot
 Source: "{#MyAppReleaseDir}\winsticker_native.dll"; DestDir: "{app}"; Flags: ignoreversion
 #endif
@@ -290,7 +291,19 @@ begin
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  ResultCode: Integer;
+  SearchService: string;
 begin
+#if WinStickerBundledRuntime
+  if (CurStep = ssPostInstall) and IsAdminInstallMode then
+  begin
+    SearchService := ExpandConstant('{app}\WinSticker.SearchService.exe');
+    if not Exec(SearchService, 'setup', ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+      RaiseException('WinSticker search service setup failed. Check the setup log and retry the installer.');
+  end;
+#endif
+
   // Install language is a per-user preference. Never write it while running in
   // administrative install mode because HKCU may belong to an elevation
   // account rather than the person who launched Setup.

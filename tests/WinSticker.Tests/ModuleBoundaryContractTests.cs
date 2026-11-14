@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using System.Reflection;
 using System.Reflection.Emit;
 using WinSticker.Models;
@@ -243,7 +243,7 @@ public sealed class ModuleBoundaryContractTests
                     (name.StartsWith("WinSticker.Services.", StringComparison.Ordinal) ||
                      name.StartsWith("WinSticker.Platform.", StringComparison.Ordinal) || name == "WinSticker.Models.AppSettings");
                 bool searchViewUsesRuntime = isSearchView &&
-                    name is "WinSticker.Services.SettingsService" or "WinSticker.Services.SearchHotkeyService" or "WinSticker.Services.EverythingSearchService";
+                    name is "WinSticker.Services.SettingsService" or "WinSticker.Services.SearchHotkeyService" or "WinSticker.Services.LocalFileSearchService";
                 if (globalServiceAccess || featureUsesAdapter || searchViewUsesRuntime)
                     violations.Add($"{type.FullName} -> {name}");
             }

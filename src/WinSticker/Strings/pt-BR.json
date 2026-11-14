@@ -1225,13 +1225,13 @@
   "Settings.RuntimeHealth.Title": "Status dos serviços em segundo plano",
   "Settings.RuntimeHealth.Description": "Sincronize novamente aqui quando arquivos, área de transferência, área de trabalho ou pesquisa atrasarem.",
   "Settings.RuntimeHealth.InfoTip.Title": "O que mais aparece aqui?",
-  "Settings.RuntimeHealth.InfoTip.Description": "**Status do Everything**: quando a pesquisa usa o serviço Everything, o status da conexão dele também aparece aqui.",
+  "Settings.RuntimeHealth.InfoTip.Description": "Shows file index and folder watcher health.",
   "Settings.RuntimeHealth.Unavailable": "O diagnóstico ainda não está disponível",
   "Settings.RuntimeHealth.Summary.Healthy": "Listeners ativos",
-  "Settings.RuntimeHealth.Summary.Scanning": "Verificando a conexão do Everything",
+  "Settings.RuntimeHealth.Summary.Scanning": "Verificando a conexão do File index",
   "Settings.RuntimeHealth.Summary.Degraded": "Os listeners precisam de atenção",
   "Settings.RuntimeHealth.Never": "Nunca",
-  "Settings.RuntimeHealth.Detail": "Eventos de ciclo de vida: {0} (último {1})\nEverything: {2}\nMonitoramento de pastas — offline: {3} · degradado: {4} · acesso negado: {5}\nÚltimo motivo de recuperação: {6}",
+  "Settings.RuntimeHealth.Detail": "Eventos de ciclo de vida: {0} (último {1})\nFile index: {2}\nMonitoramento de pastas — offline: {3} · degradado: {4} · acesso negado: {5}\nÚltimo motivo de recuperação: {6}",
   "Settings.RuntimeHealth.CapacityReached": "atingida",
   "Settings.RuntimeHealth.CapacityNotReached": "não atingida",
   "Settings.RuntimeHealth.UsnAvailable": "disponível",
@@ -1869,7 +1869,7 @@
   "Search.Status.Error": "Erro na busca",
   "Search.NoResults.Title": "Nenhum resultado encontrado",
   "Search.NoResults.Subtitle": "Tente outras palavras-chave ou verifique a ortografia",
-  "Search.NoResults.EverythingHint": "Pesquisar arquivos pelo nome requer a integração com o Everything. Conecte-a em Configurações → Pesquisa para pesquisar arquivos em todas as unidades.",
+
   "Search.Group.Actions": "Ações",
   "Search.Group.Todos": "Tarefas",
   "Search.Group.Notes": "Notas",
@@ -1962,36 +1962,36 @@
   "Settings.Search.Mode.Home": "Início",
   "Settings.Search.Mode.Palette": "Paleta",
   "Settings.Search.Scope.Title": "Escopo da busca",
-  "Settings.Search.Everything.Title": "Pesquisa de arquivos com Everything",
-  "Settings.Search.Everything.StatusTitle": "Status da conexão",
-  "Settings.Search.Everything.SharingNotice": "O WinSticker apenas lê o índice existente do Everything por IPC local. Ele não altera as configurações do Everything nem cria um segundo índice de arquivos.",
-  "Settings.Search.Everything.Consent": "Permitir que o WinSticker consulte nomes de arquivos e pastas na instância local do Everything",
-  "Settings.Search.Everything.AdvancedSyntax.Title": "Permitir a sintaxe de pesquisa do Everything",
-  "Settings.Search.Everything.AdvancedSyntax.Description": "Desativado trata a entrada como uma frase literal do nome do arquivo. Ative para usar operadores, filtros, curingas e outras sintaxes do Everything.",
-  "Settings.Search.Everything.Detect": "Detectar automaticamente",
-  "Settings.Search.Everything.Launch": "Iniciar Everything",
-  "Settings.Search.Everything.Browse": "Escolher Everything.exe",
-  "Settings.Search.Everything.Download": "Abrir o site oficial do Everything para baixar",
-  "Settings.Search.Everything.About.Button": "Sobre o Everything",
-  "Settings.Search.Everything.About.Title": "Sobre a integração do Everything",
-  "Settings.Search.Everything.About.P1": "A pesquisa de arquivos e pastas no WinSticker é alimentada pelo Everything, um mecanismo de busca de desktop gratuito de terceiros. O WinSticker consulta o índice existente do Everything para resultados instantâneos e os combina com o conteúdo do WinSticker — notas, tarefas e configurações — na mesma janela de pesquisa.",
-  "Settings.Search.Everything.About.P3": "O Everything é desenvolvido pela voidtools e não vem junto com o WinSticker. A pesquisa de arquivos exige o Everything instalado e em execução: a versão instaladora é recomendada (inicia com o Windows); a versão portátil funciona igual, mas precisa ser iniciada manualmente a cada uso; a versão Lite não pode ser conectada. Quando está ausente, o WinSticker mostra um lembrete em vez de falhar. No primeiro uso, ative também \"Permitir que o WinSticker consulte o Everything\" nas configurações de pesquisa — essa opção vem desativada por padrão.",
-  "Settings.Search.Everything.SetupHelp": "Como configurar",
-  "Settings.Search.Everything.Status.Unknown": "O Everything ainda não foi verificado.",
-  "Settings.Search.Everything.Status.Checking": "Verificando a instalação e a conexão locais do Everything…",
-  "Settings.Search.Everything.Status.NotConfirmed": "O Everything foi encontrado. Confirme abaixo o compartilhamento do índice local.",
-  "Settings.Search.Everything.Status.NotInstalled": "Everything não foi encontrado. Baixe e instale em www.voidtools.com — a versão instaladora é recomendada; a portátil deve ser iniciada manualmente e a Lite não pode ser conectada. Depois, execute a detecção automática novamente.",
-  "Settings.Search.Everything.Status.NotRunning": "O Everything está instalado, mas não está em execução. Inicie-o antes de pesquisar arquivos.",
-  "Settings.Search.Everything.Status.PermissionMismatch": "Everything e WinSticker estão em níveis de permissão diferentes. Mantenha o WinSticker como usuário padrão e execute o cliente Everything normalmente; o serviço pode ser elevado.",
-  "Settings.Search.Everything.Status.IpcUnavailable": "O Everything está em execução, mas o IPC local não está disponível. Verifique o IPC e a instância padrão do Everything.",
-  "Settings.Search.Everything.Status.SdkUnavailable": "O componente integrado do SDK do Everything não está disponível ou não corresponde à arquitetura do aplicativo.",
-  "Settings.Search.Everything.Status.Connected": "Conectado ao Everything {0}. Os resultados usam o índice existente.",
-  "Settings.Search.Everything.Status.Error": "Não foi possível verificar a conexão do Everything. Tente novamente.",
-  "Settings.Search.Everything.Status.InvalidExecutable": "Escolha um arquivo Everything.exe válido.",
-  "Settings.Search.Everything.VersionUnknown": "versão desconhecida",
-  "Settings.Search.Everything.Path.NotFound": "Executável: não detectado",
-  "Settings.Search.Everything.Path.Manual": "Executável selecionado: {0}",
-  "Settings.Search.Everything.Path.Detected": "Executável detectado: {0}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   "Settings.Search.Scope.WinSticker": "Conteúdo do WinSticker",
   "Settings.Search.Scope.SystemIndex": "Locais indexados do sistema",
   "Settings.Search.Scope.CustomIndexer": "Índice local estendido",
@@ -2016,7 +2016,7 @@
   "Settings.Search.Scope.Description": "Escolha as fontes de dados que a busca abrange",
   "Settings.Search.Scope.WinSticker.Description": "Buscar tarefas, notas e arquivos do Sticker",
   "Settings.Search.Filter.SystemNoise.Title": "Ocultar ruído do sistema e do cache",
-  "Settings.Search.Filter.SystemNoise.Description": "Oculta pastas de sistema e cache de baixo valor nos resultados do Everything.",
+  "Settings.Search.Filter.SystemNoise.Description": "Oculta pastas de sistema e cache de baixo valor nos resultados do File index.",
   "Settings.Search.Scope.SystemIndex.Description": "Buscar em locais indexados do Windows",
   "Settings.Search.Scope.CustomIndexer.Description": "Escanear unidades fixas em segundo plano para maior cobertura. Isso pode aumentar o uso de disco e memória.",
   "Settings.Search.Index.RustPreview.Title": "Backend de índice Rust",
@@ -3087,5 +3087,16 @@
   "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
   "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
   "Search.Surface.Title": "Background material",
-  "Settings.Search.Surface.Glass": "Frosted glass"
+  "Settings.Search.Surface.Glass": "Frosted glass",
+  "Search.Files.Title": "Pesquisa de arquivos",
+  "Search.Files.Description": "Pesquisa arquivos e pastas locais no índice disponível para sua conta.",
+  "Search.Files.Advanced.Title": "Pesquisa avançada de arquivos",
+  "Search.Files.Advanced.Description": "Use filtros como ext:, file:, folder:, size: e dm:. Requer o serviço de indexação local.",
+  "Search.Files.Status.Unknown": "A pesquisa de arquivos ainda não foi usada.",
+  "Search.Files.Status.Updating": "O índice local está sendo atualizado. Alguns resultados podem estar ausentes.",
+  "Search.Files.Status.Ready": "Pesquisando no índice local de arquivos.",
+  "Search.Files.Status.WindowsIndex": "Pesquisando nas pastas indexadas pelo Windows Search.",
+  "Search.Files.Status.Unavailable": "O índice de arquivos está indisponível.",
+  "Search.Files.Status.InvalidQuery": "Esta consulta é inválida ou não é compatível.",
+  "Search.Files.Status.AdvancedUnavailable": "As consultas avançadas exigem o serviço de indexação local. Desative-as para usar o Windows Search."
 }

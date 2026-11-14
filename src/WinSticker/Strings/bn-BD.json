@@ -1228,13 +1228,13 @@
   "Settings.RuntimeHealth.Title": "ব্যাকগ্রাউন্ড সেবার অবস্থা",
   "Settings.RuntimeHealth.Description": "ফাইল, ক্লিপবোর্ড, ডেস্কটপ বা অনুসন্ধান পিছিয়ে পড়লে এখানেই আবার সমন্বয় করুন।",
   "Settings.RuntimeHealth.InfoTip.Title": "এখানে আর কী দেখা যায়?",
-  "Settings.RuntimeHealth.InfoTip.Description": "**Everything-এর অবস্থা**: অনুসন্ধান Everything সার্ভিস ব্যবহার করলে তার সংযোগের অবস্থাও এখানে দেখা যায়।",
+  "Settings.RuntimeHealth.InfoTip.Description": "Shows file index and folder watcher health.",
   "Settings.RuntimeHealth.Unavailable": "রানটাইম ডায়াগনস্টিক এখনও উপলব্ধ নয়",
   "Settings.RuntimeHealth.Summary.Healthy": "রানটাইম শ্রোতা সক্রিয়",
-  "Settings.RuntimeHealth.Summary.Scanning": "Everything সংযোগ পরীক্ষা করা হচ্ছে",
+  "Settings.RuntimeHealth.Summary.Scanning": "File index সংযোগ পরীক্ষা করা হচ্ছে",
   "Settings.RuntimeHealth.Summary.Degraded": "রানটাইম শ্রোতাদের মনোযোগ প্রয়োজন",
   "Settings.RuntimeHealth.Never": "কখনই না",
-  "Settings.RuntimeHealth.Detail": "জীবনচক্রের ঘটনা: {0} (শেষ {1})\nEverything: {2}\nফোল্ডার পর্যবেক্ষণ — অফলাইন: {3} · অবনমিত: {4} · অ্যাক্সেস অস্বীকৃত: {5}\nশেষ পুনরুদ্ধারের কারণ: {6}",
+  "Settings.RuntimeHealth.Detail": "জীবনচক্রের ঘটনা: {0} (শেষ {1})\nFile index: {2}\nফোল্ডার পর্যবেক্ষণ — অফলাইন: {3} · অবনমিত: {4} · অ্যাক্সেস অস্বীকৃত: {5}\nশেষ পুনরুদ্ধারের কারণ: {6}",
   "Settings.RuntimeHealth.CapacityReached": "পৌঁছেছে",
   "Settings.RuntimeHealth.CapacityNotReached": "পৌঁছেনি",
   "Settings.RuntimeHealth.UsnAvailable": "উপলব্ধ",
@@ -1881,7 +1881,7 @@
   "Search.Status.Error": "অনুসন্ধান ত্রুটি",
   "Search.NoResults.Title": "কোনো ফলাফল পাওয়া যায়নি",
   "Search.NoResults.Subtitle": "বিভিন্ন কীওয়ার্ড চেষ্টা করুন বা আপনার বানান পরীক্ষা করুন",
-  "Search.NoResults.EverythingHint": "নাম দিয়ে ফাইল খুঁজতে Everything ইন্টিগ্রেশন দরকার। সেটিংস → সার্চ-এ যুক্ত করলে সব ড্রাইভের ফাইল খোঁজা যাবে।",
+
   "Search.Group.Actions": "কর্ম",
   "Search.Group.Todos": "Todo",
   "Search.Group.Notes": "নোট",
@@ -1974,36 +1974,36 @@
   "Settings.Search.Mode.Home": "বাড়ি",
   "Settings.Search.Mode.Palette": "প্যালেট",
   "Settings.Search.Scope.Title": "সার্চ স্কোপ",
-  "Settings.Search.Everything.Title": "Everything ফাইল অনুসন্ধান",
-  "Settings.Search.Everything.StatusTitle": "সংযোগের অবস্থা",
-  "Settings.Search.Everything.SharingNotice": "WinSticker শুধু স্থানীয় IPC দিয়ে Everything-এর বিদ্যমান ইনডেক্স পড়ে। এটি Everything-এর সেটিংস বদলায় না এবং দ্বিতীয় ফাইল ইনডেক্স তৈরি করে না।",
-  "Settings.Search.Everything.Consent": "WinSticker-কে স্থানীয় Everything-এ ফাইল ও ফোল্ডারের নাম খুঁজতে দিন",
-  "Settings.Search.Everything.AdvancedSyntax.Title": "Everything অনুসন্ধান সিনট্যাক্স ব্যবহার করুন",
-  "Settings.Search.Everything.AdvancedSyntax.Description": "বন্ধ থাকলে ইনপুটকে ফাইলনামের আক্ষরিক বাক্যাংশ ধরা হয়। অপারেটর, ফিল্টার ও ওয়াইল্ডকার্ডের জন্য চালু করুন।",
-  "Settings.Search.Everything.Detect": "স্বয়ংক্রিয় শনাক্তকরণ",
-  "Settings.Search.Everything.Launch": "Everything চালু করুন",
-  "Settings.Search.Everything.Browse": "Everything.exe বেছে নিন",
-  "Settings.Search.Everything.Download": "ডাউনলোড করতে Everything-এর অফিসিয়াল সাইট খুলুন",
-  "Settings.Search.Everything.About.Button": "Everything সম্পর্কে",
-  "Settings.Search.Everything.About.Title": "Everything ইন্টিগ্রেশন সম্পর্কে",
-  "Settings.Search.Everything.About.P1": "WinSticker-এ ফাইল ও ফোল্ডার সার্চ চলে Everything নামের একটি বিনামূল্যের তৃতীয়-পক্ষ ডেস্কটপ সার্চ ইঞ্জিন দিয়ে। WinSticker Everything-এর বিদ্যমান ইনডেক্স জিজ্ঞাসা করে তাৎক্ষণিক ফলাফল আনে এবং সেগুলিকে আপনার WinSticker কনটেন্ট — নোট, টু-ডু ও সেটিংস — এর সাথে একই সার্চ পপআপে একত্রিত করে।",
-  "Settings.Search.Everything.About.P3": "Everything-এর উন্নয়ন voidtools করেছে এবং এটি WinSticker-এর সাথে আসে না। ফাইল অনুসন্ধানের জন্য Everything ইনস্টল ও চালু থাকা দরকার: ইনস্টলার সংস্করণ প্রস্তাবিত (Windows-এর সাথে চালু হয়); পোর্টেবল সংস্করণ একইভাবে কাজ করে তবে প্রতিবার ম্যানুয়ালি চালু করতে হয়; Lite সংস্করণে সংযোগ করা যায় না। এটি অনুপস্থিত থাকলে WinSticker ত্রুটির বদলে একটি অনুস্মারক দেখায়। প্রথম ব্যবহারে সার্চ সেটিংসে \"WinSticker-কে Everything জিজ্ঞাসা করার অনুমতি দিন\" চালু করুন — এই সুইচ ডিফল্টভাবে বন্ধ থাকে।",
-  "Settings.Search.Everything.SetupHelp": "কীভাবে সেট আপ করবেন?",
-  "Settings.Search.Everything.Status.Unknown": "Everything এখনও পরীক্ষা করা হয়নি।",
-  "Settings.Search.Everything.Status.Checking": "স্থানীয় Everything ইনস্টলেশন ও সংযোগ পরীক্ষা করা হচ্ছে…",
-  "Settings.Search.Everything.Status.NotConfirmed": "Everything পাওয়া গেছে। নিচে স্থানীয় ইনডেক্স ভাগ করার অনুমতি নিশ্চিত করুন।",
-  "Settings.Search.Everything.Status.NotInstalled": "Everything পাওয়া যায়নি। www.voidtools.com থেকে ইনস্টলার সংস্করণ নামিয়ে ইনস্টল করুন — পোর্টেবল সংস্করণ ম্যানুয়ালি চালু করতে হয় এবং Lite সংস্করণে সংযোগ যায় না। এরপর স্বয়ংক্রিয় সনাক্তকরণ আবার চালান।",
-  "Settings.Search.Everything.Status.NotRunning": "Everything ইনস্টল আছে, কিন্তু চলছে না। ফাইল খোঁজার আগে এটি চালু করুন।",
-  "Settings.Search.Everything.Status.PermissionMismatch": "Everything ও WinSticker ভিন্ন অনুমতি স্তরে চলছে। WinSticker-কে সাধারণ ব্যবহারকারী হিসেবে রাখুন এবং Everything ক্লায়েন্ট স্বাভাবিকভাবে চালান; সেবা উচ্চ অনুমতিতে চলতে পারে।",
-  "Settings.Search.Everything.Status.IpcUnavailable": "Everything চলছে, কিন্তু স্থানীয় IPC পাওয়া যাচ্ছে না। IPC ও ডিফল্ট Everything ইনস্ট্যান্স পরীক্ষা করুন।",
-  "Settings.Search.Everything.Status.SdkUnavailable": "অন্তর্ভুক্ত Everything SDK উপাদানটি নেই বা অ্যাপের আর্কিটেকচারের সঙ্গে মেলে না।",
-  "Settings.Search.Everything.Status.Connected": "Everything {0}-এর সঙ্গে সংযুক্ত। ফলাফল বিদ্যমান ইনডেক্স ব্যবহার করে।",
-  "Settings.Search.Everything.Status.Error": "Everything সংযোগ পরীক্ষা করা যায়নি। আবার চেষ্টা করুন।",
-  "Settings.Search.Everything.Status.InvalidExecutable": "একটি বৈধ Everything.exe ফাইল বেছে নিন।",
-  "Settings.Search.Everything.VersionUnknown": "সংস্করণ অজানা",
-  "Settings.Search.Everything.Path.NotFound": "প্রোগ্রাম: শনাক্ত হয়নি",
-  "Settings.Search.Everything.Path.Manual": "নির্বাচিত প্রোগ্রাম: {0}",
-  "Settings.Search.Everything.Path.Detected": "শনাক্ত প্রোগ্রাম: {0}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   "Settings.Search.Scope.WinSticker": "WinSticker সামগ্রী",
   "Settings.Search.Scope.SystemIndex": "সিস্টেম ইন্ডেক্স করা অবস্থান",
   "Settings.Search.Scope.CustomIndexer": "বর্ধিত স্থানীয় সূচক",
@@ -2028,7 +2028,7 @@
   "Settings.Search.Scope.Description": "তথ্য উৎস অনুসন্ধান কভার চয়ন করুন",
   "Settings.Search.Scope.WinSticker.Description": "করণীয়, নোট এবং sticker ফাইল অনুসন্ধান করুন",
   "Settings.Search.Filter.SystemNoise.Title": "সিস্টেম ও ক্যাশের অপ্রয়োজনীয় ফল লুকান",
-  "Settings.Search.Filter.SystemNoise.Description": "Everything ফলাফলে কম প্রয়োজনীয় সিস্টেম ও ক্যাশ ফোল্ডার লুকায়।",
+  "Settings.Search.Filter.SystemNoise.Description": "File index ফলাফলে কম প্রয়োজনীয় সিস্টেম ও ক্যাশ ফোল্ডার লুকায়।",
   "Settings.Search.Scope.SystemIndex.Description": "উইন্ডোজ সূচীকৃত অবস্থান অনুসন্ধান করুন",
   "Settings.Search.Scope.CustomIndexer.Description": "বিস্তৃত কভারেজের জন্য ব্যাকগ্রাউন্ডে ফিক্সড ড্রাইভ স্ক্যান করুন। এটি ডিস্ক এবং মেমরি ব্যবহার বৃদ্ধি করতে পারে।",
   "Settings.Search.Index.RustPreview.Title": "Rust ইনডেক্স ব্যাকএন্ড",
@@ -3087,5 +3087,16 @@
   "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
   "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
   "Search.Surface.Title": "Background material",
-  "Settings.Search.Surface.Glass": "Frosted glass"
+  "Settings.Search.Surface.Glass": "Frosted glass",
+  "Search.Files.Title": "ফাইল অনুসন্ধান",
+  "Search.Files.Description": "আপনার অ্যাকাউন্টে উপলভ্য সূচিতে স্থানীয় ফাইল ও ফোল্ডার খুঁজুন।",
+  "Search.Files.Advanced.Title": "উন্নত ফাইল অনুসন্ধান",
+  "Search.Files.Advanced.Description": "ext:, file:, folder:, size: ও dm: এর মতো ফিল্টার ব্যবহার করুন। স্থানীয় সূচি পরিষেবা প্রয়োজন।",
+  "Search.Files.Status.Unknown": "ফাইল অনুসন্ধান এখনও ব্যবহার করা হয়নি।",
+  "Search.Files.Status.Updating": "স্থানীয় ফাইল সূচি আপডেট হচ্ছে। কিছু ফলাফল অনুপস্থিত থাকতে পারে।",
+  "Search.Files.Status.Ready": "স্থানীয় ফাইল সূচিতে অনুসন্ধান চলছে।",
+  "Search.Files.Status.WindowsIndex": "Windows Search-এর সূচিভুক্ত ফোল্ডারে অনুসন্ধান চলছে।",
+  "Search.Files.Status.Unavailable": "ফাইল সূচি উপলভ্য নয়।",
+  "Search.Files.Status.InvalidQuery": "এই অনুসন্ধানটি ভুল বা সমর্থিত নয়।",
+  "Search.Files.Status.AdvancedUnavailable": "উন্নত অনুসন্ধানের জন্য স্থানীয় সূচি পরিষেবা প্রয়োজন। Windows Search ব্যবহার করতে উন্নত অনুসন্ধান বন্ধ করুন।"
 }

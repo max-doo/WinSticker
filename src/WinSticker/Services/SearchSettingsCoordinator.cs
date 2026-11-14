@@ -12,8 +12,7 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
 {
     private readonly SettingsService _settings;
     private readonly LocalizationService _localization;
-    private readonly Func<ISearchConnectionClient?> _getConnection;
-    private readonly Func<ISearchConnectionClient?> _ensureConnection;
+    private readonly Action _ensureRuntime;
     private readonly Func<ISearchHotkeyController?> _getHotkey;
     private readonly Action<bool> _setContentSearchEnabled;
     private readonly Func<bool, bool, Task> _applyWidget;
@@ -22,11 +21,6 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
     private readonly Action<Exception> _reportError;
     private readonly SemaphoreSlim _enableGate = new(1, 1);
     private readonly CancellationTokenSource _lifetime = new();
-    private readonly object _requestLock = new();
-    private readonly HashSet<Task> _requests = [];
-    private ISearchConnectionClient? _connection;
-    private Action<EverythingConnectionSnapshot>? _connectionChanged;
-    private CancellationTokenSource _connectionLifetime = new();
     private bool _runtimeStopping;
     private bool _stopping;
     private bool _desiredEnabled;
@@ -38,8 +32,7 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
     public SearchSettingsCoordinator(
         SettingsService settings,
         LocalizationService localization,
-        Func<ISearchConnectionClient?> getConnection,
-        Func<ISearchConnectionClient?> ensureConnection,
+        Action ensureRuntime,
         Func<ISearchHotkeyController?> getHotkey,
         Action<bool> setContentSearchEnabled,
         Func<bool, bool, Task>? applyWidget = null,
@@ -49,8 +42,7 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
     {
         _settings = settings;
         _localization = localization;
-        _getConnection = getConnection;
-        _ensureConnection = ensureConnection;
+        _ensureRuntime = ensureRuntime;
         _getHotkey = getHotkey;
         _setContentSearchEnabled = setContentSearchEnabled;
         _applyWidget = applyWidget ?? ((_, _) => _settings.SaveAsync());
@@ -68,10 +60,6 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
     private bool FeatureEnabled => !_disposed && !_stopping && !_runtimeStopping &&
         FeatureWidgetSettings.IsEnabled(_settings.Settings, WidgetKind.Search);
 
-    public EverythingConnectionSnapshot Connection => FeatureEnabled
-        ? _connection?.CurrentSnapshot ?? EverythingConnectionSnapshot.Unknown
-        : EverythingConnectionSnapshot.Unknown;
-
     public SearchSettingsSnapshot Read()
     {
         SearchSettingsSlice search = _settings.Settings.Search;
@@ -86,7 +74,7 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
     private SearchPreferences ReadPreferences()
     {
         SearchSettingsSlice search = _settings.Settings.Search;
-        return new(search.SearchEverythingEnabled, search.SearchEverythingAdvancedSyntaxEnabled,
+        return new(search.SearchFilesEnabled, search.SearchAdvancedSyntaxEnabled,
             search.SearchIncludeWinStickerContent, search.SearchShowRecommendations,
             search.SearchDefaultTab, search.SearchAppIconAnimation,
             search.SearchSurfaceMaterial, search.SearchSurfaceMaterialOpacity);
@@ -112,7 +100,6 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
             if (generation != _enableGeneration || _stopping) return;
             if (!enabled)
             {
-                await DrainRequestsAsync();
                 _setRuntimeEnabled(false);
             }
             await _settings.SaveAsync();
@@ -142,7 +129,6 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
             if (enabled) _setRuntimeEnabled(true);
             else
             {
-                await DrainRequestsAsync();
                 _setRuntimeEnabled(false);
             }
             await _settings.SaveAsync();
@@ -156,29 +142,12 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
         FeatureWidgetSettings.SetEnabled(_settings.Settings, WidgetKind.Search, enabled);
         _desiredEnabled = enabled;
         _runtimeStopping = !enabled;
-        if (!enabled) ObserveConnection(null);
         if (changed)
         {
             _settings.SaveDebounced();
             FeatureChanged?.Invoke();
         }
         StateChanged?.Invoke();
-    }
-
-    private async Task DrainRequestsAsync(bool forShutdown = false)
-    {
-        Task[] requests;
-        lock (_requestLock) requests = _requests.ToArray();
-        if (requests.Length == 0) return;
-        try
-        {
-            Task drain = Task.WhenAll(requests);
-            if (forShutdown) await drain;
-            else await drain.WaitAsync(TimeSpan.FromSeconds(5));
-        }
-        catch (TimeoutException ex) { _reportError(ex); }
-        catch (OperationCanceledException) { }
-        catch (Exception) { } // request errors belong to their original callers
     }
 
     public string FormatHotkey(GlobalHotkeyGesture gesture) =>
@@ -189,8 +158,8 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
         ObjectDisposedException.ThrowIf(_disposed, this);
         SearchPreferences before = ReadPreferences();
         SearchSettingsSlice search = _settings.Settings.Search;
-        if (change.EverythingEnabled is { } consent) search.SearchEverythingEnabled = consent;
-        if (change.AdvancedSyntax is { } syntax) search.SearchEverythingAdvancedSyntaxEnabled = syntax;
+        if (change.FilesEnabled is { } filesEnabled) search.SearchFilesEnabled = filesEnabled;
+        if (change.AdvancedSyntax is { } syntax) search.SearchAdvancedSyntaxEnabled = syntax;
         if (change.IncludeWinStickerContent is { } content) search.SearchIncludeWinStickerContent = content;
         if (change.ShowRecommendations is { } recommendations) search.SearchShowRecommendations = recommendations;
         if (change.DefaultTab is { } tab)
@@ -243,95 +212,20 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
     private ISearchHotkeyController? GetHotkeyForUserAction()
     {
         if (!FeatureEnabled) return null;
-        if (_getHotkey() is null) EnsureConnection();
+        if (_getHotkey() is null) _ensureRuntime();
         return _getHotkey();
-    }
-
-    public Task<EverythingConnectionSnapshot> RefreshConnectionAsync(CancellationToken cancellationToken) =>
-        RunConnectionAsync((connection, token) => connection.RefreshConnectionAsync(
-            _settings.Settings.Search.SearchEverythingEnabled, token),
-            EverythingConnectionSnapshot.Unknown, cancellationToken);
-
-    public Task<EverythingConnectionSnapshot> DetectAutomaticallyAsync(CancellationToken cancellationToken) =>
-        RunConnectionAsync(async (connection, token) =>
-        {
-            await connection.UseAutomaticDetectionAsync(token).ConfigureAwait(false);
-            return connection.CurrentSnapshot;
-        }, EverythingConnectionSnapshot.Unknown, cancellationToken);
-
-    public Task<bool> SelectExecutableAsync(string path, CancellationToken cancellationToken) =>
-        RunConnectionAsync((connection, token) => connection.SetExecutablePathAsync(path, token), false, cancellationToken);
-
-    public Task<bool> LaunchEverythingAsync(CancellationToken cancellationToken) =>
-        RunConnectionAsync((connection, token) => connection.LaunchEverythingAsync(token), false, cancellationToken);
-
-    private Task<T> RunConnectionAsync<T>(
-        Func<ISearchConnectionClient, CancellationToken, Task<T>> action,
-        T unavailable, CancellationToken cancellationToken)
-    {
-        Task<T> request = RunConnectionCoreAsync(action, unavailable, cancellationToken);
-        lock (_requestLock) _requests.Add(request);
-        _ = request.ContinueWith(completed =>
-        {
-            lock (_requestLock) _requests.Remove(completed);
-        }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
-        return request;
-    }
-
-    private async Task<T> RunConnectionCoreAsync<T>(
-        Func<ISearchConnectionClient, CancellationToken, Task<T>> action,
-        T unavailable, CancellationToken cancellationToken)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        ISearchConnectionClient? connection = EnsureConnection();
-        if (connection is null) return unavailable;
-        using var request = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _connectionLifetime.Token);
-        T result = await action(connection, request.Token).ConfigureAwait(false);
-        // Also reject a backend that completes after ignoring cancellation.
-        request.Token.ThrowIfCancellationRequested();
-        return result;
-    }
-
-    private ISearchConnectionClient? EnsureConnection()
-    {
-        if (!FeatureEnabled) return null;
-        ISearchConnectionClient? connection = _getConnection() ?? _ensureConnection();
-        ObserveConnection(connection);
-        return connection;
     }
 
     internal void OnRuntimeStopping()
     {
-        if (_disposed) return;
         _runtimeStopping = true;
-        ObserveConnection(null);
         StateChanged?.Invoke();
     }
 
     internal void OnRuntimeChanged()
     {
-        if (_disposed) return;
         _runtimeStopping = false;
-        ObserveConnection(FeatureEnabled ? _getConnection() : null);
         StateChanged?.Invoke();
-    }
-
-    private void ObserveConnection(ISearchConnectionClient? connection)
-    {
-        if (ReferenceEquals(_connection, connection)) return;
-        if (_connection is not null && _connectionChanged is not null)
-            _connection.ConnectionChanged -= _connectionChanged;
-        _connectionLifetime.Cancel();
-        _connectionLifetime.Dispose();
-        _connectionLifetime = new();
-        _connection = connection;
-        _connectionChanged = null;
-        if (connection is null) return;
-        _connectionChanged = _ =>
-        {
-            if (!_disposed && ReferenceEquals(_connection, connection)) StateChanged?.Invoke();
-        };
-        connection.ConnectionChanged += _connectionChanged;
     }
 
     private void OnSettingsChanged()
@@ -365,15 +259,11 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
         ++_enableGeneration;
         _settings.SettingsChanged -= OnSettingsChanged;
         _lifetime.Cancel();
-        ObserveConnection(null);
         await _enableGate.WaitAsync();
-        // App owns the shutdown deadline. Reporting completion here means no
-        // request can still use a connection after search services are released.
-        try { await DrainRequestsAsync(forShutdown: true); }
+        try { Dispose(); }
         finally
         {
             _enableGate.Release();
-            Dispose();
             _enableGate.Dispose();
             _lifetime.Dispose();
         }
@@ -386,8 +276,5 @@ public sealed class SearchSettingsCoordinator : ISearchSettings, ISearchFeatureS
         _stopping = true;
         _settings.SettingsChanged -= OnSettingsChanged;
         _lifetime.Cancel();
-        ObserveConnection(null);
-        _connectionLifetime.Cancel();
-        _connectionLifetime.Dispose();
     }
 }

@@ -47,7 +47,7 @@ internal static class SearchResultRanker
             }
 
             // No matching item is silently discarded. Noisy paths remain available
-            // at the end of the continuously paged Everything result set.
+            // at the end of the continuously paged file result set.
             item.RelevanceScore = Math.Max(1, adjustedScore);
 
             string identity = GetIdentityKey(item);

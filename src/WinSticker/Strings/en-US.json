@@ -1228,13 +1228,13 @@
   "Settings.RuntimeHealth.Title": "Background service status",
   "Settings.RuntimeHealth.Description": "Resync here when files, clipboard, desktop, or search fall behind.",
   "Settings.RuntimeHealth.InfoTip.Title": "What else shows here?",
-  "Settings.RuntimeHealth.InfoTip.Description": "**Everything status**: When search uses the Everything service, its connection status shows here too.",
+  "Settings.RuntimeHealth.InfoTip.Description": "Shows file index and folder watcher health.",
   "Settings.RuntimeHealth.Unavailable": "Runtime diagnostics are not available yet",
   "Settings.RuntimeHealth.Summary.Healthy": "Runtime listeners are active",
-  "Settings.RuntimeHealth.Summary.Scanning": "Checking the Everything connection",
+  "Settings.RuntimeHealth.Summary.Scanning": "Checking the File index connection",
   "Settings.RuntimeHealth.Summary.Degraded": "Runtime listeners need attention",
   "Settings.RuntimeHealth.Never": "Never",
-  "Settings.RuntimeHealth.Detail": "Lifecycle events: {0} (last {1})\nEverything: {2}\nFolder watchers — offline: {3} · degraded: {4} · access denied: {5}\nLast recovery reason: {6}",
+  "Settings.RuntimeHealth.Detail": "Lifecycle events: {0} (last {1})\nFile index: {2}\nFolder watchers — offline: {3} · degraded: {4} · access denied: {5}\nLast recovery reason: {6}",
   "Settings.RuntimeHealth.CapacityReached": "reached",
   "Settings.RuntimeHealth.CapacityNotReached": "not reached",
   "Settings.RuntimeHealth.UsnAvailable": "available",
@@ -1892,7 +1892,7 @@
   "Search.Status.Error": "Search problem",
   "Search.NoResults.Title": "No results found",
   "Search.NoResults.Subtitle": "Try different keywords or check your spelling",
-  "Search.NoResults.EverythingHint": "Searching files by name needs the Everything integration. Connect it under Settings → Search to search files across all drives.",
+
   "Search.Group.Actions": "Actions",
   "Search.Group.Todos": "Todos",
   "Search.Group.Notes": "Notes",
@@ -1985,36 +1985,36 @@
   "Settings.Search.Mode.Home": "Home",
   "Settings.Search.Mode.Palette": "Palette",
   "Settings.Search.Scope.Title": "Search scope",
-  "Settings.Search.Everything.Title": "Everything file search",
-  "Settings.Search.Everything.StatusTitle": "Connection status",
-  "Settings.Search.Everything.SharingNotice": "WinSticker only reads the existing Everything index through local IPC. It does not change Everything settings and will not build a second file index.",
-  "Settings.Search.Everything.Consent": "Allow WinSticker to query the local Everything instance for file and folder names",
-  "Settings.Search.Everything.AdvancedSyntax.Title": "Allow Everything search syntax",
-  "Settings.Search.Everything.AdvancedSyntax.Description": "Off treats input as a literal filename phrase. Turn on to use operators, filters, wildcards, and other Everything syntax.",
-  "Settings.Search.Everything.Detect": "Auto-detect",
-  "Settings.Search.Everything.Launch": "Start Everything",
-  "Settings.Search.Everything.Browse": "Choose Everything.exe",
-  "Settings.Search.Everything.Download": "Open the Everything official site to download",
-  "Settings.Search.Everything.About.Button": "About Everything",
-  "Settings.Search.Everything.About.Title": "About the Everything integration",
-  "Settings.Search.Everything.About.P1": "File and folder search in WinSticker is powered by Everything, a free third-party desktop search engine. WinSticker queries Everything's existing index for instant results and merges them with your WinSticker content — notes, todos, and settings — in the same search popup.",
-  "Settings.Search.Everything.About.P3": "Everything is developed by voidtools and is not bundled with WinSticker. File search requires Everything to be installed and running: the installer version is recommended (it starts with Windows); the portable version works the same way but must be launched manually; the Lite build cannot be connected. When it is missing, WinSticker shows a reminder instead of failing. For first use, also check “Allow WinSticker to query Everything” in the search settings — this switch is off by default.",
-  "Settings.Search.Everything.SetupHelp": "How to set it up",
-  "Settings.Search.Everything.Status.Unknown": "Everything has not been checked yet.",
-  "Settings.Search.Everything.Status.Checking": "Checking the local Everything installation and connection…",
-  "Settings.Search.Everything.Status.NotConfirmed": "Everything was found. Confirm local index sharing below to enable file search.",
-  "Settings.Search.Everything.Status.NotInstalled": "Everything was not found. Download and install it from www.voidtools.com — the installer version is recommended; the portable version must be started manually and the Lite build cannot be connected. Then run auto-detect again.",
-  "Settings.Search.Everything.Status.NotRunning": "Everything is installed but is not running. Start Everything before searching files.",
-  "Settings.Search.Everything.Status.PermissionMismatch": "Everything is running with a different permission level. Keep WinSticker as a standard-user app and run the Everything client normally; its service may run elevated.",
-  "Settings.Search.Everything.Status.IpcUnavailable": "Everything is running, but local IPC is unavailable. Check that IPC is enabled and that the default Everything instance is running.",
-  "Settings.Search.Everything.Status.SdkUnavailable": "The bundled Everything SDK component is unavailable or does not match this app architecture.",
-  "Settings.Search.Everything.Status.Connected": "Connected to Everything {0}. File results use its existing index.",
-  "Settings.Search.Everything.Status.Error": "Could not check the Everything connection. Try again.",
-  "Settings.Search.Everything.Status.InvalidExecutable": "Choose a valid Everything.exe file.",
-  "Settings.Search.Everything.VersionUnknown": "version unknown",
-  "Settings.Search.Everything.Path.NotFound": "Executable: not detected",
-  "Settings.Search.Everything.Path.Manual": "Selected executable: {0}",
-  "Settings.Search.Everything.Path.Detected": "Detected executable: {0}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   "Settings.Search.Scope.WinSticker": "WinSticker content",
   "Settings.Search.Scope.SystemIndex": "System indexed locations",
   "Settings.Search.Scope.CustomIndexer": "Extended local index",
@@ -2039,7 +2039,7 @@
   "Settings.Search.Scope.Description": "Choose the data sources search covers",
   "Settings.Search.Scope.WinSticker.Description": "Search todos, notes, and sticker files",
   "Settings.Search.Filter.SystemNoise.Title": "Hide system and cache noise",
-  "Settings.Search.Filter.SystemNoise.Description": "Hide low-value system and cache folders from Everything results.",
+  "Settings.Search.Filter.SystemNoise.Description": "Hide low-value system and cache folders from File index results.",
   "Settings.Search.Scope.SystemIndex.Description": "Search Windows indexed locations",
   "Settings.Search.Scope.CustomIndexer.Description": "Scan fixed drives in the background for broader coverage. This may increase disk and memory usage.",
   "Settings.Search.Index.RustPreview.Title": "Rust index backend",
@@ -3087,5 +3087,16 @@
   "Settings.Search.SurfaceGroup.Title": "Sticker Background & Transparency",
   "Settings.Search.SurfaceGroup.Description": "Customize desktop search sticker background material and opacity",
   "Search.Surface.Title": "Background material",
-  "Settings.Search.Surface.Glass": "Frosted glass"
+  "Settings.Search.Surface.Glass": "Frosted glass",
+  "Search.Files.Title": "File search",
+  "Search.Files.Description": "Search local files and folders. Results depend on the index available to your account.",
+  "Search.Files.Advanced.Title": "Advanced file queries",
+  "Search.Files.Advanced.Description": "Use filters such as ext:, file:, folder:, size: and dm:. Requires the local index service.",
+  "Search.Files.Status.Unknown": "File search has not been used yet.",
+  "Search.Files.Status.Updating": "The local file index is updating. Some results may be missing.",
+  "Search.Files.Status.Ready": "Searching the local file index.",
+  "Search.Files.Status.WindowsIndex": "Searching folders indexed by Windows Search.",
+  "Search.Files.Status.Unavailable": "The file index is unavailable.",
+  "Search.Files.Status.InvalidQuery": "This file query is invalid or unsupported.",
+  "Search.Files.Status.AdvancedUnavailable": "Advanced queries require the local index service. Turn off advanced queries to use Windows Search."
 }

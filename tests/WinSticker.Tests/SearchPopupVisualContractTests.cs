@@ -48,9 +48,9 @@ public sealed class SearchPopupVisualContractTests
         string viewModel = File.ReadAllText(Path.Combine(
             root,
             "src/WinSticker/ViewModels/SearchPopupViewModel.cs"));
-        string everything = File.ReadAllText(Path.Combine(
+        string fileSearch = File.ReadAllText(Path.Combine(
             root,
-            "src/WinSticker/Services/EverythingSearchService.cs"));
+            "src/WinSticker/Services/LocalSearchPipe.cs"));
 
         Assert.Contains("TimeSpan.FromMilliseconds(35)", popup, StringComparison.Ordinal);
         Assert.DoesNotContain("TimeSpan.FromMilliseconds(150)", popup, StringComparison.Ordinal);
@@ -60,13 +60,13 @@ public sealed class SearchPopupVisualContractTests
         Assert.Contains("LoadMoreResultsAsync", viewModel, StringComparison.Ordinal);
         Assert.Contains("LoadMoreAndAdvanceSelectionAsync", viewModel, StringComparison.Ordinal);
         Assert.Contains("_nextFileResultOffset", viewModel, StringComparison.Ordinal);
-        Assert.Contains("SetOffset", everything, StringComparison.Ordinal);
-        Assert.DoesNotContain("MaxMaterializedFileResults", everything, StringComparison.Ordinal);
+        Assert.Contains("ReadPageAsync", fileSearch, StringComparison.Ordinal);
+        Assert.DoesNotContain("MaxMaterializedFileResults", fileSearch, StringComparison.Ordinal);
         Assert.DoesNotContain("x:Bind Count", popupXaml, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void SearchSettings_ExposeEverythingWithoutAVisibleResultLimit()
+    public void SearchSettings_ExposeLocalFileSearchWithoutAVisibleResultLimit()
     {
         string root = FindRepositoryRoot();
         string settings = File.ReadAllText(Path.Combine(
@@ -76,7 +76,7 @@ public sealed class SearchPopupVisualContractTests
             root,
             "src/WinSticker/Services/SearchEngineService.cs"));
 
-        Assert.Contains("EverythingConsentCheckBox", settings, StringComparison.Ordinal);
+        Assert.Contains("SearchFilesToggle", settings, StringComparison.Ordinal);
         Assert.DoesNotContain("SearchSystemNoiseToggle", settings, StringComparison.Ordinal);
         Assert.DoesNotContain("Settings.Search.Privacy", settings, StringComparison.Ordinal);
         Assert.DoesNotContain("SearchSystemIndexToggle", settings, StringComparison.Ordinal);

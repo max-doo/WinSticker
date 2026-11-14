@@ -61,13 +61,13 @@ public sealed class AotStage4D1BContractTests
         IReadOnlyDictionary<string, int> usages = ReadLocalizedXamlUsages();
         Assert.Equal(7, usages.Count);
         Assert.Equal(217, usages["toolkit:SettingsCard|HeaderKey"]);
-        Assert.Equal(189, usages["toolkit:SettingsCard|DescriptionKey"]);
-        Assert.Equal(37, usages["toolkit:SettingsExpander|HeaderKey"]);
-        Assert.Equal(25, usages["toolkit:SettingsExpander|DescriptionKey"]);
+        Assert.Equal(190, usages["toolkit:SettingsCard|DescriptionKey"]);
+        Assert.Equal(38, usages["toolkit:SettingsExpander|HeaderKey"]);
+        Assert.Equal(26, usages["toolkit:SettingsExpander|DescriptionKey"]);
         Assert.Equal(2, usages["TextBox|HeaderKey"]);
         Assert.Equal(5, usages["InfoBar|HeaderKey"]);
         Assert.Equal(5, usages["InfoBar|DescriptionKey"]);
-        Assert.Equal(480, usages.Values.Sum());
+        Assert.Equal(483, usages.Values.Sum());
     }
 
     [Fact]

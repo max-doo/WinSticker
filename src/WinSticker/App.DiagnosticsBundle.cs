@@ -16,7 +16,7 @@ public partial class App
     public WinStickerDiagnosticSnapshot CreateDiagnosticSnapshot()
     {
         AppRuntimeHealthSnapshot? runtimeHealth = DiagnosticsService?.GetRuntimeHealthSnapshot(
-            EverythingSearchService,
+            LocalFileSearchService,
             WidgetManager?.GetFolderWatcherHealthSnapshots());
         WinStickerWidgetManagerDiagnostic widgetManager =
             WidgetManager?.CreateDiagnosticsSnapshot() ?? WinStickerWidgetManagerDiagnostic.Empty;

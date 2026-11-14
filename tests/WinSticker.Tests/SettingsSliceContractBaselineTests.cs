@@ -222,9 +222,8 @@ public sealed class SettingsSliceContractBaselineTests
         Assert.Equal(0x44, s.SearchHotkeyKey);
         Assert.Equal("Spotlight", s.SearchDisplayMode);
         Assert.True(s.SearchIncludeWinStickerContent);
-        Assert.False(s.SearchEverythingEnabled);
-        Assert.Equal(string.Empty, s.SearchEverythingExecutablePath);
-        Assert.False(s.SearchEverythingAdvancedSyntaxEnabled);
+        Assert.True(s.SearchFilesEnabled);
+        Assert.False(s.SearchAdvancedSyntaxEnabled);
         Assert.True(s.SearchShowRecommendations);
         Assert.True(s.SearchSaveHistory);
         Assert.Equal(100, s.SearchMaxResults);
@@ -486,9 +485,8 @@ public sealed class SettingsSliceContractBaselineTests
         "searchHotkeyKey",
         "searchDisplayMode",
         "searchIncludeWinStickerContent",
-        "searchEverythingEnabled",
-        "searchEverythingExecutablePath",
-        "searchEverythingAdvancedSyntaxEnabled",
+        "searchFilesEnabled",
+        "searchAdvancedSyntaxEnabled",
         "searchShowRecommendations",
         "searchSaveHistory",
         "searchMaxResults",

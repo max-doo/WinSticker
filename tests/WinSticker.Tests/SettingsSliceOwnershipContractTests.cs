@@ -51,7 +51,8 @@ public sealed class SettingsSliceOwnershipContractTests
         // +2 = optional Quick Panel Todo and Notes tabs.
         // +1 = schema v16 clipboard retention days.
         // +2 = SearchSurfaceMaterial + SearchSurfaceMaterialOpacity (desktop search surface customization).
-        Assert.Equal(254, FacadeProperties.Length);
+        // -1 = removed the former external provider executable path.
+        Assert.Equal(253, FacadeProperties.Length);
 
         foreach (PropertyInfo facade in FacadeProperties)
         {
@@ -274,7 +275,6 @@ public sealed class SettingsSliceOwnershipContractTests
         ["src/WinSticker/Services/DesktopOrganizationTransaction.cs"] = 9,
         ["src/WinSticker/Services/DirectStartupService.cs"] = 2,
         ["src/WinSticker/Services/DragDropPermissionService.cs"] = 3,
-        ["src/WinSticker/Services/EverythingSearchService.cs"] = 12,
         ["src/WinSticker/Services/FeatureWidgetSettings.cs"] = 13,
         ["src/WinSticker/Services/FileWidgetFolderOpenBehaviorNames.cs"] = 1,
         ["src/WinSticker/Services/FileWidgetIconLayout.cs"] = 6,

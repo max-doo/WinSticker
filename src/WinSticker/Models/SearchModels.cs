@@ -62,22 +62,9 @@ public enum SearchResultFilter
     WinSticker
 }
 
-/// <summary>
-/// Current availability of the external Everything filename provider. WinSticker content
-/// and commands can still be returned when the file provider is unavailable.
-/// </summary>
-public enum EverythingConnectionState
+public enum FileSearchState
 {
-    Unknown,
-    Checking,
-    NotConfirmed,
-    NotInstalled,
-    NotRunning,
-    PermissionMismatch,
-    IpcUnavailable,
-    SdkUnavailable,
-    Connected,
-    Error
+    Unknown, Updating, Ready, WindowsIndex, Unavailable, InvalidQuery, AdvancedUnavailable
 }
 
 /// <summary>
@@ -225,7 +212,8 @@ public sealed class SearchResponse
     public bool HasMoreResults { get; init; }
     public TimeSpan Elapsed { get; init; }
     public bool IsComplete { get; init; }
-    public EverythingConnectionState FileProviderState { get; init; }
+    public FileSearchState FileProviderState { get; init; }
+    public bool FilePageReset { get; init; }
 }
 
 /// <summary>

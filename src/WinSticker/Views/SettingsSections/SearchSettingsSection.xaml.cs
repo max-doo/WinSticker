@@ -8,7 +8,6 @@ using WinSticker.Views.Dialogs;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.Windows.Storage.Pickers;
 using Windows.System;
 
 namespace WinSticker.Views.SettingsSections;
@@ -87,7 +86,6 @@ public sealed partial class SearchSettingsSection : UserControl
         // the message sized down to the settings-card description spec; see
         // SettingsWindow.ApplyNoticeMessageTypography for why the template
         // text block must be retargeted from code-behind.
-        SettingsWindow.ApplyNoticeMessageTypography(EverythingStatusInfoBar);
         SettingsWindow.ApplyNoticeMessageTypography(SearchHotkeyElevatedNoticeInfoBar);
         SynchronizeActivity();
     }
@@ -130,10 +128,10 @@ public sealed partial class SearchSettingsSection : UserControl
         try
         {
             SearchPreferences settings = _viewModel.State.Preferences;
-            EverythingConsentCheckBox.IsChecked = settings.EverythingEnabled;
-            EverythingAdvancedSyntaxToggle.IsOn =
+            SearchFilesToggle.IsOn = settings.FilesEnabled;
+            FileAdvancedSyntaxToggle.IsOn =
                 settings.AdvancedSyntax;
-            EverythingAdvancedSyntaxToggle.IsEnabled = settings.EverythingEnabled;
+            FileAdvancedSyntaxToggle.IsEnabled = settings.FilesEnabled;
             SearchWinStickerContentToggle.IsOn = settings.IncludeWinStickerContent;
             SearchRecommendationsToggle.IsOn = settings.ShowRecommendations;
             SearchDefaultTabComboBox.SelectedItem = SearchDefaultTabComboBox.Items
@@ -161,17 +159,22 @@ public sealed partial class SearchSettingsSection : UserControl
                 ? Visibility.Visible
                 : Visibility.Collapsed;
             RefreshSearchHotkeyControls();
-            UpdateEverythingDashboard(_viewModel.Connection);
-            bool canOperate = _viewModel.State.FeatureEnabled && !_viewModel.IsBusy;
-            EverythingDetectButton.IsEnabled = canOperate;
-            EverythingBrowseButton.IsEnabled = canOperate;
-            EverythingLaunchButton.IsEnabled = canOperate;
         }
         finally
         {
             _isLoading = false;
         }
 
+    }
+
+    private void SearchFilesToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (!_isLoading) _viewModel?.UpdatePreferences(new(FilesEnabled: SearchFilesToggle.IsOn));
+    }
+
+    private void FileAdvancedSyntaxToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (!_isLoading) _viewModel?.UpdatePreferences(new(AdvancedSyntax: FileAdvancedSyntaxToggle.IsOn));
     }
 
     private void SearchScopeToggle_Toggled(object sender, RoutedEventArgs e)
@@ -213,189 +216,6 @@ public sealed partial class SearchSettingsSection : UserControl
         }
 
         _viewModel?.UpdatePreferences(new(IconAnimation: style));
-    }
-
-    private async void EverythingAboutButton_Click(object sender, RoutedEventArgs e)
-{
-    var dialog = new ContentDialog
-    {
-        Title = Localization.T("Settings.Search.Everything.About.Title"),
-        CloseButtonText = Localization.T("Settings.Dialog.SupportClose"),
-        DefaultButton = ContentDialogButton.Close,
-        XamlRoot = XamlRoot
-    };
-    var body = new StackPanel { Spacing = 12, MaxWidth = 420 };
-    body.Children.Add(new TextBlock
-    {
-        Text = Localization.T("Settings.Search.Everything.About.P1"),
-        TextWrapping = TextWrapping.Wrap
-    });
-    body.Children.Add(new TextBlock
-    {
-        Text = Localization.T("Settings.Search.Everything.SharingNotice"),
-        TextWrapping = TextWrapping.Wrap,
-        Opacity = 0.8
-    });
-    body.Children.Add(new TextBlock
-    {
-        Text = Localization.T("Settings.Search.Everything.About.P3"),
-        TextWrapping = TextWrapping.Wrap
-    });
-    var siteLink = new HyperlinkButton
-    {
-        NavigateUri = new Uri("https://www.voidtools.com/"),
-        Content = new TextBlock
-        {
-            Text = Localization.T("Settings.Search.Everything.Download"),
-            TextWrapping = TextWrapping.Wrap
-        },
-        Padding = new Thickness(0)
-    };
-    body.Children.Add(siteLink);
-    dialog.Content = body;
-    await dialog.ShowAsync();
-}
-
-private void UpdateEverythingDashboard(EverythingConnectionSnapshot snapshot)
-    {
-        EverythingStatusInfoBar.Title =
-            Localization.T("Settings.Search.Everything.StatusTitle");
-        EverythingStatusInfoBar.Severity = snapshot.State switch
-        {
-            EverythingConnectionState.Connected => InfoBarSeverity.Success,
-            EverythingConnectionState.Checking or EverythingConnectionState.NotConfirmed =>
-                InfoBarSeverity.Informational,
-            EverythingConnectionState.NotInstalled or EverythingConnectionState.NotRunning =>
-                InfoBarSeverity.Warning,
-            _ => InfoBarSeverity.Error
-        };
-        EverythingStatusInfoBar.Message = snapshot.State switch
-        {
-            EverythingConnectionState.Unknown =>
-                Localization.T("Settings.Search.Everything.Status.Unknown"),
-            EverythingConnectionState.Checking =>
-                Localization.T("Settings.Search.Everything.Status.Checking"),
-            EverythingConnectionState.NotConfirmed =>
-                Localization.T("Settings.Search.Everything.Status.NotConfirmed"),
-            EverythingConnectionState.NotInstalled =>
-                Localization.T("Settings.Search.Everything.Status.NotInstalled"),
-            EverythingConnectionState.NotRunning =>
-                Localization.T("Settings.Search.Everything.Status.NotRunning"),
-            EverythingConnectionState.PermissionMismatch =>
-                Localization.T("Settings.Search.Everything.Status.PermissionMismatch"),
-            EverythingConnectionState.IpcUnavailable =>
-                Localization.T("Settings.Search.Everything.Status.IpcUnavailable"),
-            EverythingConnectionState.SdkUnavailable =>
-                Localization.T("Settings.Search.Everything.Status.SdkUnavailable"),
-            EverythingConnectionState.Connected => Localization.Format(
-                "Settings.Search.Everything.Status.Connected",
-                snapshot.Version ?? Localization.T("Settings.Search.Everything.VersionUnknown")),
-            _ => Localization.T("Settings.Search.Everything.Status.Error")
-        };
-
-        EverythingPathText.Text = string.IsNullOrWhiteSpace(snapshot.ExecutablePath)
-            ? Localization.T("Settings.Search.Everything.Path.NotFound")
-            : Localization.Format(
-                snapshot.UsesManualPath
-                    ? "Settings.Search.Everything.Path.Manual"
-                    : "Settings.Search.Everything.Path.Detected",
-                snapshot.ExecutablePath);
-
-        EverythingDownloadLink.Visibility =
-            snapshot.State == EverythingConnectionState.NotInstalled
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-
-        bool enabled = _viewModel!.State.Preferences.EverythingEnabled;
-        EverythingAdvancedSyntaxToggle.IsEnabled = enabled;
-        EverythingLaunchButton.Visibility =
-            !string.IsNullOrWhiteSpace(snapshot.ExecutablePath) && !snapshot.IsRunning
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-        EverythingDownloadButton.Visibility =
-            snapshot.State == EverythingConnectionState.NotInstalled
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-        EverythingHelpButton.Visibility = snapshot.State is
-            EverythingConnectionState.PermissionMismatch or
-            EverythingConnectionState.IpcUnavailable
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-
-        if (!_viewModel.State.FeatureEnabled)
-        {
-            EverythingStatusInfoBar.Severity = InfoBarSeverity.Informational;
-            EverythingStatusInfoBar.Message = Localization.T("Settings.Search.Index.Status.Disabled");
-        }
-        else if (_viewModel.Failure != SearchSettingsFailure.None)
-        {
-            EverythingStatusInfoBar.Severity = InfoBarSeverity.Error;
-            EverythingStatusInfoBar.Message = Localization.T(
-                _viewModel.Failure == SearchSettingsFailure.InvalidExecutable
-                    ? "Settings.Search.Everything.Status.InvalidExecutable"
-                    : "Settings.Search.Everything.Status.Error");
-        }
-    }
-
-    private void EverythingConsentCheckBox_Changed(object sender, RoutedEventArgs e)
-    {
-        if (_isLoading || !IsLoaded)
-        {
-            return;
-        }
-
-        bool enabled = EverythingConsentCheckBox.IsChecked == true;
-        _viewModel?.UpdatePreferences(new(EverythingEnabled: enabled));
-    }
-
-    private void EverythingAdvancedSyntaxToggle_Toggled(object sender, RoutedEventArgs e)
-    {
-        if (_isLoading || !IsLoaded)
-        {
-            return;
-        }
-
-        _viewModel?.UpdatePreferences(new(AdvancedSyntax: EverythingAdvancedSyntaxToggle.IsOn));
-    }
-
-    private async void EverythingDetectButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_viewModel is { } editor) await editor.DetectAutomaticallyAsync();
-    }
-
-    private async void EverythingLaunchButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_viewModel is { } editor) await editor.LaunchEverythingAsync();
-    }
-
-    private async void EverythingBrowseButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_viewModel is not { IsActive: true } editor || _ownerWindow == 0) return;
-        CancellationToken visit = editor.VisitToken;
-        try
-        {
-            string? executablePath = await FileOpenPickerService.PickSingleFileAsync(
-                _ownerWindow,
-                [".exe"],
-                PickerLocationId.ComputerFolder);
-            if (executablePath is null || visit.IsCancellationRequested) return;
-            await editor.SelectExecutableAsync(executablePath);
-        }
-        catch (Exception ex)
-        {
-            if (!visit.IsCancellationRequested) editor.ReportViewError(ex);
-        }
-    }
-
-    private async void EverythingDownloadButton_Click(object sender, RoutedEventArgs e)
-    {
-        _ = await Launcher.LaunchUriAsync(new Uri("https://www.voidtools.com/downloads/"));
-    }
-
-    private async void EverythingHelpButton_Click(object sender, RoutedEventArgs e)
-    {
-        _ = await Launcher.LaunchUriAsync(new Uri(
-            "https://www.voidtools.com/support/everything/installing-everything/"));
     }
 
     private void RefreshSearchHotkeyControls()

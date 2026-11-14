@@ -72,6 +72,26 @@ public sealed partial class QuickPanelClipboardView : UserControl
         ClipboardSearchBox.Focus(FocusState.Programmatic);
     }
 
+    /// <summary>
+    /// Every hotkey summon starts from the newest record: the panel window is
+    /// only hidden, so the ListView keeps the offset from the previous session
+    /// unless it is reset before the show animation paints.
+    /// </summary>
+    public void ScrollHistoryToTop()
+    {
+        HistoryListView.UpdateLayout();
+        if (FindVisualChild<ScrollViewer>(HistoryListView) is { } scrollViewer)
+        {
+            scrollViewer.ChangeView(null, 0.0, null, disableAnimation: true);
+            return;
+        }
+
+        if (HistoryListView.Items.Count > 0)
+        {
+            HistoryListView.ScrollIntoView(HistoryListView.Items[0]);
+        }
+    }
+
     public void HandleNavigationKey(Windows.System.VirtualKey key)
     {
         int count = HistoryListView.Items.Count;
