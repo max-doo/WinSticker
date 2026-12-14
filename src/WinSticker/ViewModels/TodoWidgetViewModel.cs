@@ -95,7 +95,7 @@ public sealed partial class TodoWidgetViewModel : ObservableObject, IDisposable
     public const string ViewModeMetadataKey = "Todo.ViewMode";
 
     [ObservableProperty]
-    private TodoContentViewMode _contentMode = TodoContentViewMode.List;
+    public partial TodoContentViewMode ContentMode { get; set; } = TodoContentViewMode.List;
 
     partial void OnContentModeChanged(TodoContentViewMode value)
     {
@@ -148,7 +148,7 @@ public sealed partial class TodoWidgetViewModel : ObservableObject, IDisposable
         if (_config.Metadata.TryGetValue(ViewModeMetadataKey, out var modeStr) &&
             Enum.TryParse<TodoContentViewMode>(modeStr, true, out var parsedMode))
         {
-            _contentMode = parsedMode;
+            ContentMode = parsedMode;
         }
 
         _localizationService.LanguageChanged += OnLanguageChanged;

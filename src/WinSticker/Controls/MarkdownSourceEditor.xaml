@@ -211,7 +211,7 @@
             Grid.Row="1"
             FontSize="{x:Bind EditorFontSize, Mode=OneWay}"
             IsReadOnly="{x:Bind IsReadOnly, Mode=OneWay}"
-            Foreground="{Binding Foreground, ElementName=Root}"
+            Foreground="{x:Bind Foreground, Mode=OneWay}"
             PlaceholderText="{x:Bind PlaceholderText, Mode=OneWay}" />
     </Grid>
 </UserControl>

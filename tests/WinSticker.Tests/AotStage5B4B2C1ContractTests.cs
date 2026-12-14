@@ -319,7 +319,7 @@ public sealed class AotStage5B4B2C1ContractTests
         // v12 freezes the world-clock policy instead of the retired image service.
         Assert.Contains("src/WinSticker/Services/GlanceWorldClockPolicy.cs", audit, StringComparison.Ordinal);
         Assert.Contains("src/WinSticker/Controls/WidgetContents/GlanceWidgetContentAdapter.cs", audit, StringComparison.Ordinal);
-        Assert.Contains("$stage5B4B2C1BindablePropertyCount -ne 25", audit, StringComparison.Ordinal);
+        Assert.Contains("$stage5B4B2C1BindablePropertyCount -ne 29", audit, StringComparison.Ordinal);
         Assert.Contains("$stage5B4B2C1GeneratedBindableCount -ne 2", audit, StringComparison.Ordinal);
     }
 

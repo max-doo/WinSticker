@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 using WinSticker.Models;
 using Windows.Graphics.Imaging;
@@ -2080,7 +2081,7 @@ public sealed class QuickCaptureService
     private QuickCaptureStoreData CloneWithMergedItems()
     {
         var data = Clone(_data!);
-        List<QuickCaptureItem> merged = MergedItemsCore().Select(Clone).ToList();
+        List<QuickCaptureItem> merged = MergedItemsCore().Select(item => Clone(item)!).ToList();
         for (int index = 0; index < merged.Count; index++)
         {
             merged[index].SortOrder = index;
@@ -2099,11 +2100,12 @@ public sealed class QuickCaptureService
             NotesStorageVersion = data.NotesStorageVersion,
             CurrentView = data.CurrentView,
             ClosedQuickPanelNotes = data.ClosedQuickPanelNotes is null ? null : new(data.ClosedQuickPanelNotes, StringComparer.Ordinal),
-            Items = data.Items.Select(Clone).ToList(),
-            RecentItems = data.RecentItems.Select(Clone).ToList()
+            Items = data.Items.Select(item => Clone(item)!).ToList(),
+            RecentItems = data.RecentItems.Select(item => Clone(item)!).ToList()
         };
     }
 
+    [return: NotNullIfNotNull(nameof(item))]
     private static QuickCaptureItem? Clone(QuickCaptureItem? item)
     {
         if (item is null)

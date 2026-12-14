@@ -22,19 +22,24 @@ public sealed partial class QuickPanelViewModel : ObservableObject, IDisposable
     private bool _isDisposed;
 
     [ObservableProperty]
-    private QuickPanelTab _activeTab = QuickPanelTab.Clipboard;
+    public partial QuickPanelTab ActiveTab { get; set; } = QuickPanelTab.Clipboard;
 
     [ObservableProperty]
-    private bool _isPinned;
+    public partial bool IsPinned { get; set; }
 
     [ObservableProperty]
-    private string _searchText = string.Empty;
+    public partial string SearchText { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private string _statusMessage = string.Empty;
+    public partial string StatusMessage { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private bool _isLoading;
+    public partial bool IsLoading { get; set; }
+
+    public IRelayCommand<QuickPanelTab> SelectTabCommand { get; }
+    public IRelayCommand TogglePinCommand { get; }
+    public IRelayCommand OpenSettingsCommand { get; }
+    public IRelayCommand CloseCommand { get; }
 
     /// <summary>
     /// The window coordinates target capture, clipboard writing and paste as one operation.
@@ -66,8 +71,25 @@ public sealed partial class QuickPanelViewModel : ObservableObject, IDisposable
         _todoStoreFactory = todoStoreFactory ?? (id => new TodoWidgetStore(id));
         _dispatcherQueue = dispatcherQueue ?? TryGetDispatcherQueue();
 
+        SelectTabCommand = new RelayCommand<QuickPanelTab>(SelectTab);
+        TogglePinCommand = new RelayCommand(TogglePin);
+        OpenSettingsCommand = new RelayCommand(OpenSettings);
+        CloseCommand = new RelayCommand(Close);
+        SetClipboardFilterCommand = new RelayCommand<QuickPanelFilter>(SetClipboardFilter);
+        ToggleFavoriteCommand = new AsyncRelayCommand<QuickCaptureItem?>(ToggleFavoriteAsync);
+        SaveClipboardAsNoteCommand = new AsyncRelayCommand<QuickCaptureItem?>(SaveClipboardAsNoteAsync);
+        DeleteClipboardItemCommand = new AsyncRelayCommand<QuickCaptureItem?>(DeleteClipboardItemAsync);
+        CopyClipboardItemCommand = new AsyncRelayCommand<QuickCaptureItem?>(CopyClipboardItemAsync);
+        PasteClipboardItemCommand = new AsyncRelayCommand<QuickCaptureItem?>(PasteClipboardItemAsync);
+        ClearAllClipboardItemsCommand = new AsyncRelayCommand(ClearAllClipboardItemsAsync);
+        CreateNewNoteCommand = new AsyncRelayCommand(CreateNewNoteAsync);
+        CloseNoteCommand = new AsyncRelayCommand<QuickPanelNoteItem?>(CloseNoteAsync);
+        ReopenNoteCommand = new AsyncRelayCommand<QuickPanelNoteItem?>(ReopenNoteAsync);
+        DeleteNoteCommand = new AsyncRelayCommand<QuickPanelNoteItem?>(DeleteNoteAsync);
+        ExtractTodosFromNoteCommand = new AsyncRelayCommand(ExtractTodosFromNoteAsync);
+
         var defaultTab = settingsService.Settings.Core.QuickPanelDefaultTab;
-        _activeTab = IsTabVisible(defaultTab) ? defaultTab : QuickPanelTab.Clipboard;
+        ActiveTab = IsTabVisible(defaultTab) ? defaultTab : QuickPanelTab.Clipboard;
         _settingsService.SettingsChanged += OnTabSettingsChanged;
 
         InitializeClipboard();
@@ -104,25 +126,21 @@ public sealed partial class QuickPanelViewModel : ObservableObject, IDisposable
         ApplyClipboardFilter();
     }
 
-    [RelayCommand]
     public void SelectTab(QuickPanelTab tab)
     {
         ActiveTab = IsTabVisible(tab) ? tab : QuickPanelTab.Clipboard;
     }
 
-    [RelayCommand]
     public void TogglePin()
     {
         IsPinned = !IsPinned;
     }
 
-    [RelayCommand]
     public void OpenSettings()
     {
         RequestOpenSettings?.Invoke(this, EventArgs.Empty);
     }
 
-    [RelayCommand]
     public void Close()
     {
         RequestClose?.Invoke(this, EventArgs.Empty);

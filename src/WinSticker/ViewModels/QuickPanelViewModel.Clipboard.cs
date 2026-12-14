@@ -11,13 +11,21 @@ namespace WinSticker.ViewModels;
 public sealed partial class QuickPanelViewModel
 {
     [ObservableProperty]
-    private QuickPanelFilter _clipboardFilter = QuickPanelFilter.All;
+    public partial QuickPanelFilter ClipboardFilter { get; set; } = QuickPanelFilter.All;
 
     [ObservableProperty]
-    private QuickCaptureItem? _selectedClipboardItem;
+    public partial QuickCaptureItem? SelectedClipboardItem { get; set; }
 
     [ObservableProperty]
-    private string _clipboardCountText = "0 条记录";
+    public partial string ClipboardCountText { get; set; } = "0 条记录";
+
+    public IRelayCommand<QuickPanelFilter> SetClipboardFilterCommand { get; }
+    public IAsyncRelayCommand<QuickCaptureItem?> ToggleFavoriteCommand { get; }
+    public IAsyncRelayCommand<QuickCaptureItem?> SaveClipboardAsNoteCommand { get; }
+    public IAsyncRelayCommand<QuickCaptureItem?> DeleteClipboardItemCommand { get; }
+    public IAsyncRelayCommand<QuickCaptureItem?> CopyClipboardItemCommand { get; }
+    public IAsyncRelayCommand<QuickCaptureItem?> PasteClipboardItemCommand { get; }
+    public IAsyncRelayCommand ClearAllClipboardItemsCommand { get; }
 
     public ObservableCollection<QuickCaptureItem> FilteredClipboardItems { get; } = [];
 
@@ -97,7 +105,6 @@ public sealed partial class QuickPanelViewModel
         left.Attachments.Select(file => (file.Id, file.FilePath))
             .SequenceEqual(right.Attachments.Select(file => (file.Id, file.FilePath)));
 
-    [RelayCommand]
     public void SetClipboardFilter(QuickPanelFilter filter)
     {
         ClipboardFilter = filter;
@@ -168,7 +175,6 @@ public sealed partial class QuickPanelViewModel
         });
     }
 
-    [RelayCommand]
     public async Task ToggleFavoriteAsync(QuickCaptureItem? item)
     {
         if (item is null) return;
@@ -184,7 +190,6 @@ public sealed partial class QuickPanelViewModel
         ShowToast(newPinned ? "已添加到收藏" : "已取消收藏");
     }
 
-    [RelayCommand]
     public async Task SaveClipboardAsNoteAsync(QuickCaptureItem? item)
     {
         if (item is null || !item.IsRecent || item.Type == QuickCaptureItemType.Image) return;
@@ -192,7 +197,6 @@ public sealed partial class QuickPanelViewModel
         ShowToast(saved is null ? "保存失败，请重试" : "已保存为便签，剪贴板记录仍会保留");
     }
 
-    [RelayCommand]
     public async Task DeleteClipboardItemAsync(QuickCaptureItem? item)
     {
         if (item is null) return;
@@ -211,7 +215,6 @@ public sealed partial class QuickPanelViewModel
         ShowToast("已删除剪贴板记录");
     }
 
-    [RelayCommand]
     public async Task CopyClipboardItemAsync(QuickCaptureItem? item)
     {
         if (item is null) return;
@@ -249,7 +252,6 @@ public sealed partial class QuickPanelViewModel
         }
     }
 
-    [RelayCommand]
     public async Task PasteClipboardItemAsync(QuickCaptureItem? item)
     {
         if (item is null) return;
@@ -261,7 +263,6 @@ public sealed partial class QuickPanelViewModel
     /// <summary>
     /// Windows 剪贴板"全部清除"语义：清掉未固定的最近记录，固定（收藏）项保留。
     /// </summary>
-    [RelayCommand]
     public async Task ClearAllClipboardItemsAsync()
     {
         try

@@ -8,10 +8,16 @@ namespace WinSticker.ViewModels;
 
 public sealed partial class QuickPanelViewModel
 {
-    [ObservableProperty] private QuickPanelNoteItem? _selectedNote;
-    [ObservableProperty] private string _noteTitle = string.Empty;
-    [ObservableProperty] private string _noteBody = string.Empty;
-    [ObservableProperty] private string _noteSaveStatus = string.Empty;
+    [ObservableProperty] public partial QuickPanelNoteItem? SelectedNote { get; set; }
+    [ObservableProperty] public partial string NoteTitle { get; set; } = string.Empty;
+    [ObservableProperty] public partial string NoteBody { get; set; } = string.Empty;
+    [ObservableProperty] public partial string NoteSaveStatus { get; set; } = string.Empty;
+
+    public IAsyncRelayCommand CreateNewNoteCommand { get; }
+    public IAsyncRelayCommand<QuickPanelNoteItem?> CloseNoteCommand { get; }
+    public IAsyncRelayCommand<QuickPanelNoteItem?> ReopenNoteCommand { get; }
+    public IAsyncRelayCommand<QuickPanelNoteItem?> DeleteNoteCommand { get; }
+    public IAsyncRelayCommand ExtractTodosFromNoteCommand { get; }
     public ObservableCollection<QuickPanelNoteItem> Notes { get; } = [];
     public ObservableCollection<QuickPanelNoteItem> ClosedNotes { get; } = [];
     public ObservableCollection<QuickPanelNoteItem> AllNotes { get; } = [];
@@ -194,7 +200,6 @@ public sealed partial class QuickPanelViewModel
         SelectedNote = Notes.FirstOrDefault(item => item.Id == note.Id);
         return true;
     }
-    [RelayCommand]
     public async Task CreateNewNoteAsync()
     {
         if (!await TrySaveCurrentNoteAsync()) return;
@@ -202,16 +207,13 @@ public sealed partial class QuickPanelViewModel
         await LoadNotesAsync();
         SelectedNote = Notes.FirstOrDefault(note => note.Id == created.Id);
     }
-    [RelayCommand]
     public async Task CloseNoteAsync(QuickPanelNoteItem? note)
     {
         if (note is null || !await TrySaveCurrentNoteAsync()) return;
         await _quickCaptureService.SetItemClosedAsync(note.Id, true);
         await LoadNotesAsync();
     }
-    [RelayCommand]
     public async Task ReopenNoteAsync(QuickPanelNoteItem? note) { if (note is not null) await SelectNoteAsync(note); }
-    [RelayCommand]
     public async Task DeleteNoteAsync(QuickPanelNoteItem? note)
     {
         note ??= SelectedNote;
@@ -221,7 +223,6 @@ public sealed partial class QuickPanelViewModel
         finally { _notesWorkspace.Release(session); }
         await LoadNotesAsync();
     }
-    [RelayCommand]
     public async Task ExtractTodosFromNoteAsync()
     {
         FlushNoteEditor?.Invoke();

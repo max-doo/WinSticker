@@ -46,7 +46,11 @@ public sealed class TodoCalendarContentAdapter :
 
     public TodoCalendarViewModel ViewModel { get; }
 
-    public event EventHandler<WidgetFeedbackRequestedEventArgs>? FeedbackRequested;
+    public event EventHandler<WidgetFeedbackRequestedEventArgs>? FeedbackRequested
+    {
+        add { }
+        remove { }
+    }
 
     public override Task InitializeAsync()
     {

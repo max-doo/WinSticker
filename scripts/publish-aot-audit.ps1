@@ -1018,7 +1018,7 @@ $stage4E1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage4E1MaximumWmc1510Count = 790
+$stage4E1MaximumWmc1510Count = 783
 $stage4E1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -1189,7 +1189,7 @@ $stage4E2SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage4E2MaximumWmc1510Count = 790
+$stage4E2MaximumWmc1510Count = 783
 $stage4E2ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -1435,7 +1435,7 @@ $stage4E3SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage4E3MaximumWmc1510Count = 790
+$stage4E3MaximumWmc1510Count = 783
 $stage4E3ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -1710,7 +1710,7 @@ $stage4E4SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage4E4MaximumWmc1510Count = 790
+$stage4E4MaximumWmc1510Count = 783
 $stage4E4ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -2048,7 +2048,7 @@ $stage4E5SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage4E5ExpectedWmc1510Count = 790
+$stage4E5ExpectedWmc1510Count = 783
 $stage4E5ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -2128,7 +2128,7 @@ $stage5ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5AExpectedWmc1510Count = 790
+$stage5AExpectedWmc1510Count = 783
 $stage5AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -2247,7 +2247,7 @@ $stage5B1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B1ExpectedWmc1510Count = 790
+$stage5B1ExpectedWmc1510Count = 783
 $stage5B1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -2407,7 +2407,7 @@ $stage5B2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B2AExpectedWmc1510Count = 790
+$stage5B2AExpectedWmc1510Count = 783
 $stage5B2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -2570,7 +2570,7 @@ $stage5B2BSourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B2BExpectedWmc1510Count = 790
+$stage5B2BExpectedWmc1510Count = 783
 $stage5B2BActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -2728,7 +2728,7 @@ $stage5B3ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B3AExpectedWmc1510Count = 790
+$stage5B3AExpectedWmc1510Count = 783
 $stage5B3AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -2913,7 +2913,7 @@ $stage5B3BSourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B3BExpectedWmc1510Count = 790
+$stage5B3BExpectedWmc1510Count = 783
 $stage5B3BActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -3162,7 +3162,7 @@ $stage5B3CSourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B3CExpectedWmc1510Count = 790
+$stage5B3CExpectedWmc1510Count = 783
 $stage5B3CActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -3433,7 +3433,7 @@ $stage5B4ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4AExpectedWmc1510Count = 790
+$stage5B4AExpectedWmc1510Count = 783
 $stage5B4AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -3633,7 +3633,7 @@ $stage5B4B1MissingBindableTypePatterns = @(
         }
     }
 )
-$stage5B4B1ExpectedBindableViewModelPropertyCount = 33
+$stage5B4B1ExpectedBindableViewModelPropertyCount = 35
 $stage5B4B1ActualBindableViewModelPropertyCount = [regex]::Matches(
     $stage5B4B1Sources[$stage5B4B1SourceFiles[9]],
     [regex]::Escape('nameof(')).Count
@@ -3870,7 +3870,7 @@ $stage5B4B1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B1ExpectedWmc1510Count = 790
+$stage5B4B1ExpectedWmc1510Count = 783
 $stage5B4B1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -4050,7 +4050,7 @@ $stage5B4B2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2AExpectedWmc1510Count = 790
+$stage5B4B2AExpectedWmc1510Count = 783
 $stage5B4B2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -4241,7 +4241,7 @@ $stage5B4B2B1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2B1ExpectedWmc1510Count = 790
+$stage5B4B2B1ExpectedWmc1510Count = 783
 $stage5B4B2B1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -4318,9 +4318,8 @@ $stage5B4B2B2ARequiredSurfacePatterns = @(
     'BeginNotesEditingAsync',
     'DetailNotesEditor.Text',
     'ScheduleNotesAutoSave',
-    '_notesAutosaveTimer.IsEnabled',
-    '_notesOriginalText',
-    '_notesSaveGate.CurrentCount',
+    '_notesSession?.IsAutoSaveScheduled',
+    '_notesSession?.IsSaving',
     'WaitForAotTodoAutoSaveAsync',
     'SaveActiveNotesAsync(keepEditing: false)',
     'SetCompletedWithFeedbackAsync',
@@ -4339,8 +4338,9 @@ $stage5B4B2B2AMissingSurfacePatterns = @(
     }
 )
 $stage5B4B2B2ARequiredProductPatterns = @(
-    'Interval = TimeSpan.FromMilliseconds(600)',
+    'TimeSpan.FromMilliseconds(600)',
     'private void ScheduleNotesAutoSave()',
+    'private async Task<bool> PersistActiveNotesAsync()',
     'private async Task<bool> SaveActiveNotesAsync(bool keepEditing)',
     'public async Task<bool> UpdateNotesAsync(string itemId, string? notes)',
     'public async Task<bool> SetCompletedAsync(string itemId, bool isCompleted)',
@@ -4476,7 +4476,7 @@ $stage5B4B2B2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2B2AExpectedWmc1510Count = 790
+$stage5B4B2B2AExpectedWmc1510Count = 783
 $stage5B4B2B2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -4708,7 +4708,7 @@ $stage5B4B2B2B1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2B2B1ExpectedWmc1510Count = 790
+$stage5B4B2B2B1ExpectedWmc1510Count = 783
 $stage5B4B2B2B1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -4974,7 +4974,7 @@ $stage5B4B2B2B2SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2B2B2ExpectedWmc1510Count = 790
+$stage5B4B2B2B2ExpectedWmc1510Count = 783
 $stage5B4B2B2B2ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -5103,15 +5103,15 @@ $stage5B4B2C1RequiredProductPatterns = @(
     '[JsonSerializable(',
     'typeof(GlanceWidgetData)',
     'GlancePreferencesJsonContext.Default.Preferences',
-    'nameof(GlanceWorldClockData)',
+    'public sealed record GlanceWorldClockData(',
     'x:Name="ClockColumn"',
     'x:Name="WeatherColumn"',
-    'x:Name="WorldClockRowTemplate"',
+    'x:Key="WorldClockRowTemplate"',
     'ItemsSource="{Binding WorldClockRows}"',
-    'Bind WeatherTemperatureText',
-    'Bind WeatherRangeText',
-    'Bind WeatherLocationName',
-    'Bind WeatherIcon',
+    'Binding WeatherTemperatureText',
+    'Binding WeatherRangeText',
+    'Binding WeatherLocationName',
+    'Binding WeatherIcon',
     'SurfaceMaterialTypeOverride',
     'IWidgetSurfaceAppearanceSource',
     'RefreshWeatherAsync',
@@ -5188,10 +5188,10 @@ $stage5B4B2C1RequiredSmokeScriptPatterns = @(
 )
 $stage5B4B2C1MissingSmokeScriptPatterns = @(
     foreach ($pattern in $stage5B4B2C1RequiredSmokeScriptPatterns) {
-        if ($stage5B4B2C1Sources[$stage5B4B2C1SourceFiles[13]].IndexOf(
+        if ($stage5B4B2C1Sources[$stage5B4B2C1SourceFiles[15]].IndexOf(
                 $pattern,
                 [StringComparison]::Ordinal) -lt 0) {
-            "$($stage5B4B2C1SourceFiles[13])::$pattern"
+            "$($stage5B4B2C1SourceFiles[15])::$pattern"
         }
     }
 )
@@ -5236,7 +5236,7 @@ $stage5B4B2C1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2C1ExpectedWmc1510Count = 790
+$stage5B4B2C1ExpectedWmc1510Count = 783
 $stage5B4B2C1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -5430,7 +5430,7 @@ $stage5B4B2C2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2C2AExpectedWmc1510Count = 790
+$stage5B4B2C2AExpectedWmc1510Count = 783
 $stage5B4B2C2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -5682,7 +5682,7 @@ $stage5B4B2C2BSourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4B2C2BExpectedWmc1510Count = 790
+$stage5B4B2C2BExpectedWmc1510Count = 783
 $stage5B4B2C2BActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -5937,7 +5937,7 @@ $stage5B4C1ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C1AExpectedWmc1510Count = 790
+$stage5B4C1AExpectedWmc1510Count = 783
 $stage5B4C1AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -6217,7 +6217,7 @@ $stage5B4C1B1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C1B1ExpectedWmc1510Count = 790
+$stage5B4C1B1ExpectedWmc1510Count = 783
 $stage5B4C1B1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -6464,7 +6464,7 @@ $stage5B4C1B2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C1B2AExpectedWmc1510Count = 790
+$stage5B4C1B2AExpectedWmc1510Count = 783
 $stage5B4C1B2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -6703,7 +6703,7 @@ $stage5B4C1B2BSourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C1B2BExpectedWmc1510Count = 790
+$stage5B4C1B2BExpectedWmc1510Count = 783
 $stage5B4C1B2BActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -6937,7 +6937,7 @@ $stage5B4C1C1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C1C1ExpectedWmc1510Count = 790
+$stage5B4C1C1ExpectedWmc1510Count = 783
 $stage5B4C1C1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -7217,7 +7217,7 @@ $stage5B4C1C2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C1C2AExpectedWmc1510Count = 790
+$stage5B4C1C2AExpectedWmc1510Count = 783
 $stage5B4C1C2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -7388,7 +7388,7 @@ $stage5B4C2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C2AExpectedWmc1510Count = 790
+$stage5B4C2AExpectedWmc1510Count = 783
 $stage5B4C2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -7562,7 +7562,7 @@ $stage5B4C3ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C3AExpectedWmc1510Count = 790
+$stage5B4C3AExpectedWmc1510Count = 783
 $stage5B4C3AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -7742,7 +7742,7 @@ $stage5B4C3B1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C3B1ExpectedWmc1510Count = 790
+$stage5B4C3B1ExpectedWmc1510Count = 783
 $stage5B4C3B1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -7926,7 +7926,7 @@ $stage5B4C3B2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C3B2AExpectedWmc1510Count = 790
+$stage5B4C3B2AExpectedWmc1510Count = 783
 $stage5B4C3B2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -8118,7 +8118,7 @@ $stage5B4C3B2B1SourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C3B2B1ExpectedWmc1510Count = 790
+$stage5B4C3B2B1ExpectedWmc1510Count = 783
 $stage5B4C3B2B1ActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -8279,7 +8279,7 @@ $stage5B4C3B2B2ASourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C3B2B2AExpectedWmc1510Count = 790
+$stage5B4C3B2B2AExpectedWmc1510Count = 783
 $stage5B4C3B2B2AActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -8460,7 +8460,7 @@ $stage5B4C3B2B2BSourceWarningMessages = @(
         ForEach-Object { $_.Trim() } |
         Sort-Object -Unique
 )
-$stage5B4C3B2B2BExpectedWmc1510Count = 790
+$stage5B4C3B2B2BExpectedWmc1510Count = 783
 $stage5B4C3B2B2BActualWmc1510Count = @(
     $warningMatches | Where-Object { $_ -ieq "WMC1510" }
 ).Count
@@ -10003,8 +10003,8 @@ if ($stage5B4B2B2B1ForbiddenScopePatterns.Count -gt 0) {
     $auditFailures.Add("Stage 5B-4B2B2B1 entered deferred Todo attachments/reminders/recurrence, direct store mutation, OS interaction, or broad widget scope. See '$summaryPath'.")
 }
 
-if ($stage5B4B2B2B1GeneratedBindableCount -ne 3) {
-    $auditFailures.Add("Stage 5B-4B2B2B1 must expose exactly the three exercised Todo AOT DataContext types. See '$summaryPath'.")
+if ($stage5B4B2B2B1GeneratedBindableCount -ne 5) {
+    $auditFailures.Add("Stage 5B-4B2B2B1 must expose exactly the five Todo AOT DataContext bridge types. See '$summaryPath'.")
 }
 
 if ($stage5B4B2B2B1JsonSerializeCallCount -ne 1) {
@@ -10035,8 +10035,8 @@ if ($stage5B4B2B2B2ForbiddenScopePatterns.Count -gt 0) {
     $auditFailures.Add("Stage 5B-4B2B2B2 entered deferred Todo reminders/recurrence, direct store mutation, OS picker/shell interaction, Rust ABI expansion, or broad widget scope. See '$summaryPath'.")
 }
 
-if ($stage5B4B2B2B2GeneratedBindableCount -ne 3) {
-    $auditFailures.Add("Stage 5B-4B2B2B2 must retain exactly the three exercised Todo AOT DataContext bridge types. See '$summaryPath'.")
+if ($stage5B4B2B2B2GeneratedBindableCount -ne 5) {
+    $auditFailures.Add("Stage 5B-4B2B2B2 must retain exactly the five Todo AOT DataContext bridge types. See '$summaryPath'.")
 }
 
 if ($stage5B4B2B2B2JsonSerializeCallCount -ne 1) {
@@ -10067,8 +10067,8 @@ if ($stage5B4B2C1ForbiddenScopePatterns.Count -gt 0) {
 }
 
 if ($stage5B4B2C1GeneratedBindableCount -ne 2 -or
-    $stage5B4B2C1BindablePropertyCount -ne 25) {
-    $auditFailures.Add("Stage 5B-4B2C1 must expose exactly two narrow Glance AOT DataContext bridges (ViewModel and world-clock row) with 25 XAML properties. See '$summaryPath'.")
+    $stage5B4B2C1BindablePropertyCount -ne 29) {
+    $auditFailures.Add("Stage 5B-4B2C1 must expose exactly two narrow Glance AOT DataContext bridges (ViewModel and world-clock row) with 29 XAML properties. See '$summaryPath'.")
 }
 
 if ($stage5B4B2C1JsonSerializeCallCount -ne 1) {
