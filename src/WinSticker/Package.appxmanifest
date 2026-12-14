@@ -14,7 +14,7 @@
     Publisher="CN=WinSticker"
     Version="1.6.0.0" />
 
-  <mp:PhoneIdentity PhoneProductId="E3B266AF-31D5-4344-ACA3-2D7B28D4EFF" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <mp:PhoneIdentity PhoneProductId="0F62AD87-9673-45FB-9AC8-D019B5443505" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
     <DisplayName>ms-resource:AppDisplayName</DisplayName>
