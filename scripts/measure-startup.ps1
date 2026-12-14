@@ -5,8 +5,11 @@ param(
 $ErrorActionPreference = 'Stop'
 
 # Ensure no WinSticker from this repo is already running (shared single-instance mutex).
+$resolvedExePath = [System.IO.Path]::GetFullPath((Resolve-Path -LiteralPath $ExePath).Path)
 Get-Process WinSticker -ErrorAction SilentlyContinue |
-    Where-Object { $_.Path -like 'D:\project\wingezi*' } |
+    Where-Object {
+        try { $_.Path -eq $resolvedExePath } catch { $false }
+    } |
     ForEach-Object { Stop-Process -Id $_.Id -Force }
 Start-Sleep -Milliseconds 800
 

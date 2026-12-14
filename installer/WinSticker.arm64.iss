@@ -5,8 +5,8 @@
 ; ISCC /DWinStickerNativeAot=1 /DWinStickerBundledRuntime=1 /DMyAppReleaseDir=<publish 目录> WinSticker.arm64.iss
 
 #define MyAppName "WinSticker"
-#define MyAppVersion "1.5.9"
-#define MyAppVersionInfo "1.5.9.0"
+#define MyAppVersion "1.6.0"
+#define MyAppVersionInfo "1.6.0.0"
 #define MyAppPublisher "朱天雨"
 #define MyAppExeName "WinSticker.exe"
 #define MyAppOutputBaseName "WinSticker_Setup"

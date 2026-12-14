@@ -65,6 +65,7 @@ internal sealed record WidgetWindowCreationRequest(
     bool KeepPreparedForAnimation,
     bool RevealAfterCreate,
     bool ShowRaisedWhileInitializing,
+    bool DeferContentInitialization,
     CancellationToken CancellationToken);
 
 internal sealed record WidgetWindowProvider(
@@ -641,7 +642,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken)),
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization)),
             new(
                 WidgetKind.QuickCapture,
                 async request => await CreateContentWidgetFromConfigAsync(
@@ -649,7 +651,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken)),
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization)),
             new(
                 WidgetKind.Todo,
                 async request => await CreateContentWidgetFromConfigAsync(
@@ -657,7 +660,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken)),
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization)),
             new(
                 WidgetKind.Music,
                 async request => await CreateContentWidgetFromConfigAsync(
@@ -665,7 +669,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken)),
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization)),
             new(
                 WidgetKind.Weather,
                 async request => await CreateContentWidgetFromConfigAsync(
@@ -673,7 +678,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken)),
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization)),
             new(
                 WidgetKind.Search,
                 async request => await CreateContentWidgetFromConfigAsync(
@@ -681,7 +687,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken)),
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization)),
             new(
                 WidgetKind.Glance,
                 async request => await CreateContentWidgetFromConfigAsync(
@@ -689,7 +696,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken)),
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization)),
             new(
                 WidgetKind.Calendar,
                 async request => await CreateContentWidgetFromConfigAsync(
@@ -697,7 +705,8 @@ public sealed partial class WidgetManager
                     request.KeepPreparedForAnimation,
                     request.RevealAfterCreate,
                     request.ShowRaisedWhileInitializing,
-                    request.CancellationToken))
+                    request.CancellationToken,
+                    deferContentInitialization: request.DeferContentInitialization))
         ];
 
         return providers.ToDictionary(provider => provider.WidgetKind);
@@ -946,7 +955,8 @@ public sealed partial class WidgetManager
                     $"id={config.Id} name={config.Name}");
                 await CreateRegisteredWidgetFromConfigAsync(
                     config,
-                    keepPreparedForAnimation: hideWidgetsAtStartup);
+                    keepPreparedForAnimation: hideWidgetsAtStartup,
+                    deferContentInitialization: true);
             },
             (config, ex) =>
             {
@@ -2780,7 +2790,7 @@ public sealed partial class WidgetManager
             keepPreparedForAnimation,
             revealAfterCreate,
             showRaisedWhileInitializing,
-            CancellationToken.None);
+            cancellationToken: CancellationToken.None);
     }
 
     private async Task<IDesktopWidgetWindow> CreateRegisteredWidgetFromConfigAsync(
@@ -2788,6 +2798,7 @@ public sealed partial class WidgetManager
         bool keepPreparedForAnimation = false,
         bool revealAfterCreate = false,
         bool showRaisedWhileInitializing = false,
+        bool deferContentInitialization = false,
         CancellationToken cancellationToken = default)
     {
         WidgetGroupConfig? group = WidgetGroupSettings.FindByMember(
@@ -2799,7 +2810,8 @@ public sealed partial class WidgetManager
         {
             return await CreateContentWidgetFromConfigAsync(
                 config, keepPreparedForAnimation, revealAfterCreate,
-                showRaisedWhileInitializing, cancellationToken);
+                showRaisedWhileInitializing, cancellationToken,
+                deferContentInitialization: deferContentInitialization);
         }
 
         if (!_windowProviders.TryGetValue(config.WidgetKind, out var provider))
@@ -2812,6 +2824,7 @@ public sealed partial class WidgetManager
             keepPreparedForAnimation,
             revealAfterCreate,
             showRaisedWhileInitializing,
+            deferContentInitialization,
             cancellationToken));
     }
 
@@ -2821,7 +2834,8 @@ public sealed partial class WidgetManager
         bool revealAfterCreate = false,
         bool showRaisedWhileInitializing = false,
         CancellationToken cancellationToken = default,
-        bool prepareSurfacePromotionCandidate = false)
+        bool prepareSurfacePromotionCandidate = false,
+        bool deferContentInitialization = false)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
@@ -2833,7 +2847,8 @@ public sealed partial class WidgetManager
                 revealAfterCreate,
                 showRaisedWhileInitializing,
                 cancellationToken,
-                prepareSurfacePromotionCandidate));
+                prepareSurfacePromotionCandidate,
+                deferContentInitialization));
         }
 
         if (_contentWidgets.TryGetValue(config.Id, out var existing))
@@ -2920,6 +2935,26 @@ public sealed partial class WidgetManager
                 SetWidgetGroupVisibility(closedConfig, isVisible: false);
                 _settingsService.SaveDebounced();
             };
+
+            if (deferContentInitialization)
+            {
+                // Startup only needs the native shell to exist before
+                // OnLaunched completes. Content initialization can continue
+                // through the existing ContentReadyTask observer, while a
+                // hidden startup keeps the prepared window cloaked.
+                window.PrepareTrayShowAnimation();
+                if (!keepPreparedForAnimation)
+                {
+                    window.ShowPreparedAtDesktopLayer();
+                    window.CompleteTrayShowWithoutAnimation();
+                }
+
+                QueueDeferredContentInitialization(
+                    config,
+                    window,
+                    deferUntilStartupIdle: true);
+                return window;
+            }
 
             if (keepPreparedForAnimation && showRaisedWhileInitializing)
             {
@@ -3030,13 +3065,19 @@ public sealed partial class WidgetManager
 
     private void QueueDeferredContentInitialization(
         WidgetConfig config,
-        ContentWidgetWindow window)
+        ContentWidgetWindow window,
+        bool deferUntilStartupIdle = false)
     {
-        App.UiDispatcherQueue.TryEnqueue(async () =>
+        Microsoft.UI.Dispatching.DispatcherQueuePriority priority =
+            deferUntilStartupIdle
+                ? Microsoft.UI.Dispatching.DispatcherQueuePriority.Low
+                : Microsoft.UI.Dispatching.DispatcherQueuePriority.Normal;
+        App.UiDispatcherQueue.TryEnqueue(priority, async () =>
         {
             await Task.Yield();
             try
             {
+                window.StartContentInitialization();
                 await window.ContentReadyTask;
                 RestoreWidgetGroupTransientState(config.Id);
             }

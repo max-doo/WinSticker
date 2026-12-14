@@ -9,7 +9,7 @@ English | [简体中文](README.zh-CN.md)
 > External pull requests are not being merged at this time — bug reports, ideas, and discussions are very welcome via Issues / Discussions. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [![CI](https://github.com/max-doo/WinSticker/actions/workflows/ci.yml/badge.svg)](https://github.com/max-doo/WinSticker/actions/workflows/ci.yml)
-[![Release 1.5.9](https://img.shields.io/badge/release-1.5.9-2563EB.svg)](https://github.com/max-doo/WinSticker/releases/tag/v1.5.9)
+[![Release 1.6.0](https://img.shields.io/badge/release-1.6.0-2563EB.svg)](https://github.com/max-doo/WinSticker/releases/tag/v1.6.0)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%2F11-0078D4.svg)](#system-requirements)
 [![x64 and ARM64](https://img.shields.io/badge/architecture-x64%20%7C%20ARM64-5C2D91.svg)](#download)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
@@ -43,10 +43,10 @@ All thirteen selectable languages share the same resource-key and formatting-pla
 
 ## Download
 
-WinSticker 1.5.9 is prepared for release. The [GitHub Releases](https://github.com/max-doo/WinSticker/releases/tag/v1.5.9) download links below will become available after publication.
+WinSticker 1.6.0 is prepared for release. The [GitHub Releases](https://github.com/max-doo/WinSticker/releases/tag/v1.6.0) download links below will become available after publication.
 
-- [WinSticker 1.5.9 for x64](https://github.com/max-doo/WinSticker/releases/download/v1.5.9/WinSticker_Setup_1.5.9_x64.exe), recommended for most Intel and AMD PCs.
-- [WinSticker 1.5.9 for ARM64](https://github.com/max-doo/WinSticker/releases/download/v1.5.9/WinSticker_Setup_1.5.9_arm64.exe), recommended for Snapdragon, Surface Pro X, and other Windows on ARM PCs.
+- [WinSticker 1.6.0 for x64](https://github.com/max-doo/WinSticker/releases/download/v1.6.0/WinSticker_Setup_1.6.0_x64.exe), recommended for most Intel and AMD PCs.
+- [WinSticker 1.6.0 for ARM64](https://github.com/max-doo/WinSticker/releases/download/v1.6.0/WinSticker_Setup_1.6.0_arm64.exe), recommended for Snapdragon, Surface Pro X, and other Windows on ARM PCs.
 
 Both packages are Full Native AOT builds with the matching private Windows App Runtime 2.5.1, so they can install offline without downloading a separate .NET 10 or Windows App Runtime package.
 
@@ -132,7 +132,7 @@ Every release publishes a matching `.sha256` sidecar for each installer. Code si
 - Export a privacy-filtered diagnostics package for troubleshooting.
 - Recover settings from resilient snapshots, flush pending changes during shutdown, and report save failures instead of silently reverting to defaults.
 
-## What's new in 1.5.9
+## What's new in 1.6.0
 
 - **Korean language support.** The interface, installer, and first-run experience now ship in Korean alongside the existing 12 languages.
 - **Windows 11-native right-click menus.** A single column of inline-icon rows in Explorer's classic order, an "Open with" submenu with real associated apps (UWP included), "New"/"View"/"Sort by" submenus on the blank area, and native ZIP compress/extract.
@@ -140,7 +140,7 @@ Every release publishes a matching `.sha256` sidecar for each installer. Code si
 - **A recovery offer after a configuration wipe**, a clear notice on fully elevated desktops, and a hideable tray icon.
 - **Steadier widgets.** Positions survive display-topology changes, edge-docked bars no longer jump to a corner on reveal, group-tab capsules expand promptly on re-entry, expanded widgets can shrink twice as small, and the todo color submenu no longer crash-closes the app on Windows 11 25H2.
 
-Read the complete [changelog](CHANGELOG.md) or the [1.5.9 release notes](docs/releases/v1.5.9.md).
+Read the complete [changelog](CHANGELOG.md) or the [1.6.0 release notes](docs/releases/v1.6.0.md).
 
 ## What's new in 1.5.8
 
@@ -276,8 +276,8 @@ ISCC.exe /DWinStickerNativeAot=1 /DWinStickerBundledRuntime=1 /DMyAppReleaseDir=
 Expected outputs:
 
 ```text
-Output\WinSticker_Setup_1.5.9_x64.exe
-Output\WinSticker_Setup_1.5.9_arm64.exe
+Output\WinSticker_Setup_1.6.0_x64.exe
+Output\WinSticker_Setup_1.6.0_arm64.exe
 ```
 
 ## Project layout

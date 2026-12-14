@@ -9,7 +9,7 @@
 > 目前暂不接受外部 PR 合并——欢迎通过 Issue / Discussion 提交 Bug、功能建议与技术讨论，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 [![CI](https://github.com/max-doo/WinSticker/actions/workflows/ci.yml/badge.svg)](https://github.com/max-doo/WinSticker/actions/workflows/ci.yml)
-[![1.5.9 版本](https://img.shields.io/badge/release-1.5.9-2563EB.svg)](https://github.com/max-doo/WinSticker/releases/tag/v1.5.9)
+[![1.6.0 版本](https://img.shields.io/badge/release-1.6.0-2563EB.svg)](https://github.com/max-doo/WinSticker/releases/tag/v1.6.0)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%2F11-0078D4.svg)](#环境要求)
 [![x64 and ARM64](https://img.shields.io/badge/architecture-x64%20%7C%20ARM64-5C2D91.svg)](#下载)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
@@ -43,10 +43,10 @@ WinSticker 使用贴近 Windows 原生体验的材质，同时保留普通桌面
 
 ## 下载
 
-WinSticker 1.5.9 已进入发版准备阶段。下方 [GitHub Releases](https://github.com/max-doo/WinSticker/releases/tag/v1.5.9) 下载链接会在正式发布后生效。
+WinSticker 1.6.0 已进入发版准备阶段。下方 [GitHub Releases](https://github.com/max-doo/WinSticker/releases/tag/v1.6.0) 下载链接会在正式发布后生效。
 
-- [WinSticker 1.5.9 x64 安装包](https://github.com/max-doo/WinSticker/releases/download/v1.5.9/WinSticker_Setup_1.5.9_x64.exe)，推荐大多数 Intel 和 AMD 电脑使用。
-- [WinSticker 1.5.9 ARM64 安装包](https://github.com/max-doo/WinSticker/releases/download/v1.5.9/WinSticker_Setup_1.5.9_arm64.exe)，推荐骁龙、Surface Pro X 等 Windows on ARM 电脑使用。
+- [WinSticker 1.6.0 x64 安装包](https://github.com/max-doo/WinSticker/releases/download/v1.6.0/WinSticker_Setup_1.6.0_x64.exe)，推荐大多数 Intel 和 AMD 电脑使用。
+- [WinSticker 1.6.0 ARM64 安装包](https://github.com/max-doo/WinSticker/releases/download/v1.6.0/WinSticker_Setup_1.6.0_arm64.exe)，推荐骁龙、Surface Pro X 等 Windows on ARM 电脑使用。
 
 两个安装包都是 Full Native AOT 构建，并内置对应架构的私有 Windows App Runtime 2.5.1，可离线安装，不需要另外下载 .NET 10 或 Windows App Runtime。
 
@@ -132,7 +132,7 @@ WinSticker 1.5.9 已进入发版准备阶段。下方 [GitHub Releases](https://
 - 可导出经过隐私过滤的一键诊断包用于排查问题。
 - 设置使用可恢复快照，退出时刷新待保存内容；保存失败会明确记录和提示，不再静默恢复默认配置。
 
-## 1.5.9 更新亮点
+## 1.6.0 更新亮点
 
 - **新增韩语界面。** 界面、安装器与开屏引导新增韩语，与既有 12 种语言并列。
 - **文件右键菜单换装 Windows 11 原生形态。** 单竖列行内图标、资源管理器经典序，「打开方式」子菜单列出真实关联应用（含 UWP），空白处新增「新建」「查看」「排序」子菜单，原生 ZIP 压缩与解压。
@@ -140,7 +140,7 @@ WinSticker 1.5.9 已进入发版准备阶段。下方 [GitHub Releases](https://
 - **配置清空的恢复提议、全提权桌面清晰告知、托盘图标可隐藏。**
 - **更稳的格子。** 位置扛得住显示器拓扑变化，贴边长条不再唤出跳角，分组胶囊切标签后即时展开，展开格子可缩得更小，待办颜色子菜单不再在 Windows 11 25H2 上闪退。
 
-完整内容见 [更新日志](CHANGELOG.md) 和 [1.5.9 发布说明](docs/releases/v1.5.9.md)。
+完整内容见 [更新日志](CHANGELOG.md) 和 [1.6.0 发布说明](docs/releases/v1.6.0.md)。
 
 ## 1.5.8 更新亮点
 
@@ -274,8 +274,8 @@ ISCC.exe /DWinStickerNativeAot=1 /DWinStickerBundledRuntime=1 /DMyAppReleaseDir=
 预期输出：
 
 ```text
-Output\WinSticker_Setup_1.5.9_x64.exe
-Output\WinSticker_Setup_1.5.9_arm64.exe
+Output\WinSticker_Setup_1.6.0_x64.exe
+Output\WinSticker_Setup_1.6.0_arm64.exe
 ```
 
 ## 项目结构

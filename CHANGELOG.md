@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.6.0 - 2026-12-14
+
+### English
+
+#### Fixes & Performance
+
+- **Faster widget restore at startup.** Widget shells are now created and presented before their content is initialized, and content initialization runs at low dispatcher priority after startup. File enumeration, Shell queries, and other synchronous content setup no longer block launch; hidden-at-startup widgets stay cloaked until their content is ready.
+- **Startup measurement targets the current build.** The startup benchmark now resolves the supplied executable path and stops only that exact WinSticker process, instead of matching a hard-coded legacy directory.
+
+### 中文
+
+#### 修复与性能
+
+- **格子启动恢复更快。** 启动时先创建并呈现格子外壳，再于低优先级调度阶段初始化内容；文件枚举、Shell 查询及其它同步准备工作不再阻塞启动，启动时隐藏的格子会在内容就绪前保持隐藏。
+- **启动测量指向当前构建。** 启动基准脚本改为解析给定可执行文件路径并仅停止该精确进程，不再按写死的旧目录匹配。
+
 ## 1.5.9 - 2026-10-23
 
 ### English

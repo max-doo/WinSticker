@@ -5,7 +5,39 @@ namespace WinSticker.Tests;
 public sealed class WidgetPresentationAndDetachContractTests
 {
     [Fact]
-    public void NewContentWindow_UsesOneMutuallyExclusiveFirstPresentationPath()
+    public void ContentWindow_StartsContentOnlyWhenRequested()
+    {
+        string source = Read("src/WinSticker/Views/ContentWidgetWindow.xaml.cs");
+        string constructor = ExtractSection(
+            source,
+            "public ContentWidgetWindow(",
+            "    // ── Abstract member overrides ──────────────────────────────");
+        string lifecycle = ExtractSection(
+            source,
+            "internal Task ContentReadyTask => EnsureContentInitializationStarted();",
+            "    public void ApplyAppearancePreview()");
+
+        Assert.Contains("_initialContent = content;", constructor, StringComparison.Ordinal);
+        Assert.DoesNotContain(
+            "LoadContentAsync(content)",
+            constructor,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "internal void StartContentInitialization()",
+            lifecycle,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "_contentLoadTask = LoadContentAsync(_initialContent);",
+            lifecycle,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "if (IsClosing)",
+            lifecycle,
+            StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void NewContentWindow_UsesExplicitDeferredAndNormalPresentationPaths()
     {
         string source = Read("src/WinSticker/Services/WidgetManager.cs");
         string creation = ExtractSection(
@@ -13,29 +45,39 @@ public sealed class WidgetPresentationAndDetachContractTests
             "private async Task<ContentWidgetWindow> CreateContentWidgetFromConfigAsync(",
             "private void RegisterStandaloneUnifiedFileSessionIfNeeded(");
 
+        int deferredBranch = creation.IndexOf(
+            "if (deferContentInitialization)",
+            StringComparison.Ordinal);
+        int deferredShow = creation.IndexOf(
+            "window.ShowPreparedAtDesktopLayer();",
+            deferredBranch,
+            StringComparison.Ordinal);
         int raisedBranch = creation.IndexOf(
             "if (revealAfterCreate)",
             StringComparison.Ordinal);
         int raisedShow = creation.IndexOf(
             "window.ShowPreparedRaisedFromTray();",
             StringComparison.Ordinal);
-        int desktopBranch = creation.IndexOf(
+        int normalDesktopBranch = creation.IndexOf(
             "else if (!keepPreparedForAnimation)",
             StringComparison.Ordinal);
-        int desktopShow = creation.IndexOf(
+        int normalDesktopShow = creation.IndexOf(
             "window.ShowPreparedAtDesktopLayer();",
+            normalDesktopBranch,
             StringComparison.Ordinal);
 
         Assert.True(
-            raisedBranch >= 0 &&
+            deferredBranch >= 0 &&
+            deferredBranch < deferredShow &&
+            deferredShow < raisedBranch &&
             raisedBranch < raisedShow &&
-            raisedShow < desktopBranch &&
-            desktopBranch < desktopShow);
+            raisedShow < normalDesktopBranch &&
+            normalDesktopBranch < normalDesktopShow);
         Assert.Equal(
             1,
             CountOccurrences(creation, "window.ShowPreparedRaisedFromTray();"));
         Assert.Equal(
-            1,
+            2,
             CountOccurrences(creation, "window.ShowPreparedAtDesktopLayer();"));
     }
 

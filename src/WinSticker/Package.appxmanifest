@@ -12,7 +12,7 @@
   <Identity
     Name="WinSticker"
     Publisher="CN=WinSticker"
-    Version="1.5.9.0" />
+    Version="1.6.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="E3B266AF-31D5-4344-ACA3-2D7B28D4EFF" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 

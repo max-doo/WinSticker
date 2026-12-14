@@ -35,7 +35,8 @@ public sealed partial class ContentWidgetWindow : WidgetWindowBase, IDesktopWidg
     private readonly WidgetChromeModeResolver _chromeModeResolver;
     private readonly WidgetShellContentHost _contentHost;
     private readonly ContentWidgetTitleViewModel _titleViewModel;
-    private readonly Task _contentLoadTask;
+    private readonly IWidgetContent _initialContent;
+    private Task? _contentLoadTask;
     private const int RevealCompletedBackgroundDelayMs = 240;
     private readonly Dictionary<string, IWidgetContent> _cachedGroupContents =
         new(StringComparer.Ordinal);
@@ -99,7 +100,12 @@ public sealed partial class ContentWidgetWindow : WidgetWindowBase, IDesktopWidg
         // ✅ Set initial title
         this.Title = App.Current.LocalizationService.T("Window.ContentWidget.Title");
         
-        _contentLoadTask = LoadContentAsync(content);
+        // Keep construction limited to the native/XAML shell. Content
+        // initialization can enumerate files, query Shell data, or perform
+        // other synchronous work before its first await; starting it here
+        // would still block startup even when the caller intentionally
+        // deferred ContentReadyTask.
+        _initialContent = content;
 
         App.Current.LocalizationService.LanguageChanged += OnLanguageChanged;
     }
@@ -698,7 +704,31 @@ public sealed partial class ContentWidgetWindow : WidgetWindowBase, IDesktopWidg
 
     internal IWidgetContent? CurrentContent => _contentHost.CurrentContent;
 
-    internal Task ContentReadyTask => _contentLoadTask;
+    internal Task ContentReadyTask => EnsureContentInitializationStarted();
+
+    internal void StartContentInitialization()
+    {
+        _ = EnsureContentInitializationStarted();
+    }
+
+    private Task EnsureContentInitializationStarted()
+    {
+        if (_contentLoadTask is not null)
+        {
+            return _contentLoadTask;
+        }
+
+        // A deferred startup callback can race with a user close or process
+        // shutdown. The close handler owns cleanup of the uninitialized
+        // content, so do not start a new initialization after closing began.
+        if (IsClosing)
+        {
+            return Task.CompletedTask;
+        }
+
+        _contentLoadTask = LoadContentAsync(_initialContent);
+        return _contentLoadTask;
+    }
 
     public void ApplyAppearancePreview()
     {

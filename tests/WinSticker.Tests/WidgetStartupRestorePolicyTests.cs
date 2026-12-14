@@ -160,7 +160,7 @@ public sealed class WidgetStartupRestorePolicyTests
             "the startup hide decision must precede the restore loop");
 
         Assert.Contains(
-            "keepPreparedForAnimation: hideWidgetsAtStartup);",
+            "keepPreparedForAnimation: hideWidgetsAtStartup,\n                    deferContentInitialization: true);",
             manager,
             StringComparison.Ordinal);
 
