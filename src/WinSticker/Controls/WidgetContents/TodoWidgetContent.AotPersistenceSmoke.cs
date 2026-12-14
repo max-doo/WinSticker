@@ -27,7 +27,7 @@ public sealed partial class TodoWidgetContent
             ViewModel?.IsCreatingDetailItem == true,
             _notesEditingItemId,
             _notesSession?.IsAutoSaveScheduled == true,
-            _notesSession?.IsSaving == false,
+            _notesSession?.IsSaving == true ? 0 : 1,
             stepUi.ItemCount,
             stepUi.ContainerRealized,
             stepUi.DataContextId,
