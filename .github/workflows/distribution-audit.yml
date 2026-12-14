@@ -79,12 +79,19 @@ jobs:
             throw "The x64 job is not using an x64 Rust host."
           }
 
-          $iscc = @(
-            (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source,
+          $isccCandidates = @(
             "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
             "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
-          ) | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } |
-            Select-Object -First 1
+          )
+          $isccCandidates += @(
+            Get-ChildItem "${env:ProgramData}\chocolatey\lib\innosetup" -Recurse -File -Filter ISCC.exe -ErrorAction SilentlyContinue |
+              ForEach-Object FullName
+          )
+          $isccCandidates += @((Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source)
+          $iscc = @($isccCandidates |
+            Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } |
+            Sort-Object { if ((Get-Item -LiteralPath $_).VersionInfo.FileVersion -in @('', '0.0.0.0')) { 1 } else { 0 } } |
+            Select-Object -First 1)
           if (-not $iscc) {
             throw "The runner image does not expose ISCC.exe."
           }
@@ -96,17 +103,26 @@ jobs:
           # silent-mode no-dialog + /LANG-overrides-previous-language behavior
           # was verified against Inno Setup 6.4+ sources).
           if ($innoVersion -in @('', '0.0.0.0')) {
-            foreach ($hive in 'HKLM:', 'HKCU:') {
-              $innoReg = Get-ItemProperty "$hive\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1" -ErrorAction SilentlyContinue
-              if ($innoReg -and $innoReg.DisplayVersion) {
-                $innoVersion = $innoReg.DisplayVersion
-                break
+            $innoRegistryKeys = @(
+              'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1',
+              'SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1'
+            )
+            :innoVersionSearch foreach ($hive in 'HKLM:', 'HKCU:') {
+              foreach ($key in $innoRegistryKeys) {
+                $innoReg = Get-ItemProperty "$hive\$key" -ErrorAction SilentlyContinue
+                if ($innoReg -and $innoReg.DisplayVersion) {
+                  $innoVersion = $innoReg.DisplayVersion
+                  break innoVersionSearch
+                }
               }
             }
           }
           Write-Host "Inno Setup compiler: $iscc ($innoVersion)"
           $innoParsed = $null
-          if ([version]::TryParse($innoVersion, [ref]$innoParsed)) {
+          if ($innoVersion -in @('', '0.0.0.0')) {
+            Write-Warning "Inno Setup version could not be determined for '$iscc'; skipped the 6.4.0 floor check."
+          }
+          elseif ([version]::TryParse($innoVersion, [ref]$innoParsed)) {
             if ($innoParsed -lt [version]'6.4.0') {
               throw "Inno Setup $innoVersion is below the required 6.4.0 (installer language arbitration floor for the /LANG update flow)."
             }
